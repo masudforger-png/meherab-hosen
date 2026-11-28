@@ -1059,3 +1059,10 @@ body.is-loading {
   box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
   transform: translateY(-3px);
 }
+
+.resume-wrap {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px dashed rgba(0, 240, 255, 0.3);
+  text-align: center;
+}
