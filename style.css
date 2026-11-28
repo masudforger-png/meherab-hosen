@@ -871,6 +871,26 @@ body.is-loading {
 .project-card:hover .project-thumb img {
   transform: scale(1.06);
 }
+/* PROJECT GRID (gap fix) */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.project-grid .project-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  height: 100%;
+}
+
+.project-grid .project-status {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
 /* PROJECT THUMBNAIL */
 .project-thumb {
   display: block;
@@ -903,4 +923,4 @@ body.is-loading {
 .project-card .company-link {
   display: inline-block;
   margin: 8px 0 14px;
-}
+  }
