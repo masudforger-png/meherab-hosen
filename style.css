@@ -1029,3 +1029,33 @@ body.is-loading {
   .edu-timeline { padding-left: 28px; }
   .edu-node { left: -28px; }
 }
+
+/* RESUME BUTTON */
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: 1px dashed #00ff88;
+  color: #00ff88;
+  background: rgba(0, 255, 136, 0.06);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.resume-btn:hover {
+  background: #00ff88;
+  color: #050510;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+  transform: translateY(-3px);
+}
