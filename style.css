@@ -962,3 +962,70 @@ body.is-loading {
   transform: translateY(-4px);
   box-shadow: 0 0 16px rgba(0, 240, 255, 0.6);
 }
+
+
+/* EDUCATION TIMELINE */
+.edu-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-left: 34px;
+}
+
+.edu-timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(to bottom, #00f0ff, rgba(0, 240, 255, 0.1));
+}
+
+.edu-card {
+  position: relative;
+  margin: 0;
+}
+
+.edu-node {
+  position: absolute;
+  left: -34px;
+  top: 28px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #050510;
+  border: 2px solid #00f0ff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+}
+
+.edu-node.done {
+  background: #00f0ff;
+}
+
+.edu-current {
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.18);
+}
+
+.edu-pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #00ff88;
+  box-shadow: 0 0 8px #00ff88;
+  animation: eduPulse 1.4s infinite;
+}
+
+@keyframes eduPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.5); }
+}
+
+@media (max-width: 600px) {
+  .edu-timeline { padding-left: 28px; }
+  .edu-node { left: -28px; }
+}
