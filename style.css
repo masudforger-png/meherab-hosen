@@ -852,4 +852,22 @@ body.is-loading {
   background: rgba(0, 240, 255, 0.05);
 }
 
-
+.project-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  margin-bottom: 16px;
+}
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.4s ease;
+}
+.project-card:hover .project-thumb img {
+  transform: scale(1.06);
+}
