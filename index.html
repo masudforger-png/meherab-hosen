@@ -1,3 +1,4 @@
+  
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +10,188 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="./style.css?v=4">
+  <style>
+/* ===== MEHERAB HOSEN — CYBERPUNK AI / ROBOT PORTFOLIO ===== */
+:root{--bg:#050510;--cyan:#00f0ff;--pink:#ff2bd6;--violet:#8a5cff;--text:#c9d6ff;--muted:#8791b8;--card:rgba(10,14,32,.72);--line:rgba(0,240,255,.25);--f1:'Orbitron',sans-serif;--f2:'Rajdhani',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:var(--f2);font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:var(--pink);color:#fff}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#02030a}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),var(--pink));border-radius:8px}
+
+/* LOADER — CSS-only failsafe hides it after 3.2s even if JS fails */
+.loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s,visibility .6s;animation:loaderAuto .6s ease 3.2s forwards}
+.loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderAuto{to{opacity:0;visibility:hidden;pointer-events:none}}
+.loader-logo{font:800 3.4rem var(--f1);color:var(--cyan);text-shadow:0 0 22px var(--cyan)}
+.loader-logo span{color:var(--pink)}
+.loader-bar{width:min(260px,70vw);height:4px;background:rgba(0,240,255,.15);border-radius:4px;overflow:hidden}
+.loader-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));animation:fill 1.8s ease forwards}
+@keyframes fill{to{width:100%}}
+.loader-text{font:600 .8rem var(--f1);letter-spacing:4px;color:var(--muted)}
+.loader-dots::after{content:'';animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+
+/* BACKGROUND LAYERS */
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,240,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.05) 1px,transparent 1px);background-size:52px 52px;-webkit-mask:radial-gradient(ellipse at center,#000 30%,transparent 85%);mask:radial-gradient(ellipse at center,#000 30%,transparent 85%)}
+.cursor-glow{position:fixed;top:0;left:0;width:420px;height:420px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(0,240,255,.12),transparent 65%);transform:translate(-50%,-50%)}
+@media(hover:none){.cursor-glow{display:none}}
+
+/* HEADER */
+.header{position:fixed;top:0;left:0;right:0;height:68px;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:rgba(5,5,16,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+.header.scrolled{border-color:var(--line);box-shadow:0 6px 30px rgba(0,0,0,.5)}
+.logo{font:800 1.6rem var(--f1);color:var(--cyan);text-shadow:0 0 14px rgba(0,240,255,.6)}
+.logo span{color:var(--pink)}
+.nav{display:flex;gap:4px}
+.nav a{font:600 .7rem var(--f1);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:9px 12px;position:relative;transition:.25s}
+.nav a::after{content:'';position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--cyan);transform:scaleX(0);transition:.25s}
+.nav a:hover,.nav a.active{color:var(--cyan)}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+/* CSS-only hamburger: works even without JS */
+.nav-check{position:absolute;opacity:0;pointer-events:none}
+.menu-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;width:46px;height:42px;border:1px solid var(--line);border-radius:8px;background:rgba(0,240,255,.06);-webkit-tap-highlight-color:transparent}
+.menu-toggle span{display:block;width:22px;height:2px;background:var(--cyan);border-radius:2px;transition:.3s}
+.nav-check:checked ~ .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-check:checked ~ .menu-toggle span:nth-child(2){opacity:0}
+.nav-check:checked ~ .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;font:700 .78rem var(--f1);letter-spacing:2px;text-transform:uppercase;border:1px solid var(--cyan);color:var(--cyan);background:rgba(0,240,255,.05);cursor:pointer;transition:.25s;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.btn.primary{background:linear-gradient(120deg,var(--cyan),var(--violet));color:#02050f;border-color:transparent}
+.btn:hover{transform:translateY(-3px);filter:drop-shadow(0 0 12px rgba(0,240,255,.7))}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:120px 6% 60px;max-width:1300px;margin:auto}
+.eyebrow{font:600 .75rem var(--f1);letter-spacing:4px;color:var(--pink);margin-bottom:10px}
+.intro{font:600 1rem var(--f1);letter-spacing:3px;color:var(--muted)}
+.hero h1{font:800 clamp(2.4rem,6vw,4.6rem) var(--f1);line-height:1.1;margin:6px 0 14px;color:#fff;text-shadow:0 0 30px rgba(0,240,255,.25)}
+.hero h1 span,.section-heading h2 span{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.role-line{font:600 clamp(1.1rem,2.6vw,1.7rem) var(--f2);letter-spacing:1px}
+.role-line #typingText{color:var(--cyan);font-weight:700}
+.cursor{color:var(--pink);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-description{max-width:520px;margin:16px 0 28px;color:var(--muted);font-size:1.15rem}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:16px}
+.hero-status{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font:600 .72rem var(--f1);letter-spacing:2px;color:var(--cyan);border:1px solid var(--line);padding:9px 16px;border-radius:999px;background:rgba(0,240,255,.05)}
+.status-dot,.edu-pulse{width:9px;height:9px;border-radius:50%;background:#2dff8a;box-shadow:0 0 10px #2dff8a;animation:pulse 1.4s infinite;display:inline-block}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.5}}
+.hero-visual{position:relative;height:min(520px,90vw);display:grid;place-items:center;overflow:hidden}
+.image-ring{position:relative;width:min(270px,58vw);aspect-ratio:1}
+.glow-spinner{position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(var(--cyan),transparent 35%,var(--pink),transparent 75%,var(--cyan));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin 5s linear infinite;filter:drop-shadow(0 0 10px var(--cyan))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.image-inner{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0a1226;border:2px solid rgba(0,240,255,.3)}
+.image-inner img{width:100%;height:100%;object-fit:cover}
+.image-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font:800 4rem var(--f1);color:var(--cyan);text-shadow:0 0 20px var(--cyan)}
+.no-img img{display:none}.no-img .image-fallback{display:flex}
+.orbit{position:absolute;top:50%;left:50%;border:1px dashed rgba(0,240,255,.28);border-radius:50%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.orbit::after{content:'';position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.orbit-one{width:min(340px,76vw);animation:orb 14s linear infinite}
+.orbit-two{width:min(410px,88vw);animation:orb 20s linear infinite reverse;border-color:rgba(255,43,214,.25)}
+.orbit-three{width:min(470px,98vw);animation:orb 28s linear infinite}
+.orbit-four{width:min(520px,104vw);animation:orb 36s linear infinite reverse;border-color:rgba(138,92,255,.2)}
+@keyframes orb{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.floating-tag{position:absolute;font:700 .62rem var(--f1);letter-spacing:1.5px;padding:7px 12px;color:var(--cyan);background:rgba(5,5,16,.85);border:1px solid var(--line);border-radius:6px;box-shadow:0 0 14px rgba(0,240,255,.2);animation:float 5s ease-in-out infinite;z-index:2}
+.tag-one{top:8%;left:2%}.tag-two{top:20%;right:0;animation-delay:-1.2s;color:var(--pink);border-color:rgba(255,43,214,.4)}
+.tag-three{bottom:24%;left:0;animation-delay:-2.4s}.tag-four{bottom:14%;right:4%;animation-delay:-3.4s;color:var(--pink);border-color:rgba(255,43,214,.4)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.social-links{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:3}
+.social-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:rgba(5,5,16,.85);transition:.25s}
+.social-icon svg{width:19px;height:19px;fill:var(--cyan);transition:.25s}
+.social-icon:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 0 16px rgba(255,43,214,.5)}
+.social-icon:hover svg{fill:var(--pink)}
+.social-icon.empty{opacity:.35;cursor:default}
+
+/* SECTIONS */
+main{position:relative;z-index:1}
+.section{position:relative;max-width:1200px;margin:auto;padding:90px 6%}
+.section-heading{margin-bottom:44px}
+.section-heading p{font:600 .75rem var(--f1);letter-spacing:4px;color:var(--pink);margin-bottom:8px}
+.section-heading h2{font:800 clamp(1.8rem,4vw,2.7rem) var(--f1);color:#fff;letter-spacing:2px}
+.about-card,.contact-card{position:relative;padding:40px;background:var(--card);border:1px solid var(--line);clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);backdrop-filter:blur(8px)}
+.about-label{display:inline-block;font:700 .68rem var(--f1);letter-spacing:3px;color:#02050f;background:var(--cyan);padding:5px 12px;margin-bottom:16px}
+.about-card h3{font:700 clamp(1.2rem,2.6vw,1.7rem) var(--f1);color:#fff;margin-bottom:18px;line-height:1.35}
+.about-card p{margin-bottom:14px;font-size:1.12rem}
+.text-link{display:inline-block;margin-top:8px;font:700 .8rem var(--f1);letter-spacing:2px;color:var(--cyan);border-bottom:1px solid var(--cyan);padding-bottom:3px}
+.text-link:hover{color:var(--pink);border-color:var(--pink)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.neon-card{position:relative;padding:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.3s}
+.neon-card::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:.3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(0,240,255,.16),transparent 70%)}
+.neon-card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 10px 34px rgba(0,240,255,.18)}
+.neon-card:hover::before{opacity:1}
+.card-number{position:absolute;top:14px;right:18px;font:800 1.3rem var(--f1);color:rgba(0,240,255,.28)}
+.neon-card h3{font:700 .98rem var(--f1);letter-spacing:1px;color:var(--cyan);margin-bottom:10px;padding-right:36px}
+.neon-card p{color:var(--muted);font-size:1.05rem}
+.lang-tags,.experience-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lang-tags span,.experience-tags span{font:600 .85rem var(--f2);padding:4px 12px;border:1px solid rgba(0,240,255,.35);border-radius:999px;color:var(--text);background:rgba(0,240,255,.06)}
+
+/* EXPERIENCE / EDUCATION */
+.experience-card{position:relative;display:flex;gap:24px;align-items:flex-start;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:.3s}
+.experience-card:hover{border-color:var(--cyan);box-shadow:0 10px 34px rgba(0,240,255,.15)}
+.company-logo-frame{flex:none;width:84px;height:84px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:rgba(0,240,255,.06)}
+.company-logo{width:52px;height:52px;object-fit:contain}
+.experience-date{display:flex;align-items:center;gap:10px;font:700 .72rem var(--f1);letter-spacing:2px;color:var(--pink);margin-bottom:6px}
+.experience-info h3{font:700 1.15rem var(--f1);color:#fff;margin-bottom:6px}
+.experience-info p:not(.experience-date){color:var(--muted);margin-top:12px;font-size:1.08rem}
+.company-link{display:inline-block;margin:4px 0;font:700 .78rem var(--f1);letter-spacing:1.5px;color:var(--cyan)}
+.company-link:hover{color:var(--pink)}
+.edu-timeline{position:relative;display:grid;gap:22px;padding-left:36px}
+.edu-timeline::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--pink),var(--cyan))}
+.edu-card{display:block}
+.edu-node{position:absolute;left:-35px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 14px var(--pink)}
+.edu-node.done{background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.edu-current{border-color:rgba(255,43,214,.5)}
+
+/* PROJECTS */
+.project-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.project-card{display:flex;flex-direction:column}
+.project-thumb{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:10px;border:1px solid var(--line);margin-bottom:16px;background:#0a1226}
+.project-thumb img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.project-card:hover .project-thumb img{transform:scale(1.07)}
+.project-card .lang-tags{margin:12px 0 4px}
+.project-status{align-self:flex-start;font:700 .62rem var(--f1);letter-spacing:2px;color:var(--pink);border:1px solid rgba(255,43,214,.45);padding:5px 10px;border-radius:6px;margin-top:auto;margin-top:16px}
+
+/* CONTACT */
+.contact-card{max-width:760px;margin:auto}
+.contact-card h3{font:700 1.5rem var(--f1);color:#fff;margin-bottom:6px}
+.contact-card>p{color:var(--muted);margin-bottom:22px}
+#contactForm{display:grid;gap:14px}
+#contactForm input,#contactForm textarea{width:100%;padding:14px 16px;background:rgba(2,4,14,.8);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;outline:none;transition:.25s}
+#contactForm input:focus,#contactForm textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,240,255,.15)}
+#contactForm button{justify-self:start}
+.resume-wrap{margin-top:26px;text-align:center}
+.resume-btn{border-color:var(--pink);color:var(--pink);background:rgba(255,43,214,.06)}
+.resume-btn:hover{filter:drop-shadow(0 0 12px rgba(255,43,214,.7))}
+
+/* FOOTER / TOAST */
+.footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:30px 6% 90px;border-top:1px solid var(--line);color:var(--muted);background:rgba(2,3,10,.7)}
+.back-top{font:700 .72rem var(--f1);letter-spacing:2px;color:var(--cyan)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);z-index:300;font:700 .75rem var(--f1);letter-spacing:1.5px;color:#02050f;background:var(--cyan);padding:12px 20px;border-radius:8px;opacity:0;transition:.35s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:110px}
+  .hero-description{margin-inline:auto}.hero-buttons{justify-content:center}
+  .hero-visual{height:min(480px,110vw)}
+}
+@media(max-width:860px){
+  .menu-toggle{display:flex}
+  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:14px 6% 22px;background:rgba(5,5,16,.97);border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .35s,visibility .35s}
+  .nav-check:checked ~ .nav{transform:none;visibility:visible}
+  .nav a{padding:13px 8px;font-size:.8rem}
+}
+@media(max-width:600px){
+  body{font-size:17px}.section{padding:70px 5%}
+  .about-card,.contact-card{padding:26px 20px}
+  .experience-card{flex-direction:column;padding:22px}
+  .floating-tag{font-size:.54rem;padding:5px 8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style>
 </head>
 <body>
 
@@ -27,7 +209,8 @@
   <header class="header">
     <a href="#home" class="logo">MF<span>.</span></a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <input type="checkbox" id="navCheck" class="nav-check" aria-hidden="true">
+    <label for="navCheck" class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></label>
 
     <nav class="nav" id="nav">
       <a href="#home">Home</a>
@@ -487,4 +670,511 @@
         <article class="neon-card">
           <h3>AI Solutions</h3>
           <p>Chatbots, automation and AI tool integration to save time and boost productivity.</p>
+        </article>
+        <article class="neon-card">
+          <h3>Prompt Engineering</h3>
+          <p>Custom prompts and AI workflows that get reliable, high-quality results from tools like Claude and ChatGPT.</p>
+        </article>
+        <article class="neon-card">
+          <h3>AI Analysis & Research</h3>
+          <p>Analyzing data, AI tools and trends to find the right solution for your needs.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECRET SKILLS -->
+    <section class="section" id="beyond">
+      <div class="section-heading">
+        <p>07 / BEYOND CODE</p>
+        <h2>SECRET <span>SKILLS</span></h2>
+      </div>
+
+      <div class="card-grid">
+        <article class="neon-card">
+          <span class="card-number">01</span>
+          <h3>AI Content Creation</h3>
+          <p>Creating videos, images, scripts and creative content with AI tools.</p>
+        </article>
+        <article class="neon-card">
+          <span class="card-number">02</span>
+          <h3>Editing Knowledge</h3>
+          <p>Video and photo editing with a creative eye.</p>
+        </article>
+        <article class="neon-card">
+          <span class="card-number">03</span>
+          <h3>Singing</h3>
+          <p>Passionate about music and vocal performance.</p>
+        </article>
+        <article class="neon-card">
+          <span class="card-number">04</span>
+          <h3>Game Tester</h3>
+          <p>Finding bugs and testing gameplay to improve game quality.</p>
+        </article>
+        <article class="neon-card">
+          <span class="card-number">05</span>
+          <h3>Free Fire Casting</h3>
+          <p>Energetic game commentary and match casting.</p>
+        </article>
+        <article class="neon-card">
+          <span class="card-number">06</span>
+          <h3>Languages</h3>
+          <div class="lang-tags">
+            <span>Arabic</span>
+            <span>English</span>
+            <span>Urdu</span>
+            <span>Turkish</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="section-heading">
+        <p>08 / GET IN TOUCH</p>
+        <h2>CONTACT <span>ME</span></h2>
+      </div>
+
+      <div class="contact-card">
+        <h3>Have a project in mind?</h3>
+        <p>Let's connect and create something amazing together.</p>
+
+        <form id="contactForm">
+          <input type="text" id="name" placeholder="Your Name" required>
+          <input type="email" id="email" placeholder="Your Email" required>
+          <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn primary">Send Message ↗</button>
+        </form>
+
+        <div class="resume-wrap">
+          <a href="./assets/resume.pdf" class="btn resume-btn" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-eye"></i> View Resume
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <a href="#home" class="logo">MF<span>.</span></a>
+    <p>© <span id="year"></span> Meherab Hosen . All rights reserved.</p>
+    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+  </footer>
+
+  <script>
+/* ===== MEHERAB HOSEN PORTFOLIO — script.js ===== */
+(() => {
+  'use strict';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* ---- Loader (never gets stuck) ---- */
+  const loader = $('#loader');
+  const hideLoader = () => {
+    if (!loader || loader.dataset.done) return;
+    loader.dataset.done = '1';
+    loader.classList.add('hide');
+    setTimeout(() => loader.remove(), 800);
+  };
+  window.addEventListener('load', () => setTimeout(hideLoader, 900));
+  setTimeout(hideLoader, 2200);
+
+  /* ---- Year ---- */
+  const yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* ---- Typing effect ---- */
+  const roles = ['Software Engineer', 'Web Developer', 'AI Engineer', 'Data Analyst'];
+  const typed = $('#typingText');
+  if (typed) {
+    let r = 0, c = 0, del = false;
+    (function type() {
+      const word = roles[r];
+      typed.textContent = word.slice(0, c);
+      if (!del && c < word.length) c++;
+      else if (!del) { del = true; return setTimeout(type, 1400); }
+      else if (c > 0) c--;
+      else { del = false; r = (r + 1) % roles.length; }
+      setTimeout(type, del ? 45 : 90);
+    })();
+  }
+
+  /* ---- Mobile menu ---- */
+  const chk = $('#navCheck');
+  $$('#nav a').forEach(a => a.addEventListener('click', () => { if (chk) chk.checked = false; }));
+
+  /* ---- Header shadow ---- */
+  const header = $('.header');
+  const onScroll = () => header && header.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---- Active nav link on scroll ---- */
+  if ('IntersectionObserver' in window) {
+    const links = $$('.nav a');
+    const spy = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    $$('main section[id]').forEach(s => spy.observe(s));
+
+  }
+
+  /* ---- Card glow follows pointer + cursor glow ---- */
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest && e.target.closest('.neon-card');
+    if (card) {
+      const b = card.getBoundingClientRect();
+      card.style.setProperty('--mx', e.clientX - b.left + 'px');
+      card.style.setProperty('--my', e.clientY - b.top + 'px');
+    }
+    const g = $('.cursor-glow');
+    if (g) { g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'; }
+  });
+
+  /* ---- Profile image fallback ---- */
+  const img = $('#profileImage');
+  if (img) {
+    const fail = () => img.closest('.image-inner').classList.add('no-img');
+    img.addEventListener('error', fail);
+    if (img.complete && img.naturalWidth === 0) fail();
+  }
+
+  /* ---- Social links (empty ones are dimmed) ---- */
+  $$('.social-icon').forEach(a => {
+    const link = a.dataset.link || a.getAttribute('href');
+    if (link) a.setAttribute('href', link);
+    else { a.classList.add('empty'); a.addEventListener('click', e => e.preventDefault()); }
+  });
+
+  /* ---- Toast + contact form ---- */
+  function toast(msg) {
+    let t = $('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 3200);
+  }
+  const form = $('#contactForm');
+  if (form) form.addEventListener('submit', e => {
+    e.preventDefault();
+    toast('MESSAGE SENT ✔ THANK YOU!');
+    form.reset();
+  });
+})();
+
+
+/* ===== AI NEURAL BACKGROUND + ROBOT MASCOT + ROBOTIC SOUNDS ===== */
+(() => {
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CYAN = '0,240,255', PINK = '255,43,214';
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #aiCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    .robot-bot{position:fixed;right:18px;bottom:18px;width:92px;z-index:50;cursor:pointer;filter:drop-shadow(0 0 10px rgba(${CYAN},.55));animation:botFloat 4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+    .robot-bot svg{width:100%;height:auto;display:block}
+    .robot-bot .bubble{position:absolute;right:100%;bottom:70%;margin-right:8px;white-space:nowrap;font:600 12px 'Orbitron',monospace;letter-spacing:1px;color:#00f0ff;background:rgba(5,5,16,.9);border:1px solid rgba(${CYAN},.6);border-radius:8px;padding:6px 10px;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
+    .robot-bot .bubble.show{opacity:1;transform:none}
+    .bot-eye{transform-box:fill-box;transform-origin:center;animation:botBlink 5s infinite}
+    .bot-ant{animation:antPulse 1.2s ease-in-out infinite}
+    @keyframes botFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes botBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+    @keyframes antPulse{0%,100%{opacity:1}50%{opacity:.25}}
+    .sound-toggle{position:fixed;left:18px;bottom:18px;z-index:50;font:600 11px 'Orbitron',monospace;letter-spacing:1.5px;color:#00f0ff;background:rgba(5,5,16,.85);border:1px solid rgba(${CYAN},.55);border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 0 14px rgba(${CYAN},.25)}
+    .sound-toggle.off{color:#7a7f99;border-color:rgba(122,127,153,.5);box-shadow:none}
+    @media(max-width:600px){.robot-bot{width:70px;right:10px;bottom:10px}.sound-toggle{left:10px;bottom:10px;font-size:10px;padding:8px 11px}}`;
+  document.head.appendChild(style);
+
+  /* ---------- NEURAL NETWORK CANVAS ---------- */
+  const canvas = document.createElement('canvas');
+  canvas.id = 'aiCanvas';
+  document.body.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, nodes = [], pulses = [], rings = [];
+  const mouse = { x: -999, y: -999 };
+  const LABELS = ['NEURAL_NET', 'LLM', 'RAG', 'GPU 87%', 'AGENT', 'PROMPT', 'TENSOR', 'API/200', 'CORE_01', 'DATA'];
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.max(28, Math.min(85, Math.floor(W * H / 16000)));
+    nodes = Array.from({ length: n }, (_, i) => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + 1,
+      label: i % 9 === 0 ? LABELS[(i / 9 | 0) % LABELS.length] : null
+    }));
+    pulses = [];
+  }
+  addEventListener('resize', resize);
+  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  const LINK = () => (W < 600 ? 110 : 150);
+
+  function spawnPulse() {
+    const a = nodes[Math.random() * nodes.length | 0];
+    let best = null, bd = LINK();
+    for (const b of nodes) {
+      if (b === a) continue;
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < bd && Math.random() < .5) { bd = d; best = b; }
+    }
+    if (best) pulses.push({ a, b: best, t: 0, s: .015 + Math.random() * .02, hops: 3 });
+  }
+
+  let scanY = 0, last = 0, spawnT = 0, running = true;
+  function frame(ts) {
+    if (!running) return;
+    const dt = Math.min(ts - last, 50); last = ts;
+    ctx.clearRect(0, 0, W, H);
+    const L = LINK();
+    for (const n of nodes) {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > W) n.vx *= -1;
+      if (n.y < 0 || n.y > H) n.vy *= -1;
+    }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < L) {
+          ctx.strokeStyle = `rgba(${CYAN},${(1 - d / L) * .22})`;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      const m = nodes[i], md = Math.hypot(m.x - mouse.x, m.y - mouse.y);
+      if (md < L * 1.4) {
+        ctx.strokeStyle = `rgba(${PINK},${(1 - md / (L * 1.4)) * .55})`;
+        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    }
+    ctx.font = '10px monospace';
+    for (const n of nodes) {
+      ctx.fillStyle = `rgba(${CYAN},.85)`; ctx.shadowColor = `rgba(${CYAN},1)`; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+      if (n.label) {
+        ctx.fillStyle = `rgba(${CYAN},.4)`; ctx.strokeStyle = `rgba(${CYAN},.25)`;
+        ctx.strokeRect(n.x + 6, n.y - 14, ctx.measureText(n.label).width + 8, 14);
+        ctx.fillText(n.label, n.x + 10, n.y - 4);
+      }
+    }
+    spawnT += dt;
+    if (spawnT > 260 && pulses.length < 18) { spawnT = 0; spawnPulse(); }
+    for (let i = pulses.length - 1; i >= 0; i--) {
+      const p = pulses[i]; p.t += p.s;
+      const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
+      ctx.fillStyle = `rgba(${PINK},1)`; ctx.shadowColor = `rgba(${PINK},1)`; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+      if (p.t >= 1) {
+        pulses.splice(i, 1);
+        if (p.hops > 0) {
+          let best = null, bd = L;
+          for (const n of nodes) {
+            if (n === p.b || n === p.a) continue;
+            const d = Math.hypot(p.b.x - n.x, p.b.y - n.y);
+            if (d < bd && Math.random() < .6) { bd = d; best = n; }
+          }
+          if (best) pulses.push({ a: p.b, b: best, t: 0, s: p.s, hops: p.hops - 1 });
+        }
+      }
+    }
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const r = rings[i]; r.r += 2.6; r.a -= .02;
+      if (r.a <= 0) { rings.splice(i, 1); continue; }
+      ctx.strokeStyle = `rgba(${CYAN},${r.a})`; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = `rgba(${PINK},${r.a * .6})`; ctx.beginPath(); ctx.arc(r.x, r.y, r.r * .6, 0, 6.283); ctx.stroke();
+    }
+    scanY = (scanY + .6) % (H + 120);
+    const g = ctx.createLinearGradient(0, scanY - 60, 0, scanY);
+    g.addColorStop(0, `rgba(${CYAN},0)`); g.addColorStop(1, `rgba(${CYAN},.07)`);
+    ctx.fillStyle = g; ctx.fillRect(0, scanY - 60, W, 60);
+    requestAnimationFrame(frame);
+  }
+  resize();
+  if (!reduce) requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (running && !reduce) { last = performance.now(); requestAnimationFrame(frame); }
+  });
+
+  /* ---------- ROBOT MASCOT (bottom-right) ---------- */
+  const bot = document.createElement('div');
+  bot.className = 'robot-bot';
+  bot.setAttribute('aria-label', 'AI robot assistant');
+  bot.innerHTML = `<div class="bubble" id="botBubble">SYSTEM ONLINE</div>
+    <svg viewBox="0 0 120 130"><line x1="60" y1="8" x2="60" y2="26" stroke="#00f0ff" stroke-width="3"/><circle class="bot-ant" cx="60" cy="8" r="5" fill="#ff2bd6"/>
+      <rect x="14" y="48" width="9" height="26" rx="3" fill="#0a1a2e" stroke="#00f0ff" stroke-width="2"/><rect x="97" y="48" width="9" height="26" rx="3" fill="#0a1a2e" stroke="#00f0ff" stroke-width="2"/>
+      <rect x="22" y="26" width="76" height="68" rx="16" fill="#071225" stroke="#00f0ff" stroke-width="3"/><rect x="32" y="40" width="56" height="30" rx="10" fill="#02060f" stroke="rgba(0,240,255,.5)" stroke-width="1.5"/>
+      <g class="bot-eye"><circle cx="46" cy="55" r="8" fill="#00f0ff"/><circle class="pupil" cx="46" cy="55" r="3" fill="#02060f"/></g>
+      <g class="bot-eye"><circle cx="74" cy="55" r="8" fill="#00f0ff"/><circle class="pupil" cx="74" cy="55" r="3" fill="#02060f"/></g>
+      <g stroke="#00f0ff" stroke-width="2" stroke-linecap="round"><line x1="44" y1="80" x2="44" y2="88"/><line x1="52" y1="80" x2="52" y2="88"/><line x1="60" y1="80" x2="60" y2="88"/><line x1="68" y1="80" x2="68" y2="88"/><line x1="76" y1="80" x2="76" y2="88"/></g>
+      <rect x="42" y="96" width="36" height="10" rx="3" fill="#0a1a2e" stroke="#00f0ff" stroke-width="2"/><rect x="28" y="106" width="64" height="20" rx="8" fill="#071225" stroke="#00f0ff" stroke-width="2.5"/>
+      <circle cx="46" cy="116" r="3" fill="#ff2bd6"/><circle cx="60" cy="116" r="3" fill="#00f0ff"/><circle cx="74" cy="116" r="3" fill="#00f0ff"/></svg>`;
+  document.body.appendChild(bot);
+  const pupils = bot.querySelectorAll('.pupil');
+  addEventListener('pointermove', e => {
+    const r = bot.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    const d = Math.hypot(dx, dy) || 1, k = Math.min(d / 200, 1) * 3.5;
+    pupils.forEach(p => p.setAttribute('transform', `translate(${dx / d * k},${dy / d * k})`));
+  });
+  const bubble = bot.querySelector('#botBubble');
+  let bt;
+  const SAYS = ['SYSTEM ONLINE', 'BEEP BOOP', 'SCANNING...', 'HELLO HUMAN', 'AI CORE ACTIVE', 'HIRE MEHERAB'];
+  const say = t => { bubble.textContent = t; bubble.classList.add('show'); clearTimeout(bt); bt = setTimeout(() => bubble.classList.remove('show'), 2200); };
+
+  /* ---------- ROBOTIC SOUNDS (Web Audio — no audio files) ---------- */
+  let AC = null, soundOn = true;
+  try { soundOn = localStorage.getItem('robotSound') !== 'off'; } catch (e) {}
+  function audio() {
+    if (!AC) { const Ctor = window.AudioContext || window.webkitAudioContext; if (Ctor) AC = new Ctor(); }
+    if (AC && AC.state !== 'running') AC.resume();
+    return AC;
+  }
+  function tone(freq, dur, type = 'square', vol = .08, slideTo = null, delay = 0) {
+    if (!soundOn) return; const a = audio(); if (!a) return;
+    const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .02);
+  }
+  function noise(dur = .03, vol = .08) {
+    if (!soundOn) return; const a = audio(); if (!a) return;
+    const len = Math.max(1, a.sampleRate * dur | 0), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const s = a.createBufferSource(), g = a.createGain(), f = a.createBiquadFilter();
+    f.type = 'highpass'; f.frequency.value = 2500; g.gain.value = vol;
+    s.buffer = buf; s.connect(f); f.connect(g); g.connect(a.destination); s.start();
+  }
+  const sfx = {
+    click() { tone(1800, .06, 'square', .12, 450); noise(.03, .1); tone(220, .1, 'sawtooth', .08, 90, .02); },
+    hover() { tone(1200 + Math.random() * 400, .035, 'sine', .035); },
+    boot()  { [440, 660, 880, 1320].forEach((f, i) => tone(f, .09, 'square', .07, f * 1.2, i * .09)); noise(.06, .05); },
+    chirp() { tone(900, .08, 'square', .09, 1500); tone(1500, .08, 'square', .09, 700, .1); tone(1100, .12, 'sawtooth', .07, 1800, .2); }
+  };
+
+  const btn = document.createElement('button');
+  btn.className = 'sound-toggle' + (soundOn ? '' : ' off');
+  btn.setAttribute('aria-label', 'Toggle robotic sounds');
+  const label = () => (btn.textContent = soundOn ? '◉ SOUND: ON' : '○ SOUND: OFF');
+  label();
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    soundOn = !soundOn;
+    try { localStorage.setItem('robotSound', soundOn ? 'on' : 'off'); } catch (err) {}
+    btn.classList.toggle('off', !soundOn); label();
+    if (soundOn) sfx.boot();
+  });
+  document.body.appendChild(btn);
+
+  let booted = false, lastHover = 0;
+  // EVERY tap/click on the page makes a robotic click
+  document.addEventListener('pointerdown', e => {
+    audio();
+    rings.push({ x: e.clientX, y: e.clientY, r: 4, a: .7 });
+    if (e.target.closest('.sound-toggle') || e.target.closest('.robot-bot')) return;
+    sfx.click();
+    if (!booted) { booted = true; setTimeout(sfx.boot, 170); }
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') sfx.click(); });
+  document.addEventListener('pointerover', e => {
+    const t = e.target.closest && e.target.closest('.nav a,.btn,.neon-card,.social-icon,.logo,.menu-toggle');
+    const now = performance.now();
+    if (t && e.pointerType === 'mouse' && now - lastHover > 120) { lastHover = now; sfx.hover(); }
+  });
+  bot.addEventListener('click', () => { sfx.chirp(); say(SAYS[Math.random() * SAYS.length | 0]); });
+  setTimeout(() => say('SYSTEM ONLINE'), 1800);
+})();
+
+/* ===== FLOATING BACKGROUND ROBOTS =====
+   Want your OWN robot pictures? Put PNG/WebP files in ./assets/ and list them here,
+   e.g. const ROBOT_IMAGES = ['./assets/robot1.png','./assets/robot2.png'];  */
+(() => {
+  'use strict';
+  const ROBOT_IMAGES = [];
+  const C = '#00f0ff', P = '#ff2bd6', V = '#8a5cff';
+  const S = 'stroke="currentColor" stroke-width="3"';
+  const D = 'fill="#071225"';
+
+  const ART = {
+    head: `<svg viewBox="0 0 120 130"><line x1="60" y1="8" x2="60" y2="26" ${S}/><circle cx="60" cy="8" r="5" fill="currentColor"/>
+      <rect x="14" y="48" width="9" height="26" rx="3" ${D} ${S}/><rect x="97" y="48" width="9" height="26" rx="3" ${D} ${S}/>
+      <rect x="22" y="26" width="76" height="68" rx="16" ${D} ${S}/><rect x="32" y="40" width="56" height="30" rx="10" fill="#02060f" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/>
+      <circle cx="46" cy="55" r="8" fill="currentColor"/><circle cx="74" cy="55" r="8" fill="currentColor"/>
+      <path d="M42 83h36" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/><rect x="42" y="96" width="36" height="10" rx="3" ${D} ${S}/></svg>`,
+    body: `<svg viewBox="0 0 120 200"><line x1="60" y1="3" x2="60" y2="12" ${S}/><circle cx="60" cy="3" r="3" fill="currentColor"/>
+      <rect x="36" y="12" width="48" height="40" rx="10" ${D} ${S}/><rect x="42" y="24" width="36" height="13" rx="6" fill="#02060f"/>
+      <circle cx="52" cy="30" r="3.5" fill="currentColor"/><circle cx="68" cy="30" r="3.5" fill="currentColor"/>
+      <rect x="52" y="52" width="16" height="8" ${D} ${S}/><rect x="26" y="60" width="68" height="66" rx="12" ${D} ${S}/>
+      <circle cx="60" cy="90" r="12" fill="#02060f" ${S}/><circle cx="60" cy="90" r="5" fill="currentColor"/>
+      <rect x="8" y="64" width="14" height="58" rx="7" ${D} ${S}/><rect x="98" y="64" width="14" height="58" rx="7" ${D} ${S}/>
+      <rect x="38" y="128" width="16" height="48" rx="6" ${D} ${S}/><rect x="66" y="128" width="16" height="48" rx="6" ${D} ${S}/>
+      <rect x="32" y="176" width="28" height="14" rx="5" ${D} ${S}/><rect x="60" y="176" width="28" height="14" rx="5" ${D} ${S}/></svg>`,
+    drone: `<svg viewBox="0 0 140 90"><line x1="8" y1="22" x2="50" y2="22" ${S}/><line x1="90" y1="22" x2="132" y2="22" ${S}/>
+      <line x1="30" y1="22" x2="30" y2="40" ${S}/><line x1="110" y1="22" x2="110" y2="40" ${S}/><path d="M30 40L52 52M110 40L88 52" ${S} fill="none"/>
+      <ellipse cx="70" cy="56" rx="30" ry="22" ${D} ${S}/><circle cx="70" cy="56" r="12" fill="#02060f" ${S}/><circle cx="70" cy="56" r="5" fill="currentColor"/>
+      <path d="M52 78l-6 8M88 78l6 8" ${S}/></svg>`,
+    chip: `<svg viewBox="0 0 120 120"><g ${S} stroke-linecap="round"><path d="M42 8v22M60 8v22M78 8v22M42 90v22M60 90v22M78 90v22M8 42h22M8 60h22M8 78h22M90 42h22M90 60h22M90 78h22"/></g>
+      <rect x="30" y="30" width="60" height="60" rx="9" ${D} ${S}/><text x="60" y="68" text-anchor="middle" font-family="Orbitron,monospace" font-weight="800" font-size="22" fill="currentColor">AI</text></svg>`,
+    orb: `<svg viewBox="0 0 120 130"><line x1="60" y1="6" x2="60" y2="24" ${S}/><circle cx="60" cy="6" r="5" fill="currentColor"/>
+      <circle cx="60" cy="74" r="44" ${D} ${S}/><ellipse cx="60" cy="68" rx="30" ry="18" fill="#02060f" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/>
+      <circle cx="49" cy="68" r="6" fill="currentColor"/><circle cx="71" cy="68" r="6" fill="currentColor"/>
+      <path d="M46 94q14 10 28 0" fill="none" ${S}/><circle cx="12" cy="76" r="7" ${D} ${S}/><circle cx="108" cy="76" r="7" ${D} ${S}/></svg>`
+  };
+
+  // kind, colour, left %, top %, width px, float seconds, parallax depth, dx, dy
+  const BOTS = [
+    ['head', C, 4, 12, 120, 17, 1.0, 30, -40],
+    ['body', P, 86, 18, 84, 21, 0.6, -26, 34],
+    ['drone', V, 70, 56, 130, 14, 1.3, -50, -26],
+    ['chip', C, 12, 62, 88, 19, 0.8, 24, 30],
+    ['orb', P, 40, 84, 96, 16, 1.1, 40, -30],
+    ['body', C, 56, 8, 62, 24, 0.5, 20, 40],
+    ['head', V, 92, 74, 80, 18, 0.9, -30, -34],
+    ['drone', P, 28, 36, 90, 22, 0.7, 36, 22]
+  ];
+
+  const css = document.createElement('style');
+  css.textContent = `
+    .bg-robots{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+    .bgbot{position:absolute;opacity:.5;transition:transform .35s ease-out}
+    .bgbot>div{animation:bgFloat var(--t,16s) ease-in-out infinite alternate;filter:drop-shadow(0 0 12px currentColor)}
+    .bgbot svg,.bgbot img{width:100%;height:auto;display:block}
+    @keyframes bgFloat{0%{transform:translate(0,0) rotate(-6deg)}100%{transform:translate(var(--dx),var(--dy)) rotate(8deg)}}
+    @media(max-width:700px){.bgbot{opacity:.32}.bgbot:nth-child(n+6){display:none}.bgbot{width:calc(var(--w) * .62)!important}}
+    @media(prefers-reduced-motion:reduce){.bgbot>div{animation:none}}`;
+  document.head.appendChild(css);
+
+  const layer = document.createElement('div');
+  layer.className = 'bg-robots';
+  const kinds = Object.keys(ART);
+  const els = BOTS.map(([k, col, l, t, w, dur, depth, dx, dy], i) => {
+    const el = document.createElement('div');
+    el.className = 'bgbot';
+    el.style.cssText = `left:${l}%;top:${t}%;width:${w}px;color:${col};--w:${w}px`;
+    const inner = document.createElement('div');
+    inner.style.cssText = `--t:${dur}s;--dx:${dx}px;--dy:${dy}px;animation-delay:${-i * 2.3}s`;
+    inner.innerHTML = ROBOT_IMAGES.length
+      ? `<img src="${ROBOT_IMAGES[i % ROBOT_IMAGES.length]}" alt="" loading="lazy">`
+      : ART[k] || ART[kinds[i % kinds.length]];
+    el.appendChild(inner); el.dataset.depth = depth;
+    layer.appendChild(el);
+    return el;
+  });
+  const canvas = document.getElementById('aiCanvas');
+  canvas ? canvas.after(layer) : document.body.prepend(layer);
+
+  addEventListener('pointermove', e => {
+    const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
+    els.forEach(el => {
+      const d = +el.dataset.depth * 34;
+      el.style.transform = `translate(${-nx * d}px,${-ny * d}px)`;
+    });
+  });
+})();
+
+</script>
   
+</body>
+</html>
