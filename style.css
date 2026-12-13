@@ -1524,3 +1524,71 @@ footer p,
     }
 
 }
+
+/* MOBILE LAYOUT EMERGENCY FIX */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    header {
+        width: 100%;
+    }
+
+    .hero {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 60px 20px;
+        gap: 70px;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .radar-container {
+        width: 100%;
+        max-width: 350px;
+        margin: auto;
+    }
+
+    .system-panel {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 90%;
+        margin: 0 auto 50px;
+    }
+
+    .panel-item {
+        min-width: 0;
+        padding: 18px 12px;
+    }
+
+    .content-section {
+        width: 100%;
+        padding: 65px 7%;
+    }
+
+    .card-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .info-card {
+        width: 100%;
+        padding: 25px;
+    }
+
+    footer {
+        width: 100%;
+        padding: 30px 15px;
+    }
+
+}
