@@ -1,988 +1,186 @@
-/* =========================================
-   GHOST PROTOCOL — COMPLETE JAVASCRIPT
-========================================= */
+(() => {
+  "use strict";
+  const $ = (s, root=document) => root.querySelector(s);
 
-document.addEventListener("DOMContentLoaded", () => {
+  // Preloader always exits, even if an external library or image fails.
+  const preloader = $("#preloader");
+  const hideLoader = () => { if (preloader) { preloader.classList.add("done"); setTimeout(() => preloader.remove(), 800); } };
+  window.addEventListener("load", hideLoader, { once:true });
+  setTimeout(hideLoader, 2600);
 
-    "use strict";
+  // Navigation
+  const menuToggle = $("#menuToggle"), navigation = $("#navigation");
+  if (menuToggle && navigation) {
+    menuToggle.addEventListener("click", () => navigation.classList.toggle("open"));
+    navigation.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navigation.classList.remove("open")));
+  }
 
-    // =====================================
-    // 01. PRELOADER
-    // =====================================
+  // Scroll progress and back-to-top
+  const progress = $("#scrollProgress"), backTop = $("#backTop");
+  const updateScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (progress) progress.style.width = `${max > 0 ? scrollY / max * 100 : 0}%`;
+    if (backTop) backTop.classList.toggle("show", scrollY > 500);
+  };
+  addEventListener("scroll", updateScroll, { passive:true }); updateScroll();
+  if (backTop) backTop.addEventListener("click", () => scrollTo({top:0, behavior:"smooth"}));
+  const year = $("#year"); if (year) year.textContent = new Date().getFullYear();
 
-    const preloader = document.getElementById("preloader");
+  // Signal display is intentionally illustrative.
+  const signal = $("#signalValue"), meter = $("#signalMeter");
+  setInterval(() => {
+    const value = (97 + Math.random() * 2.9).toFixed(1);
+    if (signal) signal.innerHTML = `${value}<span>%</span>`;
+    if (meter) meter.style.width = `${value}%`;
+  }, 1800);
 
-    let preloaderClosed = false;
-
-    function hidePreloader() {
-
-        if (preloaderClosed) return;
-
-        preloaderClosed = true;
-
-        if (preloader) {
-
-            preloader.classList.add("hide");
-
-            setTimeout(() => {
-                preloader.remove();
-            }, 700);
-
-        }
-
+  // Radar audio: browser audio is created only after a direct user gesture.
+  let audioContext = null, soundOn = false, soundTimer = null;
+  const soundButton = $("#soundToggle"), soundNote = $("#soundNote");
+  function playPing() {
+    if (!audioContext || audioContext.state !== "running") return;
+    const osc = audioContext.createOscillator(), gain = audioContext.createGain();
+    osc.type = "sine"; osc.frequency.setValueAtTime(880, audioContext.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(520, audioContext.currentTime + .16);
+    gain.gain.setValueAtTime(.0001, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.07, audioContext.currentTime + .015);
+    gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + .22);
+    osc.connect(gain); gain.connect(audioContext.destination);
+    osc.start(); osc.stop(audioContext.currentTime + .23);
+  }
+  if (soundButton) soundButton.addEventListener("click", async () => {
+    try {
+      if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioContext.state === "suspended") await audioContext.resume();
+      soundOn = !soundOn;
+      if (soundOn) {
+        playPing(); soundTimer = setInterval(playPing, 1450);
+        soundButton.textContent = "Ⅱ DISABLE SIGNAL SOUND";
+        if (soundNote) soundNote.textContent = "AUDIO ON · CLICK TO DISABLE";
+      } else {
+        clearInterval(soundTimer); soundButton.textContent = "▶ ENABLE SIGNAL SOUND";
+        if (soundNote) soundNote.textContent = "AUDIO OFF · USER CONTROLLED";
+      }
+    } catch (e) {
+      if (soundNote) soundNote.textContent = "AUDIO NOT AVAILABLE IN THIS BROWSER";
     }
+  });
 
-    window.addEventListener("load", hidePreloader, { once: true });
+  // Three.js Earth. If CDN or texture is unavailable, show a CSS fallback rather than blocking the page.
+  const canvas = $("#globeCanvas");
+  if (canvas && window.THREE) {
+    let renderer, scene, camera, earthGroup, earth, animationId;
+    let isDragging = false, previous = {x:0,y:0}, targetX = 0, targetY = 0;
+    let autoRotate = true, zoom = 5.3;
+    const lat = $("#latValue"), lon = $("#lonValue");
+    try {
+      renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.8));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
+      camera.position.z = zoom;
+      earthGroup = new THREE.Group(); scene.add(earthGroup);
 
-    // Fallback: prevent infinite loading.
-    setTimeout(hidePreloader, 2800);
+      scene.add(new THREE.AmbientLight(0x9acfff, 1.25));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.2); keyLight.position.set(4,2,5); scene.add(keyLight);
+      const blueLight = new THREE.PointLight(0x168cff, 2.2, 12); blueLight.position.set(-4,-1,-3); scene.add(blueLight);
 
+      const textureLoader = new THREE.TextureLoader();
+      const earthTexture = textureLoader.load("https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg");
+      earthTexture.colorSpace = THREE.SRGBColorSpace;
+      const earthGeo = new THREE.SphereGeometry(1.48, 96, 96);
+      const earthMat = new THREE.MeshPhongMaterial({map:earthTexture, shininess:12, specular:new THREE.Color(0x315b80)});
+      earth = new THREE.Mesh(earthGeo, earthMat); earthGroup.add(earth);
 
-    // =====================================
-    // 02. MOBILE NAVIGATION
-    // =====================================
+      const cloudTexture = textureLoader.load("https://threejs.org/examples/textures/planets/earth_clouds_1024.png");
+      const cloudMat = new THREE.MeshPhongMaterial({map:cloudTexture, transparent:true, opacity:.22, depthWrite:false});
+      const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.505, 72, 72), cloudMat); earthGroup.add(clouds);
 
-    const menuToggle = document.getElementById("menuToggle");
-    const navigation = document.getElementById("navigation");
+      const atmosphere = new THREE.Mesh(new THREE.SphereGeometry(1.57, 64, 64),
+        new THREE.MeshBasicMaterial({color:0x258fff, transparent:true, opacity:.13, side:THREE.BackSide}));
+      earthGroup.add(atmosphere);
 
-    if (menuToggle && navigation) {
+      // Orbit rings
+      for (let i=0;i<3;i++) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.95 + i*.16, .0035, 8, 180),
+          new THREE.MeshBasicMaterial({color:i===1?0x55eaff:0x287bce, transparent:true, opacity:.52-i*.1}));
+        ring.rotation.x = Math.PI/(2.1+i*.7); ring.rotation.y = i*.8; earthGroup.add(ring);
+      }
+      // Small orbit markers
+      const markerGeo = new THREE.SphereGeometry(.035, 12, 12);
+      for (let i=0;i<7;i++) {
+        const marker = new THREE.Mesh(markerGeo, new THREE.MeshBasicMaterial({color:0x73efff}));
+        const a = i/7*Math.PI*2;
+        marker.position.set(Math.cos(a)*2.02, Math.sin(a*.7)*.35, Math.sin(a)*2.02);
+        earthGroup.add(marker);
+      }
 
-        menuToggle.addEventListener("click", () => {
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(1, rect.width), h = Math.max(1, rect.height);
+        renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
+      };
+      const observer = new ResizeObserver(resize); observer.observe(canvas); resize();
 
-            const isOpen = navigation.classList.toggle("active");
+      const pointerDown = e => { isDragging=true; previous={x:e.clientX,y:e.clientY}; canvas.setPointerCapture?.(e.pointerId); };
+      const pointerMove = e => {
+        if (!isDragging) return;
+        targetY += (e.clientX-previous.x)*.006;
+        targetX += (e.clientY-previous.y)*.004;
+        targetX = Math.max(-.65, Math.min(.65, targetX));
+        previous={x:e.clientX,y:e.clientY};
+        if (lat) lat.textContent = (targetX*45).toFixed(3);
+        if (lon) lon.textContent = ((targetY*57.3)%180).toFixed(3);
+      };
+      const pointerUp = () => { isDragging=false; };
+      canvas.addEventListener("pointerdown", pointerDown);
+      canvas.addEventListener("pointermove", pointerMove);
+      canvas.addEventListener("pointerup", pointerUp);
+      canvas.addEventListener("pointercancel", pointerUp);
+      canvas.addEventListener("wheel", e => { e.preventDefault(); zoom=Math.max(4.2,Math.min(7.5,zoom+e.deltaY*.003)); }, {passive:false});
 
-            menuToggle.classList.toggle("active", isOpen);
+      const animate = () => {
+        animationId = requestAnimationFrame(animate);
+        if (autoRotate && !isDragging) targetY += .0012;
+        earthGroup.rotation.y += (targetY-earthGroup.rotation.y)*.035;
+        earthGroup.rotation.x += (targetX-earthGroup.rotation.x)*.035;
+        camera.position.z += (zoom-camera.position.z)*.08;
+        renderer.render(scene,camera);
+      };
+      animate();
 
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
-
-        });
-
-        navigation.querySelectorAll("a").forEach(link => {
-
-            link.addEventListener("click", () => {
-
-                navigation.classList.remove("active");
-                menuToggle.classList.remove("active");
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-            });
-
-        });
-
-        window.addEventListener("resize", () => {
-
-            if (window.innerWidth > 700) {
-
-                navigation.classList.remove("active");
-                menuToggle.classList.remove("active");
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-            }
-
-        });
-
+      const rotateBtn = $("#rotateToggle"), resetBtn = $("#resetGlobe");
+      if (rotateBtn) rotateBtn.addEventListener("click", () => {
+        autoRotate=!autoRotate; rotateBtn.textContent=autoRotate?"Ⅱ PAUSE ROTATION":"▶ RESUME ROTATION";
+      });
+      if (resetBtn) resetBtn.addEventListener("click", () => {
+        targetX=0; targetY=0; zoom=5.3; autoRotate=true;
+        if (rotateBtn) rotateBtn.textContent="Ⅱ PAUSE ROTATION";
+      });
+      addEventListener("pagehide", () => { cancelAnimationFrame(animationId); observer.disconnect(); renderer.dispose(); }, {once:true});
+    } catch (err) {
+      console.warn("3D Earth could not initialize:", err);
+      canvas.style.background = "radial-gradient(circle, #174f78, #06111e 65%)";
     }
-
-
-    // =====================================
-    // 03. TYPING ANIMATION
-    // =====================================
-
-    const typingText = document.getElementById("typingText");
-
-    if (typingText) {
-
-        const words = [
-            "WEB DEVELOPER",
-            "TECH ENTHUSIAST",
-            "DIGITAL CREATOR",
-            "FUTURE ENGINEER",
-            "INNOVATION EXPLORER"
-        ];
-
-        let wordIndex = 0;
-        let charIndex = 0;
-        let deleting = false;
-
-        function typeEffect() {
-
-            const currentWord = words[wordIndex];
-
-            typingText.textContent =
-                currentWord.substring(0, charIndex);
-
-            let delay = deleting ? 45 : 90;
-
-            if (!deleting) {
-
-                charIndex++;
-
-                if (charIndex > currentWord.length) {
-
-                    deleting = true;
-
-                    delay = 1200;
-
-                }
-
-            } else {
-
-                charIndex--;
-
-                if (charIndex < 0) {
-
-                    charIndex = 0;
-                    deleting = false;
-
-                    wordIndex = (wordIndex + 1) % words.length;
-
-                }
-
-            }
-
-            setTimeout(typeEffect, delay);
-
-        }
-
-        typeEffect();
-
-    }
-
-
-    // =====================================
-    // 04. DIGITAL CLOCK
-    // =====================================
-
-    const clock = document.getElementById("clock");
-
-    function updateClock() {
-
-        if (!clock) return;
-
-        try {
-
-            clock.textContent = new Intl.DateTimeFormat(
-                "en-GB",
-                {
-                    timeZone: "Asia/Dhaka",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    second: "2-digit",
-                    hour12: false
-                }
-            ).format(new Date());
-
-        } catch (error) {
-
-            clock.textContent = new Date().toLocaleTimeString();
-
-        }
-
-    }
-
-    updateClock();
-
-    setInterval(updateClock, 1000);
-
-
-    // =====================================
-    // 05. COUNTER ANIMATION
-    // =====================================
-
-    const counters = document.querySelectorAll(".counter");
-
-    if ("IntersectionObserver" in window) {
-
-        const counterObserver = new IntersectionObserver(entries => {
-
-            entries.forEach(entry => {
-
-                if (!entry.isIntersecting) return;
-
-                const counter = entry.target;
-
-                const target = Number(counter.dataset.target);
-
-                if (!Number.isFinite(target)) return;
-
-                let current = 0;
-
-                const increment = Math.max(
-                    1,
-                    Math.ceil(target / 60)
-                );
-
-                const timer = setInterval(() => {
-
-                    current += increment;
-
-                    if (current >= target) {
-
-                        current = target;
-
-                        clearInterval(timer);
-
-                    }
-
-                    counter.textContent = current;
-
-                }, 25);
-
-                counterObserver.unobserve(counter);
-
-            });
-
-        }, {
-            threshold: 0.3
-        });
-
-        counters.forEach(counter => {
-            counterObserver.observe(counter);
-        });
-
-    } else {
-
-        counters.forEach(counter => {
-            counter.textContent = counter.dataset.target || "0";
-        });
-
-    }
-
-
-    // =====================================
-    // 06. HUD DEMO DATA
-    // =====================================
-
-    const signalValue = document.getElementById("signalValue");
-
-    const coordinates = document.getElementById("coordinates");
-
-    function updateHUD() {
-
-        if (signalValue) {
-
-            signalValue.textContent =
-                (97 + Math.random() * 2.9).toFixed(1) + "%";
-
-        }
-
-        if (coordinates) {
-
-            const x = (Math.random() * 90).toFixed(3);
-            const y = (Math.random() * 90).toFixed(3);
-
-            coordinates.textContent = x + " / " + y;
-
-        }
-
-    }
-
-    updateHUD();
-
-    setInterval(updateHUD, 2500);
-
-
-    // =====================================
-    // 07. PARTICLE NETWORK
-    // =====================================
-
-    const particleCanvas = document.getElementById("particleCanvas");
-
-    if (particleCanvas) {
-
-        const ctx = particleCanvas.getContext("2d");
-
-        if (ctx) {
-
-            let particles = [];
-            let particleFrame = null;
-
-            let canvasWidth = 0;
-            let canvasHeight = 0;
-
-            const mobileMode = window.matchMedia(
-                "(max-width: 700px)"
-            ).matches;
-
-            const particleCount = mobileMode ? 28 : 65;
-
-            const connectionDistance = mobileMode ? 85 : 125;
-
-            let lastParticleFrame = 0;
-
-            function resizeParticleCanvas() {
-
-                canvasWidth = window.innerWidth;
-                canvasHeight = window.innerHeight;
-
-                const dpr = Math.min(
-                    window.devicePixelRatio || 1,
-                    1.5
-                );
-
-                particleCanvas.width = canvasWidth * dpr;
-                particleCanvas.height = canvasHeight * dpr;
-
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-                createParticles();
-
-            }
-
-            function createParticles() {
-
-                particles = [];
-
-                for (let i = 0; i < particleCount; i++) {
-
-                    particles.push({
-
-                        x: Math.random() * canvasWidth,
-                        y: Math.random() * canvasHeight,
-
-                        vx: (Math.random() - 0.5) * 0.35,
-                        vy: (Math.random() - 0.5) * 0.35,
-
-                        size: Math.random() * 1.5 + 0.5
-
-                    });
-
-                }
-
-            }
-
-            function drawParticles(timestamp) {
-
-                if (document.hidden) return;
-
-                // Limit animation frequency for better performance.
-                if (timestamp - lastParticleFrame < 30) {
-
-                    particleFrame =
-                        requestAnimationFrame(drawParticles);
-
-                    return;
-
-                }
-
-                lastParticleFrame = timestamp;
-
-                ctx.clearRect(
-                    0,
-                    0,
-                    canvasWidth,
-                    canvasHeight
-                );
-
-                // Move and draw particles.
-
-                for (let i = 0; i < particles.length; i++) {
-
-                    const particle = particles[i];
-
-                    particle.x += particle.vx;
-                    particle.y += particle.vy;
-
-                    if (particle.x <= 0 || particle.x >= canvasWidth) {
-                        particle.vx *= -1;
-                    }
-
-                    if (particle.y <= 0 || particle.y >= canvasHeight) {
-                        particle.vy *= -1;
-                    }
-
-                    ctx.beginPath();
-
-                    ctx.arc(
-                        particle.x,
-                        particle.y,
-                        particle.size,
-                        0,
-                        Math.PI * 2
-                    );
-
-                    ctx.fillStyle = "#00d9ff";
-                    ctx.fill();
-
-                }
-
-                // Connect nearby particles.
-
-                for (let i = 0; i < particles.length; i++) {
-
-                    for (let j = i + 1; j < particles.length; j++) {
-
-                        const dx = particles[i].x - particles[j].x;
-                        const dy = particles[i].y - particles[j].y;
-
-                        const distance = Math.sqrt(
-                            dx * dx + dy * dy
-                        );
-
-                        if (distance < connectionDistance) {
-
-                            const opacity =
-                                1 - distance / connectionDistance;
-
-                            ctx.beginPath();
-
-                            ctx.moveTo(
-                                particles[i].x,
-                                particles[i].y
-                            );
-
-                            ctx.lineTo(
-                                particles[j].x,
-                                particles[j].y
-                            );
-
-                            ctx.strokeStyle =
-                                `rgba(0,217,255,${opacity * 0.35})`;
-
-                            ctx.lineWidth = 0.6;
-
-                            ctx.stroke();
-
-                        }
-
-                    }
-
-                }
-
-                particleFrame =
-                    requestAnimationFrame(drawParticles);
-
-            }
-
-            resizeParticleCanvas();
-
-            if (!document.hidden) {
-
-                particleFrame =
-                    requestAnimationFrame(drawParticles);
-
-            }
-
-            window.addEventListener(
-                "resize",
-                resizeParticleCanvas,
-                { passive: true }
-            );
-
-            document.addEventListener("visibilitychange", () => {
-
-                cancelAnimationFrame(particleFrame);
-
-                if (!document.hidden) {
-
-                    particleFrame =
-                        requestAnimationFrame(drawParticles);
-
-                }
-
-            });
-
-        }
-
-    }
-
-
-    // =====================================
-    // 08. THREE.JS HOLOGRAPHIC GLOBE
-    // =====================================
-
-    const globeCanvas = document.getElementById("globeCanvas");
-
-    if (globeCanvas && window.THREE) {
-
-        try {
-
-            const THREE = window.THREE;
-
-            const scene = new THREE.Scene();
-
-            const camera = new THREE.PerspectiveCamera(
-                45,
-                1,
-                0.1,
-                100
-            );
-
-            camera.position.z = 6;
-
-            const renderer = new THREE.WebGLRenderer({
-
-                canvas: globeCanvas,
-                alpha: true,
-                antialias: true
-
-            });
-
-            renderer.setPixelRatio(
-                Math.min(window.devicePixelRatio || 1, 1.5)
-            );
-
-            const globeGroup = new THREE.Group();
-
-            scene.add(globeGroup);
-
-            // MAIN WIREFRAME GLOBE
-
-            const globeGeometry = new THREE.SphereGeometry(
-                1.45,
-                32,
-                32
-            );
-
-            const globeMaterial = new THREE.MeshBasicMaterial({
-
-                color: 0x00d9ff,
-                wireframe: true,
-                transparent: true,
-                opacity: 0.72
-
-            });
-
-            const globe = new THREE.Mesh(
-                globeGeometry,
-                globeMaterial
-            );
-
-            globeGroup.add(globe);
-
-            // INNER GLOBE
-
-            const innerGeometry = new THREE.SphereGeometry(
-                1.3,
-                24,
-                24
-            );
-
-            const innerMaterial = new THREE.MeshBasicMaterial({
-
-                color: 0x0875aa,
-                transparent: true,
-                opacity: 0.09
-
-            });
-
-            const innerGlobe = new THREE.Mesh(
-                innerGeometry,
-                innerMaterial
-            );
-
-            globeGroup.add(innerGlobe);
-
-            // ORBITAL RINGS
-
-            const orbitRings = [];
-
-            for (let i = 0; i < 3; i++) {
-
-                const ringGeometry = new THREE.TorusGeometry(
-                    1.85 + i * 0.22,
-                    0.008,
-                    8,
-                    100
-                );
-
-                const ringMaterial = new THREE.MeshBasicMaterial({
-
-                    color: 0x00d9ff,
-                    transparent: true,
-                    opacity: 0.42
-
-                });
-
-                const ring = new THREE.Mesh(
-                    ringGeometry,
-                    ringMaterial
-                );
-
-                ring.rotation.x = Math.PI / 2 + i * 0.55;
-
-                ring.rotation.y = i * 0.35;
-
-                globeGroup.add(ring);
-
-                orbitRings.push(ring);
-
-            }
-
-            // FLOATING PARTICLES
-
-            const particleCount3D = 350;
-
-            const particlePositions = new Float32Array(
-                particleCount3D * 3
-            );
-
-            for (let i = 0; i < particleCount3D; i++) {
-
-                particlePositions[i * 3] =
-                    (Math.random() - 0.5) * 9;
-
-                particlePositions[i * 3 + 1] =
-                    (Math.random() - 0.5) * 9;
-
-                particlePositions[i * 3 + 2] =
-                    (Math.random() - 0.5) * 9;
-
-            }
-
-            const particleGeometry3D = new THREE.BufferGeometry();
-
-            particleGeometry3D.setAttribute(
-                "position",
-                new THREE.BufferAttribute(
-                    particlePositions,
-                    3
-                )
-            );
-
-            const particleMaterial3D = new THREE.PointsMaterial({
-
-                color: 0x00d9ff,
-                size: 0.025,
-                transparent: true,
-                opacity: 0.7
-
-            });
-
-            const particles3D = new THREE.Points(
-                particleGeometry3D,
-                particleMaterial3D
-            );
-
-            scene.add(particles3D);
-
-            // POINTER INTERACTION
-
-            let targetRotationX = 0;
-            let targetRotationY = 0;
-
-            let currentRotationX = 0;
-            let currentRotationY = 0;
-
-            globeCanvas.addEventListener("pointermove", event => {
-
-                const rect = globeCanvas.getBoundingClientRect();
-
-                const normalizedX =
-                    (event.clientX - rect.left) / rect.width;
-
-                const normalizedY =
-                    (event.clientY - rect.top) / rect.height;
-
-                targetRotationY = (normalizedX - 0.5) * 0.7;
-
-                targetRotationX = (normalizedY - 0.5) * 0.45;
-
-            }, { passive: true });
-
-            globeCanvas.addEventListener("pointerleave", () => {
-
-                targetRotationX = 0;
-                targetRotationY = 0;
-
-            });
-
-            // RESPONSIVE RESIZE
-
-            function resizeGlobe() {
-
-                const width = globeCanvas.clientWidth;
-                const height = globeCanvas.clientHeight;
-
-                if (!width || !height) return;
-
-                camera.aspect = width / height;
-
-                camera.updateProjectionMatrix();
-
-                renderer.setSize(width, height, false);
-
-            }
-
-            if ("ResizeObserver" in window) {
-
-                const globeObserver = new ResizeObserver(resizeGlobe);
-
-                globeObserver.observe(globeCanvas);
-
-            } else {
-
-                window.addEventListener("resize", resizeGlobe);
-
-            }
-
-            resizeGlobe();
-
-            // ANIMATION
-
-            let globeFrame = null;
-            let globeActive = true;
-
-            function animateGlobe() {
-
-                if (!globeActive || document.hidden) return;
-
-                globeFrame = requestAnimationFrame(animateGlobe);
-
-                // Independent globe spin and pointer rotation.
-
-                currentRotationX +=
-                    (targetRotationX - currentRotationX) * 0.025;
-
-                currentRotationY +=
-                    (targetRotationY - currentRotationY) * 0.025;
-
-                globeGroup.rotation.x = currentRotationX;
-
-                globeGroup.rotation.y += 0.0015;
-
-                globeGroup.rotation.y +=
-                    (currentRotationY - globeGroup.rotation.y) * 0.015;
-
-                globe.rotation.y += 0.001;
-
-                innerGlobe.rotation.y -= 0.0007;
-
-                orbitRings.forEach((ring, index) => {
-
-                    ring.rotation.z += 0.0005 * (index + 1);
-
-                });
-
-                particles3D.rotation.y += 0.0002;
-
-                renderer.render(scene, camera);
-
-            }
-
-            function startGlobe() {
-
-                if (globeActive && !document.hidden) {
-
-                    cancelAnimationFrame(globeFrame);
-
-                    animateGlobe();
-
-                }
-
-            }
-
-            function stopGlobe() {
-
-                cancelAnimationFrame(globeFrame);
-
-            }
-
-            document.addEventListener("visibilitychange", () => {
-
-                if (document.hidden) {
-
-                    stopGlobe();
-
-                } else {
-
-                    startGlobe();
-
-                }
-
-            });
-
-            startGlobe();
-
-        } catch (error) {
-
-            console.error("GHOST PROTOCOL 3D ERROR:", error);
-
-        }
-
-    } else if (globeCanvas) {
-
-        console.warn("Three.js library is unavailable.");
-
-    }
-
-
-    // =====================================
-    // 09. GSAP SCROLL ANIMATIONS
-    // =====================================
-
-    if (window.gsap && window.ScrollTrigger) {
-
-        try {
-
-            gsap.registerPlugin(ScrollTrigger);
-
-            const animatedElements = gsap.utils.toArray(
-                ".section-heading, .skill-card, .project-card, .stat-card, .about-content, .contact-layout"
-            );
-
-            animatedElements.forEach(element => {
-
-                gsap.from(element, {
-
-                    opacity: 0,
-                    y: 35,
-                    duration: 0.8,
-                    ease: "power2.out",
-
-                    scrollTrigger: {
-
-                        trigger: element,
-                        start: "top 88%",
-                        once: true
-
-                    }
-
-                });
-
-            });
-
-        } catch (error) {
-
-            console.warn("GSAP animation unavailable:", error);
-
-        }
-
-    }
-
-
-    // =====================================
-    // 10. CONTACT FORM VALIDATION
-    // =====================================
-
-    const contactForm = document.getElementById("contactForm");
-
-    if (contactForm) {
-
-        contactForm.addEventListener("submit", event => {
-
-            event.preventDefault();
-
-            const name = document.getElementById("name");
-            const email = document.getElementById("email");
-            const subject = document.getElementById("subject");
-            const message = document.getElementById("message");
-
-            const status = document.getElementById("formStatus");
-
-            if (!name || !email || !subject || !message || !status) {
-                return;
-            }
-
-            if (!contactForm.reportValidity()) return;
-
-            status.textContent =
-                "Message validated. An email service is not connected yet.";
-
-            console.log("GHOST PROTOCOL CONTACT FORM:", {
-
-                name: name.value.trim(),
-                email: email.value.trim(),
-                subject: subject.value.trim(),
-                message: message.value.trim()
-
-            });
-
-        });
-
-    }
-
-
-    // =====================================
-    // 11. SCROLL PROGRESS
-    // =====================================
-
-    const progressBar = document.getElementById("scrollProgress");
-
-    const backTop = document.getElementById("backTop");
-
-    let scrollTicking = false;
-
-    function updateScrollUI() {
-
-        const scrollTop = window.scrollY;
-
-        const scrollHeight =
-            document.documentElement.scrollHeight -
-            window.innerHeight;
-
-        if (progressBar) {
-
-            const progress = scrollHeight > 0
-                ? (scrollTop / scrollHeight) * 100
-                : 0;
-
-            progressBar.style.width = progress + "%";
-
-        }
-
-        if (backTop) {
-
-            backTop.classList.toggle(
-                "visible",
-                scrollTop > 450
-            );
-
-        }
-
-        scrollTicking = false;
-
-    }
-
-    window.addEventListener("scroll", () => {
-
-        if (!scrollTicking) {
-
-            requestAnimationFrame(updateScrollUI);
-
-            scrollTicking = true;
-
-        }
-
-    }, { passive: true });
-
-    updateScrollUI();
-
-
-    // =====================================
-    // 12. BACK TO TOP
-    // =====================================
-
-    if (backTop) {
-
-        backTop.addEventListener("click", () => {
-
-            window.scrollTo({
-
-                top: 0,
-                behavior: "smooth"
-
-            });
-
-        });
-
-    }
-
-
-    // =====================================
-    // 13. SYSTEM READY
-    // =====================================
-
-    console.log(
-        "%c GHOST PROTOCOL ONLINE ",
-        "background:#00d9ff;color:#00121c;font-weight:bold;padding:10px;"
-    );
-
-    console.log("All available interface systems initialized.");
-
-});
+  } else if (canvas) {
+    canvas.style.background = "radial-gradient(circle, #174f78, #06111e 65%)";
+    const ctx = canvas.getContext("2d");
+    if (ctx) { ctx.fillStyle="#62e6ff"; ctx.font="16px sans-serif"; ctx.textAlign="center"; ctx.fillText("3D Earth requires WebGL / Three.js",canvas.width/2,canvas.height/2); }
+  }
+
+  // Contact form: local preview only; no backend or message transmission.
+  const form = $("#contactForm"), formStatus = $("#formStatus");
+  if (form) form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const subject = String(data.get("subject") || "").trim();
+    const message = String(data.get("message") || "").trim();
+    if (formStatus) formStatus.textContent = `Message preview ready for ${name} (${email}). Subject: ${subject}. Connect a secure backend or form service to actually send messages.`;
+    // Do not store or transmit form contents from this front-end demo.
+    console.info("Contact form validated locally. No message was sent.");
+  });
+})();
