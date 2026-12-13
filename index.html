@@ -1,769 +1,414 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#030712">
 
-    <title>GHOST PROTOCOL | Ultra Portfolio</title>
+    <meta name="theme-color" content="#050b18">
 
-    <meta name="description"
-        content="GHOST PROTOCOL - Futuristic Personal Portfolio">
+    <title>GHOST PROTOCOL | Digital Portfolio</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- ================= PRELOADER ================= -->
-
-<div id="preloader">
-    <div class="loader-logo">GHOST PROTOCOL</div>
-    <div class="loader-line">
-        <span></span>
-    </div>
-    <p>INITIALIZING SYSTEM...</p>
-</div>
-
-
-<!-- ================= BACKGROUND ================= -->
-
-<div class="background-grid"></div>
-<div class="background-glow"></div>
-<div class="noise-overlay"></div>
-
-
-<!-- ================= HEADER ================= -->
-
-<header class="main-header">
-
-    <a href="#home" class="logo">
-        GHOST<span>.</span>
-    </a>
-
-    <nav id="navigation">
-
-        <a href="#home">HOME</a>
-        <a href="#identity">IDENTITY</a>
-        <a href="#about">ABOUT</a>
-        <a href="#skills">SKILLS</a>
-        <a href="#experience">EXPERIENCE</a>
-        <a href="#projects">MISSIONS</a>
-        <a href="#certificates">CERTIFICATES</a>
-        <a href="#contact">CONTACT</a>
-
-    </nav>
-
-    <div class="header-status">
-        <span class="status-dot"></span>
-        SYSTEM ONLINE
-    </div>
-
-    <button id="menuToggle" class="menu-toggle"
-        aria-label="Toggle navigation" aria-expanded="false">
-        ☰
-    </button>
-
-</header>
-
-
-<main>
-
-
-<!-- ================= 01 HERO ================= -->
-
-<section class="hero" id="home">
-
-    <div class="hero-background"></div>
-
-    <div class="hero-content">
-
-        <div class="top-label">
-            <span class="status-dot"></span>
-            CLASSIFIED DIGITAL IDENTITY
-        </div>
-
-        <h1 class="hero-title">
-            <span class="glitch" data-text="GHOST">GHOST</span>
-            <span class="glitch second" data-text="PROTOCOL">PROTOCOL</span>
-        </h1>
-
-        <div class="subtitle">
-            <span id="typingText"></span>
-            <span class="cursor">_</span>
-        </div>
-
-        <p class="hero-description">
-            Exploring the intersection of technology,
-            creativity, engineering and digital innovation.
-            Welcome to my digital universe.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#projects" class="primary-btn">
-                EXPLORE MISSIONS →
-            </a>
-
-            <a href="#contact" class="secondary-btn">
-                ESTABLISH CONTACT
-            </a>
-        </div>
-
-        <div class="hero-meta">
-
-            <div>
-                <strong>01</strong>
-                <span>IDENTITY</span>
-            </div>
-
-            <div>
-                <strong>02</strong>
-                <span>TECHNOLOGY</span>
-            </div>
-
-            <div>
-                <strong>03</strong>
-                <span>INNOVATION</span>
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- RADAR -->
-
-    <div class="radar-container">
-
-        <div class="radar-heading">
-            INTELLIGENCE RADAR
-            <span>LIVE</span>
-        </div>
-
-        <div class="radar">
-
-            <div class="radar-circle circle-one"></div>
-            <div class="radar-circle circle-two"></div>
-            <div class="radar-circle circle-three"></div>
-
-            <div class="radar-cross horizontal"></div>
-            <div class="radar-cross vertical"></div>
-
-            <div class="radar-sweep"></div>
-            <div class="radar-center"></div>
-
-            <div class="radar-target target-one"></div>
-            <div class="radar-target target-two"></div>
-            <div class="radar-target target-three"></div>
-
-        </div>
-
-        <div class="radar-footer">
-            <span>SCANNING AREA</span>
-            <span id="scanStatus">ACTIVE</span>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= 02 SYSTEM STATUS ================= -->
-
-<section class="system-panel">
-
-    <div class="panel-item">
-        <span>SYSTEM STATUS</span>
-        <strong class="green">OPERATIONAL</strong>
-    </div>
-
-    <div class="panel-item">
-        <span>SECURITY</span>
-        <strong>PROTECTED</strong>
-    </div>
-
-    <div class="panel-item">
-        <span>INTERFACE</span>
-        <strong>ACTIVE</strong>
-    </div>
-
-    <div class="panel-item">
-        <span>LOCAL TIME</span>
-        <strong id="clock">00:00:00</strong>
-    </div>
-
-</section>
-
-
-<!-- ================= 03 IDENTITY ================= -->
-
-<section class="section identity-section" id="identity">
-
-    <div class="section-heading">
-        <span>01 / CLASSIFIED PROFILE</span>
-        <h2>AGENT <span>IDENTITY</span></h2>
-    </div>
-
-    <div class="identity-grid">
-
-        <div class="identity-card">
-
-            <div class="identity-image">
-                <div class="profile-placeholder">G</div>
-            </div>
-
-            <span class="identity-rank">DIGITAL OPERATIVE</span>
-
-            <h3>GHOST AGENT</h3>
-
-            <p>Independent Technology Explorer</p>
-
-            <div class="identity-status">
-                <span class="status-dot"></span>
-                VERIFIED PROFILE
-            </div>
-
-        </div>
-
-        <div class="identity-details">
-
-            <h3>IDENTIFICATION RECORD</h3>
-
-            <div class="detail-row">
-                <span>CODENAME</span>
-                <strong>GHOST-001</strong>
-            </div>
-
-            <div class="detail-row">
-                <span>ROLE</span>
-                <strong>DEVELOPER</strong>
-            </div>
-
-            <div class="detail-row">
-                <span>DEPARTMENT</span>
-                <strong>TECHNOLOGY</strong>
-            </div>
-
-            <div class="detail-row">
-                <span>MISSION STATUS</span>
-                <strong class="green">ACTIVE</strong>
-            </div>
-
-            <div class="detail-row">
-                <span>CLASSIFICATION</span>
-                <strong>AUTHORIZED</strong>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= 04 ABOUT ================= -->
-
-<section class="section about-section" id="about">
-
-    <div class="section-heading">
-        <span>02 / PERSONAL INFORMATION</span>
-        <h2>BEHIND THE <span>GHOST</span></h2>
-    </div>
-
-    <div class="about-content">
-
-        <div class="about-text">
-
-            <h3>Technology Meets Creativity.</h3>
-
-            <p>
-                I am passionate about technology, programming,
-                digital development and creative problem solving.
-                My goal is to build useful, innovative and
-                meaningful digital experiences.
-            </p>
-
-            <p>
-                I continuously explore new technologies,
-                improve my technical abilities and work
-                on projects that challenge my creativity.
-            </p>
-
-            <a href="#contact" class="primary-btn">
-                CONNECT WITH ME →
-            </a>
-
-        </div>
-
-        <div class="about-visual">
-
-            <div class="about-orbit">
-                <div class="orbit-center">G</div>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= 05 STATISTICS ================= -->
-
-<section class="section statistics-section" id="statistics">
-
-    <div class="section-heading">
-        <span>03 / PERFORMANCE DATABASE</span>
-        <h2>MISSION <span>STATISTICS</span></h2>
-    </div>
-
-    <div class="statistics-grid">
-
-        <div class="stat-card">
-            <strong class="counter" data-target="25">0</strong>
-            <span>PROJECTS</span>
-        </div>
-
-        <div class="stat-card">
-            <strong class="counter" data-target="15">0</strong>
-            <span>TECHNOLOGIES</span>
-        </div>
-
-        <div class="stat-card">
-            <strong class="counter" data-target="10">0</strong>
-            <span>CERTIFICATES</span>
-        </div>
-
-        <div class="stat-card">
-            <strong class="counter" data-target="100">0</strong>
-            <span>COMMITMENT %</span>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= 06 SKILLS ================= -->
-
-<section class="section skills-section" id="skills">
-
-    <div class="section-heading">
-        <span>04 / TECHNICAL DATABASE</span>
-        <h2>SKILL <span>MATRIX</span></h2>
-    </div>
-
-    <div class="skills-grid">
-
-        <div class="skill-card">
-            <span>01</span>
-            <h3>HTML</h3>
-            <div class="skill-bar">
-                <div style="width:90%"></div>
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="loader-ring"></div>
+            <h2>GHOST PROTOCOL</h2>
+            <p>INITIALIZING SYSTEM...</p>
+            <div class="loader-bar">
+                <span></span>
             </div>
         </div>
-
-        <div class="skill-card">
-            <span>02</span>
-            <h3>CSS</h3>
-            <div class="skill-bar">
-                <div style="width:85%"></div>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <span>03</span>
-            <h3>JAVASCRIPT</h3>
-            <div class="skill-bar">
-                <div style="width:80%"></div>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <span>04</span>
-            <h3>PYTHON</h3>
-            <div class="skill-bar">
-                <div style="width:75%"></div>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <span>05</span>
-            <h3>REACT</h3>
-            <div class="skill-bar">
-                <div style="width:70%"></div>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <span>06</span>
-            <h3>DATABASE</h3>
-            <div class="skill-bar">
-                <div style="width:65%"></div>
-            </div>
-        </div>
-
     </div>
 
-</section>
+    <!-- BACKGROUND -->
+    <div class="background-grid"></div>
+    <div class="background-glow"></div>
 
+    <!-- HEADER -->
+    <header class="header">
 
-<!-- ================= 07 TECHNOLOGY STACK ================= -->
+        <a href="#home" class="logo">
+            GHOST<span>_</span>
+        </a>
 
-<section class="section technology-section" id="technology">
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation">
+            ☰
+        </button>
 
-    <div class="section-heading">
-        <span>05 / TECHNOLOGY DATABASE</span>
-        <h2>TECH <span>ARSENAL</span></h2>
-    </div>
+        <nav id="navigation">
+            <a href="#home">HOME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#skills">SKILLS</a>
+            <a href="#world">3D WORLD</a>
+            <a href="#missions">MISSIONS</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
 
-    <div class="technology-grid">
+    </header>
 
-        <div class="technology-card">HTML5</div>
-        <div class="technology-card">CSS3</div>
-        <div class="technology-card">JAVASCRIPT</div>
-        <div class="technology-card">PYTHON</div>
-        <div class="technology-card">REACT</div>
-        <div class="technology-card">NODE.JS</div>
-        <div class="technology-card">GIT</div>
-        <div class="technology-card">THREE.JS</div>
-        <div class="technology-card">SQL</div>
-        <div class="technology-card">API</div>
-        <div class="technology-card">FIGMA</div>
-        <div class="technology-card">GSAP</div>
+    <main>
 
-    </div>
+        <!-- HERO -->
+        <section class="hero section" id="home">
 
-</section>
+            <div class="hero-content">
 
-
-<!-- ================= 08 THREE.JS WORLD ================= -->
-
-<section class="section holo-section" id="hologram">
-
-    <div class="section-heading">
-        <span>06 / ADVANCED VISUALIZATION</span>
-        <h2>HOLOGRAPHIC <span>WORLD</span></h2>
-    </div>
-
-    <div class="holo-content">
-
-        <div class="holo-info">
-
-            <span>INTERACTIVE 3D SYSTEM</span>
-
-            <h3>DIGITAL<br><span>PLANET</span></h3>
-
-            <p>
-                An interactive three-dimensional
-                visualization environment.
-            </p>
-
-            <div class="holo-data">
-                <div>
-                    <span>OBJECT</span>
-                    <strong>GLOBE-001</strong>
+                <div class="system-label">
+                    <span class="status-dot"></span>
+                    SYSTEM ONLINE
                 </div>
 
-                <div>
-                    <span>ROTATION</span>
+                <p class="hero-small">WELCOME TO MY DIGITAL WORLD</p>
+
+                <h1>
+                    GHOST<br>
+                    <span>PROTOCOL</span>
+                </h1>
+
+                <div class="typing-line">
+                    <span id="typingText"></span>
+                    <span class="cursor">|</span>
+                </div>
+
+                <p class="hero-description">
+                    Exploring technology, engineering digital
+                    experiences and building futuristic solutions.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#missions" class="btn primary">
+                        EXPLORE MISSIONS
+                    </a>
+
+                    <a href="#contact" class="btn secondary">
+                        CONTACT ME
+                    </a>
+                </div>
+
+                <div class="hero-info">
+
+                    <div>
+                        <strong>01</strong>
+                        <span>CREATIVE</span>
+                    </div>
+
+                    <div>
+                        <strong>02</strong>
+                        <span>INNOVATIVE</span>
+                    </div>
+
+                    <div>
+                        <strong>03</strong>
+                        <span>FUTURISTIC</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RADAR -->
+            <div class="radar-container">
+
+                <div class="radar">
+
+                    <div class="radar-circle circle-one"></div>
+                    <div class="radar-circle circle-two"></div>
+                    <div class="radar-circle circle-three"></div>
+
+                    <div class="radar-line"></div>
+
+                    <div class="radar-center"></div>
+
+                </div>
+
+                <div class="radar-text">
+                    <span class="status-dot"></span>
+                    SCANNING ENVIRONMENT
+                </div>
+
+                <div class="system-box">
+
+                    <p>SYSTEM STATUS</p>
+
+                    <div>
+                        <span>SECURITY</span>
+                        <strong>ACTIVE</strong>
+                    </div>
+
+                    <div>
+                        <span>INTERFACE</span>
+                        <strong>ONLINE</strong>
+                    </div>
+
+                    <div>
+                        <span>TIME</span>
+                        <strong id="clock">00:00:00</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STATS -->
+        <section class="stats section">
+
+            <div class="stat-card">
+                <h2 class="counter" data-target="12">0</h2>
+                <p>PROJECTS</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 class="counter" data-target="8">0</h2>
+                <p>SKILLS</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 class="counter" data-target="100">0</h2>
+                <p>DEDICATION %</p>
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section about" id="about">
+
+            <div class="section-heading">
+                <span>01 / PROFILE</span>
+                <h2>ABOUT <span>ME</span></h2>
+            </div>
+
+            <div class="about-content">
+
+                <div class="about-image">
+                    <div class="profile-placeholder">
+                        <span>GHOST</span>
+                        <strong>001</strong>
+                    </div>
+                </div>
+
+                <div class="about-text">
+
+                    <h3>WELCOME TO MY WORLD</h3>
+
+                    <p>
+                        I am passionate about technology,
+                        programming, digital innovation and
+                        futuristic interface design.
+                    </p>
+
+                    <p>
+                        My goal is to learn, create and develop
+                        meaningful digital experiences.
+                    </p>
+
+                    <div class="about-details">
+                        <p>STATUS: <strong>ACTIVE</strong></p>
+                        <p>ROLE: <strong>DEVELOPER</strong></p>
+                        <p>MODE: <strong>CREATIVE</strong></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section" id="skills">
+
+            <div class="section-heading">
+                <span>02 / CAPABILITIES</span>
+                <h2>MY <span>SKILLS</span></h2>
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <span>01</span>
+                    <h3>HTML</h3>
+                    <p>Web Structure</p>
+                </div>
+
+                <div class="skill-card">
+                    <span>02</span>
+                    <h3>CSS</h3>
+                    <p>Visual Design</p>
+                </div>
+
+                <div class="skill-card">
+                    <span>03</span>
+                    <h3>JAVASCRIPT</h3>
+                    <p>Interactive Web</p>
+                </div>
+
+                <div class="skill-card">
+                    <span>04</span>
+                    <h3>PYTHON</h3>
+                    <p>Programming</p>
+                </div>
+
+                <div class="skill-card">
+                    <span>05</span>
+                    <h3>AI</h3>
+                    <p>Artificial Intelligence</p>
+                </div>
+
+                <div class="skill-card">
+                    <span>06</span>
+                    <h3>NETWORKING</h3>
+                    <p>Network Technology</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 3D WORLD -->
+        <section class="section holo-section" id="world">
+
+            <div class="section-heading">
+                <span>03 / HOLOGRAPHIC ENVIRONMENT</span>
+                <h2>3D <span>WORLD</span></h2>
+            </div>
+
+            <div class="globe-wrapper">
+
+                <canvas id="globeCanvas"></canvas>
+
+                <div class="globe-label">
+                    <span class="status-dot"></span>
+                    HOLOGRAPHIC SYSTEM ACTIVE
+                </div>
+
+                <div class="hud-panel hud-top-left">
+                    <span>TARGET ID</span>
+                    <strong>GHOST-001</strong>
+                </div>
+
+                <div class="hud-panel hud-top-right">
+                    <span>SIGNAL</span>
+                    <strong id="signalValue">98.7%</strong>
+                </div>
+
+                <div class="hud-panel hud-bottom-left">
+                    <span>COORDINATES</span>
+                    <strong id="coordinates">00.000 / 00.000</strong>
+                </div>
+
+                <div class="hud-panel hud-bottom-right">
+                    <span>TARGET STATUS</span>
                     <strong>ACTIVE</strong>
                 </div>
 
-                <div>
-                    <span>ENGINE</span>
-                    <strong>THREE.JS</strong>
+            </div>
+
+        </section>
+
+        <!-- MISSIONS -->
+        <section class="section" id="missions">
+
+            <div class="section-heading">
+                <span>04 / PROJECT ARCHIVE</span>
+                <h2>MY <span>MISSIONS</span></h2>
+            </div>
+
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <div class="project-number">MISSION 001</div>
+                    <h3>WEB DEVELOPMENT</h3>
+                    <p>Modern responsive website development.</p>
+                    <span>STATUS: ACTIVE</span>
                 </div>
+
+                <div class="project-card">
+                    <div class="project-number">MISSION 002</div>
+                    <h3>AI SYSTEM</h3>
+                    <p>Exploring artificial intelligence technologies.</p>
+                    <span>STATUS: DEVELOPMENT</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">MISSION 003</div>
+                    <h3>3D INTERFACE</h3>
+                    <p>Creating futuristic interactive interfaces.</p>
+                    <span>STATUS: ACTIVE</span>
+                </div>
+
             </div>
 
-        </div>
+        </section>
 
-        <div class="globe-wrapper">
+        <!-- CONTACT -->
+        <section class="section contact" id="contact">
 
-            <canvas id="globeCanvas"></canvas>
-
-            <div class="globe-label">
-                SYSTEM VISUALIZATION
+            <div class="section-heading">
+                <span>05 / COMMUNICATION</span>
+                <h2>CONTACT <span>ME</span></h2>
             </div>
 
-            <div class="hud-panel hud-top-left">
-                <span>TARGET ID</span>
-                <strong>GHOST-001</strong>
-                <small>TRACKING ACTIVE</small>
-            </div>
+            <form id="contactForm">
 
-            <div class="hud-panel hud-top-right">
-                <span>SIGNAL</span>
-                <strong id="signalValue">98.7%</strong>
-                <small>CONNECTED</small>
-            </div>
+                <input type="text" id="name"
+                    placeholder="Your Name" required>
 
-            <div class="hud-panel hud-bottom-left">
-                <span>COORDINATES</span>
-                <strong id="coordinates">00.000 / 00.000</strong>
-                <small>GLOBAL POSITION</small>
-            </div>
+                <input type="email" id="email"
+                    placeholder="Your Email" required>
 
-            <div class="hud-panel hud-bottom-right">
-                <span>TARGET STATUS</span>
-                <strong>ACTIVE</strong>
-                <small>VISUAL TRACKING</small>
-            </div>
+                <input type="text" id="subject"
+                    placeholder="Subject" required>
 
-        </div>
+                <textarea id="message"
+                    placeholder="Your Message" required></textarea>
 
-    </div>
+                <button type="submit" class="btn primary">
+                    SEND MESSAGE
+                </button>
 
-</section>
+                <p id="formStatus"></p>
 
+            </form>
 
-<!-- ================= 09 EXPERIENCE ================= -->
+        </section>
 
-<section class="section experience-section" id="experience">
+    </main>
 
-    <div class="section-heading">
-        <span>07 / CAREER RECORD</span>
-        <h2>MISSION <span>HISTORY</span></h2>
-    </div>
+    <!-- FOOTER -->
+    <footer>
 
-    <div class="timeline">
+        <h2>GHOST<span>_</span>PROTOCOL</h2>
 
-        <div class="timeline-item">
-            <span class="timeline-date">2026 - PRESENT</span>
-            <h3>INDEPENDENT DEVELOPMENT</h3>
-            <p>Exploring modern technologies and building digital projects.</p>
-        </div>
+        <p>© 2026 GHOST PROTOCOL. ALL RIGHTS RESERVED.</p>
 
-        <div class="timeline-item">
-            <span class="timeline-date">2025 - 2026</span>
-            <h3>TECHNICAL LEARNING</h3>
-            <p>Developing programming and problem-solving skills.</p>
-        </div>
+    </footer>
 
-        <div class="timeline-item">
-            <span class="timeline-date">EARLIER</span>
-            <h3>FOUNDATION</h3>
-            <p>Beginning the journey into technology and digital development.</p>
-        </div>
+    <button class="back-top" id="backTop"
+        aria-label="Back to top">↑</button>
 
-    </div>
+    <div id="scrollProgress"></div>
 
-</section>
+    <!-- LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 
-<!-- ================= 10 EDUCATION ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
-<section class="section education-section" id="education">
+    <!-- MAIN JS -->
+    <script src="script.js"></script>
 
-    <div class="section-heading">
-        <span>08 / ACADEMIC RECORD</span>
-        <h2>EDUCATION <span>DATABASE</span></h2>
-    </div>
-
-    <div class="education-grid">
-
-        <div class="education-card">
-            <span>ACADEMIC LEVEL 01</span>
-            <h3>YOUR INSTITUTION</h3>
-            <p>Academic qualification details.</p>
-            <small>YEAR: YOUR YEAR</small>
-        </div>
-
-        <div class="education-card">
-            <span>ACADEMIC LEVEL 02</span>
-            <h3>YOUR INSTITUTION</h3>
-            <p>Academic qualification details.</p>
-            <small>YEAR: YOUR YEAR</small>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= 11 SERVICES ================= -->
-
-<section class="section services-section" id="services">
-
-    <div class="section-heading">
-        <span>09 / AVAILABLE OPERATIONS</span>
-        <h2>MY <span>SERVICES</span></h2>
-    </div>
-
-    <div class="services-grid">
-
-        <div class="service-card">
-            <span>01</span>
-            <h3>WEB DEVELOPMENT</h3>
-            <p>Modern and responsive website development.</p>
-        </div>
-
-        <div class="service-card">
-            <span>02</span>
-            <h3>UI DESIGN</h3>
-            <p>Creative and user-friendly interface design.</p>
-        </div>
-
-        <div class="service-card">
-            <span>03</span>
-            <h3>WEB APPLICATIONS</h3>
-            <p>Interactive digital application development.</p>
-        </div>
-
-        <div class="service-card">
-            <span>04</span>
-            <h3>TECHNICAL SUPPORT</h3>
-            <p>Technical assistance and digital solutions.</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= 12 PROJECTS ================= -->
-
-<section class="section projects-section" id="projects">
-
-    <div class="section-heading">
-        <span>10 / CLASSIFIED PROJECTS</span>
-        <h2>MISSION <span>ARCHIVE</span></h2>
-    </div>
-
-    <div class="project-grid">
-
-        <article class="project-card">
-            <div class="project-image">
-                <span>PROJECT 001</span>
-            </div>
-            <div class="project-info">
-                <span>WEB DEVELOPMENT</span>
-                <h3>PORTFOLIO SYSTEM</h3>
-                <p>A modern personal portfolio interface.</p>
-                <a href="#contact">VIEW DETAILS →</a>
-            </div>
-        </article>
-
-        <article class="project-card">
-            <div class="project-image">
-                <span>PROJECT 002</span>
-            </div>
-            <div class="project-info">
-                <span>APPLICATION</span>
-                <h3>DIGITAL DASHBOARD</h3>
-                <p>An interactive data dashboard concept.</p>
-                <a href="#contact">VIEW DETAILS →</a>
-            </div>
-        </article>
-
-        <article class="project-card">
-            <div class="project-image">
-                <span>PROJECT 003</span>
-            </div>
-            <div class="project-info">
-                <span>3D DEVELOPMENT</span>
-                <h3>HOLOGRAM WORLD</h3>
-                <p>A three-dimensional visualization project.</p>
-                <a href="#contact">VIEW DETAILS →</a>
-            </div>
-        </article>
-
-        <article class="project-card">
-            <div class="project-image">
-                <span>PROJECT 004</span>
-            </div>
-            <div class="project-info">
-                <span>AI DEVELOPMENT</span>
-                <h3>AI ASSISTANT</h3>
-                <p>An intelligent assistant project concept.</p>
-                <a href="#contact">VIEW DETAILS →</a>
-            </div>
-        </article>
-
-        <article class="project-card">
-            <div class="project-image">
-                <span>PROJECT 005</span>
-            </div>
-            <div class="project-info">
-                <span>WEB APPLICATION</span>
-                <h3>MANAGEMENT SYSTEM</h3>
-                <p>A modern management application concept.</p>
-                <a href="#contact">VIEW DETAILS →</a>
-            </div>
-        </article>
-
-        <article class="project-card">
-            <div class="project-image">
-                <span>PROJECT 006</span>
-            </div>
-            <div class="project-info">
-                <span>CREATIVE DESIGN</span>
-                <h3>DIGITAL EXPERIENCE</h3>
-                <p>A creative digital experience concept.</p>
-                <a href="#contact">VIEW DETAILS →</a>
-            </div>
-        </article>
-
-    </div>
-
-</section>
-
-
-<!-- ================= 13 PROJECT DETAILS ================= -->
-
-<section class="section project-details-section" id="project-details">
-
-    <div class="section-heading">
-        <span>11 / FEATURED MISSION</span>
-        <h2>MISSION <span>DETAILS</span></h2>
-    </div>
-
-    <div class="featured-project">
-
-        <div>
-            <span>FEATURED PROJECT / 001</span>
-            <h3>GHOST PROTOCOL</h3>
-            <p>
-                A futuristic digital portfolio featuring
-                interactive elements, advanced animations
-                and immersive visual experiences.
-            </p>
-        </div>
-
-        <div class="featured-project-status">
-            <span>PROJECT STATUS</span>
-            <strong>IN DEVELOPMENT</strong>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= 14 CERTIFICATES ================= -->
-
-<section class="section certificates-section" id="certificates">
-
-    <div class="section-heading">
-        <span>12 / VERIFIED RECORDS</span>
-        <h2>CERTIFICATE <span>VAULT</span></h2>
-    </div>
-
-    <div class="certificate-grid">
-
-        <div class="certificate-card">
-            <span>01</span>
-            <h3>WEB DEVELOPMENT</h3>
-            <p>Certificate Title</p>
-            <small>ISSUED: YEAR</small>
-        </div>
-
-        <div class="certificate-card">
-            <span>
+</body>
+    </html>
