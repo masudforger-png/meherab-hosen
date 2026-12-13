@@ -1,233 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050914">
-  <meta name="description" content="Masud the Ghost — AI Engineer, Data Analyst, Full Stack and Software Developer portfolio">
-  <title>Masud the Ghost | AI Engineer & Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <style>
-    /* ===== AI ROBOT / CYBER HERO BACKGROUND ===== */
-    .hero-image{
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2303060f'/%3E%3Cstop offset='.45' stop-color='%230a1b44'/%3E%3Cstop offset='.62' stop-color='%232a1a6b'/%3E%3Cstop offset='.7' stop-color='%237a2a9c'/%3E%3C/linearGradient%3E%3ClinearGradient id='sun' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23aaf3ff'/%3E%3Cstop offset='.55' stop-color='%2355dfff'/%3E%3Cstop offset='1' stop-color='%23ff5ec4'/%3E%3C/linearGradient%3E%3ClinearGradient id='ground' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231a0f4d'/%3E%3Cstop offset='1' stop-color='%23050914'/%3E%3C/linearGradient%3E%3ClinearGradient id='rim' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%2355dfff'/%3E%3Cstop offset='1' stop-color='%23b57bff'/%3E%3C/linearGradient%3E%3CradialGradient id='halo' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0' stop-color='%2355dfff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%2355dfff' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cfilter id='glow' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='4' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3Cmask id='slits'%3E%3Crect width='1600' height='900' fill='%23fff'/%3E%3Crect x='900' y='455' width='500' height='4' fill='%23000'/%3E%3Crect x='900' y='482' width='500' height='7' fill='%23000'/%3E%3Crect x='900' y='510' width='500' height='10' fill='%23000'/%3E%3Crect x='900' y='538' width='500' height='14' fill='%23000'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23sky)'/%3E%3Cg fill='%23cfefff' opacity='.8'%3E%3Ccircle cx='90' cy='60' r='1.0'/%3E%3Ccircle cx='210' cy='140' r='1.0'/%3E%3Ccircle cx='340' cy='80' r='1.6'/%3E%3Ccircle cx='470' cy='190' r='2.2'/%3E%3Ccircle cx='600' cy='50' r='1.0'/%3E%3Ccircle cx='720' cy='130' r='1.0'/%3E%3Ccircle cx='860' cy='70' r='2.2'/%3E%3Ccircle cx='980' cy='170' r='2.2'/%3E%3Ccircle cx='1100' cy='60' r='2.2'/%3E%3Ccircle cx='1230' cy='120' r='1.0'/%3E%3Ccircle cx='1370' cy='70' r='2.2'/%3E%3Ccircle cx='1490' cy='150' r='2.2'/%3E%3Ccircle cx='1540' cy='40' r='1.6'/%3E%3Ccircle cx='150' cy='260' r='1.0'/%3E%3Ccircle cx='420' cy='300' r='1.0'/%3E%3Ccircle cx='660' cy='250' r='1.0'/%3E%3Ccircle cx='1300' cy='260' r='1.6'/%3E%3Ccircle cx='1450' cy='320' r='1.6'/%3E%3Ccircle cx='30' cy='180' r='1.0'/%3E%3Ccircle cx='780' cy='30' r='1.0'/%3E%3C/g%3E%3Ccircle cx='1150' cy='440' r='330' fill='url(%23halo)'/%3E%3Ccircle cx='1150' cy='430' r='170' fill='url(%23sun)' mask='url(%23slits)'/%3E%3Cpath d='M0 560L120 470 240 520 380 410 520 500 660 440 800 520 960 430 1120 510 1280 400 1440 490 1600 430V570H0Z' fill='%23150f45' stroke='%237a5cff' stroke-width='2' opacity='.95' filter='url(%23glow)'/%3E%3Cpath d='M0 575L180 520 320 560 480 490 640 555 800 525 980 565 1160 500 1320 560 1480 515 1600 550V580H0Z' fill='%230a0a2b' stroke='%2355dfff' stroke-width='2.5' filter='url(%23glow)'/%3E%3Crect y='560' width='1600' height='340' fill='url(%23ground)'/%3E%3Cline x1='0' x2='1600' y1='560' y2='560' stroke='%2355dfff' stroke-width='3' filter='url(%23glow)'/%3E%3Cg stroke='%2355dfff' stroke-opacity='.55' stroke-width='1.6' fill='none'%3E%3Cline x1='800' y1='560' x2='-1400' y2='900'/%3E%3Cline x1='800' y1='560' x2='-1200' y2='900'/%3E%3Cline x1='800' y1='560' x2='-1000' y2='900'/%3E%3Cline x1='800' y1='560' x2='-800' y2='900'/%3E%3Cline x1='800' y1='560' x2='-600' y2='900'/%3E%3Cline x1='800' y1='560' x2='-400' y2='900'/%3E%3Cline x1='800' y1='560' x2='-200' y2='900'/%3E%3Cline x1='800' y1='560' x2='0' y2='900'/%3E%3Cline x1='800' y1='560' x2='200' y2='900'/%3E%3Cline x1='800' y1='560' x2='400' y2='900'/%3E%3Cline x1='800' y1='560' x2='600' y2='900'/%3E%3Cline x1='800' y1='560' x2='800' y2='900'/%3E%3Cline x1='800' y1='560' x2='1000' y2='900'/%3E%3Cline x1='800' y1='560' x2='1200' y2='900'/%3E%3Cline x1='800' y1='560' x2='1400' y2='900'/%3E%3Cline x1='800' y1='560' x2='1600' y2='900'/%3E%3Cline x1='800' y1='560' x2='1800' y2='900'/%3E%3Cline x1='800' y1='560' x2='2000' y2='900'/%3E%3Cline x1='800' y1='560' x2='2200' y2='900'/%3E%3Cline x1='800' y1='560' x2='2400' y2='900'/%3E%3Cline x1='800' y1='560' x2='2600' y2='900'/%3E%3Cline x1='800' y1='560' x2='2800' y2='900'/%3E%3Cline x1='800' y1='560' x2='3000' y2='900'/%3E%3Cline x1='-200' x2='1800' y1='561.4' y2='561.4'/%3E%3Cline x1='-200' x2='1800' y1='566.6' y2='566.6'/%3E%3Cline x1='-200' x2='1800' y1='576.1' y2='576.1'/%3E%3Cline x1='-200' x2='1800' y1='590.3' y2='590.3'/%3E%3Cline x1='-200' x2='1800' y1='609.5' y2='609.5'/%3E%3Cline x1='-200' x2='1800' y1='634.0' y2='634.0'/%3E%3Cline x1='-200' x2='1800' y1='663.9' y2='663.9'/%3E%3Cline x1='-200' x2='1800' y1='699.3' y2='699.3'/%3E%3Cline x1='-200' x2='1800' y1='740.6' y2='740.6'/%3E%3Cline x1='-200' x2='1800' y1='787.7' y2='787.7'/%3E%3Cline x1='-200' x2='1800' y1='840.8' y2='840.8'/%3E%3Cline x1='-200' x2='1800' y1='900.0' y2='900.0'/%3E%3C/g%3E%3Cellipse cx='985' cy='742' rx='70' ry='9' fill='%2355dfff' opacity='.35' filter='url(%23glow)'/%3E%3Cg transform='translate(985 600)' fill='%23050914' stroke='url(%23rim)' stroke-width='2.5' stroke-linejoin='round' filter='url(%23glow)'%3E%3Ccircle cx='0' cy='0' r='12'/%3E%3Cpath d='M-20 22Q0 12 20 22L26 82H-26Z'/%3E%3Cpath d='M-20 24L-34 70M20 24L30 66' fill='none' stroke-linecap='round'/%3E%3Cpath d='M-22 84L-28 140M2 84L10 140M-26 82H26' fill='none' stroke-linecap='round'/%3E%3Cpath d='M-18 20L24 80' fill='none' stroke-opacity='.7'/%3E%3C/g%3E%3Cg fill='%2355dfff' filter='url(%23glow)'%3E%3Ccircle cx='1420' cy='180' r='3'/%3E%3Ccircle cx='200' cy='420' r='3'/%3E%3Ccircle cx='560' cy='360' r='2.5'/%3E%3C/g%3E%3C/svg%3E") !important;
-      background-size:cover !important;
-      background-position:center 40% !important;
-      background-repeat:no-repeat !important;
-          }
-    .hero-image::before{
-      content:"";position:absolute;inset:0;pointer-events:none;
-      background:linear-gradient(90deg,rgba(5,9,20,.78) 0%,rgba(5,9,20,.4) 45%,rgba(5,9,20,0) 80%);
-    }
-    .hero-image::after{
-      content:"";position:absolute;inset:0;pointer-events:none;
-      background:repeating-linear-gradient(0deg,rgba(85,223,255,.05) 0 1px,transparent 1px 4px);
-      animation:gpScan 8s linear infinite;
-    }
-    @keyframes gpScan{from{background-position:0 0}to{background-position:0 80px}}
-    @media (prefers-reduced-motion:reduce){.hero-image::after{animation:none}}
-    @media (max-width:760px){.hero-image{background-position:70% center !important;opacity:.55}}
-
-    /* ===== NEW SECTIONS: SERVICES + AI TOOLS ===== */
-    .service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:34px}
-    .service-card{padding:26px;border:1px solid rgba(85,223,255,.25);border-radius:16px;background:rgba(10,26,58,.55);backdrop-filter:blur(8px)}
-    .service-card small{color:#55dfff;letter-spacing:.14em;font-size:11px}
-    .service-card h3{font-family:'Orbitron',sans-serif;font-size:17px;margin:10px 0 12px}
-    .service-card ul{margin:0;padding-left:18px;color:#b9c6e4;line-height:1.8;font-size:14px}
-    .tools-wrap{margin-top:34px;display:grid;gap:22px}
-    .tool-group{padding:22px;border:1px solid rgba(85,223,255,.2);border-radius:16px;background:rgba(10,26,58,.45)}
-    .tool-group h3{font-family:'Orbitron',sans-serif;font-size:14px;letter-spacing:.12em;color:#55dfff;margin:0 0 14px}
-    .chips{display:flex;flex-wrap:wrap;gap:10px}
-    .chips span{padding:8px 14px;border-radius:999px;border:1px solid rgba(85,223,255,.35);background:rgba(85,223,255,.07);color:#e6f3ff;font-size:13px}
-    .skill-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr)) !important}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#04050d">
+<meta name="description" content="Masud the Ghost — AI Engineer, Data Analyst, Full Stack and Software Developer portfolio">
+<title>Masud the Ghost | AI Engineer & Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page-noise"></div>
-  <div class="scroll-progress" id="scrollProgress"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
 
-  <div class="preloader" id="preloader">
-    <div class="loader-mark">MG<span>_</span></div>
-    <div class="loader-line"><i></i></div>
-    <p>INITIALIZING MASUD THE GHOST</p>
+<div class="preloader" id="preloader"><div class="loader-mark">MG<span>_</span></div><div class="loader-line"><i></i></div><p>INITIALIZING MASUD THE GHOST</p></div>
+
+<header class="site-header glass">
+  <a class="brand" href="#home"><span class="brand-icon">M</span><span>MASUD <em>THE GHOST</em></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#tools">Stack</a><a href="#world">Globe</a><a href="#map">Map</a><a href="#radar">Radar</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO: image on top with scanning animation -->
+<section class="hero" id="home">
+  <div class="scan-frame">
+    <img src="hero.jpg" alt="Masud the Ghost" class="scan-img" onerror="this.remove()">
+    <div class="scan-fallback"></div>
+    <div class="scan-beam"></div>
+    <div class="scan-grid"></div>
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <div class="scan-hud"><span><b class="dot"></b> SCANNING</span><span id="scanPct">00%</span></div>
+    <div class="scan-hud bottom"><span>SUBJECT: MG-001</span><span>AI · DATA · CODE</span></div>
   </div>
+  <div class="hero-text">
+    <p class="kicker">AI Engineer · Data Analyst · Full Stack Developer</p>
+    <h1>MASUD<br><span class="rainbow">THE GHOST</span></h1>
+    <p class="lead">I build intelligent systems, turn data into decisions and ship full stack products — from idea to working software.</p>
+    <div class="actions"><a class="btn primary" href="#services">View services</a><a class="btn ghost" href="#contact">Hire me</a></div>
+  </div>
+</section>
 
-  <header class="site-header">
-    <a class="brand" href="#home"><span class="brand-icon">M</span><span>MASUD<span class="brand-dim"> THE GHOST</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-    <nav id="navigation">
-      <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#services">SERVICES</a><a href="#tools">AI &amp; TOOLS</a>
-      <a href="#world">3D WORLD</a><a href="#operations">PROJECTS</a><a href="#contact">CONTACT</a>
-    </nav>
-    <div class="header-status"><i></i> SYSTEM ONLINE</div>
-  </header>
+<section class="ticker" aria-hidden="true"><div>AI ENGINEERING <b>✦</b> DATA ANALYSIS <b>✦</b> FULL STACK <b>✦</b> SOFTWARE <b>✦</b> AI ENGINEERING <b>✦</b> DATA ANALYSIS <b>✦</b> FULL STACK <b>✦</b> SOFTWARE <b>✦</b></div></section>
 
-  <main>
-    <section class="hero section-shell" id="home">
-      <div class="hero-image" role="img" aria-label="Neon cyber landscape with glowing sun, mountains, grid ground and a lone figure walking"></div>
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <div class="eyebrow"><span class="eyebrow-line"></span> AI ENGINEER · DATA ANALYST · DEVELOPER <span class="eyebrow-code">[ MG-001 ]</span></div>
-        <h1>MASUD<br><span>THE GHOST</span></h1>
-        <p class="hero-subtitle">BUILDING INTELLIGENT SYSTEMS. TURNING DATA INTO DECISIONS.</p>
-        <p class="hero-copy">I design AI solutions, analyse data and build full stack web and software products — from idea to working system.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#services">VIEW SERVICES <b>↗</b></a>
-          <a class="btn btn-ghost" href="#contact">HIRE ME <b>＋</b></a>
-        </div>
-        <div class="hero-meta"><span><b>01</b> AI ENGINEER</span><span><b>02</b> DATA ANALYST</span><span><b>03</b> FULL STACK DEV</span></div>
-      </div>
-      <div class="hero-side-code">SECURE CONNECTION // EST. 2026</div>
-      <div class="hero-scroll">SCROLL TO EXPLORE <span></span></div>
-    </section>
+<section class="section shell" id="about">
+  <div class="head"><h2>Beyond the <span class="rainbow">ordinary.</span></h2><p>A developer working where AI, data and web technology meet.</p></div>
+  <div class="about-grid">
+    <div class="card glass profile"><div class="symbol">MG</div><h3>Masud the Ghost</h3><p>Software developer, web developer, AI engineer and data analyst. I build practical products with clean code, useful data and smart automation.</p></div>
+    <div class="points">
+      <article class="glass"><h3>AI first thinking</h3><p>Machine learning and automation where they genuinely save time or add value.</p></article>
+      <article class="glass"><h3>Data driven</h3><p>Clean, analyse and visualise data so decisions rest on evidence.</p></article>
+      <article class="glass"><h3>Built to ship</h3><p>Frontend, backend and deployment — complete products, not prototypes.</p></article>
+    </div>
+  </div>
+</section>
 
-    <section class="ticker" aria-label="Specialties"><div>AI ENGINEERING <b>✦</b> DATA ANALYSIS <b>✦</b> FULL STACK DEVELOPMENT <b>✦</b> SOFTWARE DEVELOPMENT <b>✦</b> AI ENGINEERING <b>✦</b></div></section>
+<section class="section shell" id="skills">
+  <div class="head"><h2>Core <span class="rainbow">skills.</span></h2><p>The four areas I work in every day.</p></div>
+  <div class="grid four">
+    <article class="card glass"><div class="icon">AI</div><h3>AI Engineer</h3><p>ML models, LLM apps, automation</p><div class="bar"><i style="--w:75%"></i></div></article>
+    <article class="card glass"><div class="icon">◔</div><h3>Data Analyst</h3><p>Cleaning, analysis, dashboards</p><div class="bar"><i style="--w:80%"></i></div></article>
+    <article class="card glass"><div class="icon">&lt;/&gt;</div><h3>Full Stack Dev</h3><p>Frontend, backend, APIs, databases</p><div class="bar"><i style="--w:78%"></i></div></article>
+    <article class="card glass"><div class="icon">⚙</div><h3>Software Dev</h3><p>Clean, tested, maintainable software</p><div class="bar"><i style="--w:75%"></i></div></article>
+  </div>
+  <p class="note">Skill bars are approximate and can be updated as experience grows.</p>
+</section>
 
-    <section class="section section-shell about-section" id="about">
-      <div class="section-kicker">01 / IDENTITY</div>
-      <div class="section-heading-row"><h2>BEYOND THE<br><span>ORDINARY.</span></h2><p class="section-intro">I'm Masud the Ghost — a developer who works at the meeting point of AI, data and web technology.</p></div>
-      <div class="about-grid">
-        <div class="about-card glass-card"><div class="card-index">PROFILE / 001</div><div class="profile-symbol">MG</div><h3>MASUD THE GHOST</h3><p>Software developer, web developer, AI engineer and data analyst. I build practical products with clean code, useful data and smart automation.</p><div class="card-foot"><span>IDENTITY VERIFIED</span><span class="live-dot"></span></div></div>
-        <div class="about-points">
-          <article><span>01</span><div><h3>AI first thinking</h3><p>Use machine learning and automation where they genuinely save time or add value.</p></div></article>
-          <article><span>02</span><div><h3>Data driven</h3><p>Clean, analyse and visualise data so decisions are based on evidence.</p></div></article>
-          <article><span>03</span><div><h3>Built to ship</h3><p>Frontend, backend and deployment — complete products, not just prototypes.</p></div></article>
-        </div>
-      </div>
-    </section>
+<section class="section shell" id="services">
+  <div class="head"><h2>What I can <span class="rainbow">build.</span></h2><p>Services for businesses, startups and individuals.</p></div>
+  <div class="grid four">
+    <article class="card glass"><h3>AI &amp; Automation</h3><ul><li>AI chatbots and assistants</li><li>LLM / API integration</li><li>Machine learning models</li><li>Workflow automation</li></ul></article>
+    <article class="card glass"><h3>Data &amp; Insights</h3><ul><li>Data cleaning and preparation</li><li>Exploratory analysis, reports</li><li>Interactive dashboards</li><li>Excel / SQL / Python</li></ul></article>
+    <article class="card glass"><h3>Web Development</h3><ul><li>Business and portfolio sites</li><li>Responsive, fast frontends</li><li>Backend APIs and databases</li><li>Web apps and admin panels</li></ul></article>
+    <article class="card glass"><h3>Software Development</h3><ul><li>Custom software and tools</li><li>Scripts and process automation</li><li>Bug fixing and improvements</li><li>Version control, deployment</li></ul></article>
+  </div>
+</section>
 
-    <section class="section section-shell skills-section" id="skills">
-      <div class="section-kicker">02 / CAPABILITIES</div><div class="section-heading-row"><h2>CORE<br><span>SKILLS.</span></h2><p class="section-intro">Four main areas I work in every day.</p></div>
-      <div class="skill-grid">
-        <article class="skill-card"><div class="skill-icon">AI</div><h3>AI ENGINEER</h3><p>ML models, LLM apps, automation</p><div class="skill-track"><i style="width:75%"></i></div><small>MACHINE LEARNING</small></article>
-        <article class="skill-card"><div class="skill-icon">◔</div><h3>DATA ANALYST</h3><p>Cleaning, analysis, dashboards</p><div class="skill-track"><i style="width:80%"></i></div><small>INSIGHTS</small></article>
-        <article class="skill-card"><div class="skill-icon">&lt;/&gt;</div><h3>FULL STACK DEV</h3><p>Frontend, backend, APIs, databases</p><div class="skill-track"><i style="width:78%"></i></div><small>WEB DEVELOPMENT</small></article>
-        <article class="skill-card"><div class="skill-icon">⚙</div><h3>SOFTWARE DEV</h3><p>Clean, tested, maintainable software</p><div class="skill-track"><i style="width:75%"></i></div><small>ENGINEERING</small></article>
-      </div>
-      <p class="disclaimer">Skill bars are approximate and can be updated as experience grows.</p>
-    </section>
+<section class="section shell" id="tools">
+  <div class="head"><h2>AI &amp; tech <span class="rainbow">stack.</span></h2><p>Languages, libraries and tools I use.</p></div>
+  <div class="stack">
+    <div class="glass group"><h3>AI &amp; Machine Learning</h3><div class="chips"><span>Python</span><span>scikit-learn</span><span>TensorFlow</span><span>PyTorch</span><span>OpenAI API</span><span>Claude API</span><span>Prompt Engineering</span><span>Hugging Face</span></div></div>
+    <div class="glass group"><h3>Data Analysis</h3><div class="chips"><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>SQL</span><span>Excel</span><span>Power BI</span><span>Jupyter</span></div></div>
+    <div class="glass group"><h3>Web &amp; Full Stack</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>REST APIs</span><span>MongoDB</span><span>MySQL</span></div></div>
+    <div class="glass group"><h3>Dev Tools</h3><div class="chips"><span>Git &amp; GitHub</span><span>VS Code</span><span>Linux</span><span>Docker</span><span>Postman</span><span>Vercel / Netlify</span></div></div>
+  </div>
+  <p class="note">Edit these lists to keep only the tools you actually use.</p>
+</section>
 
-    <section class="section section-shell" id="services">
-      <div class="section-kicker">03 / SERVICES</div><div class="section-heading-row"><h2>WHAT I<br><span>CAN BUILD.</span></h2><p class="section-intro">Services I offer for businesses, startups and individuals.</p></div>
-      <div class="service-grid">
-        <article class="service-card"><small>AI ENGINEERING</small><h3>AI &amp; Automation</h3><ul><li>AI chatbots and assistants</li><li>LLM / API integration</li><li>Machine learning models</li><li>Workflow automation</li></ul></article>
-        <article class="service-card"><small>DATA ANALYSIS</small><h3>Data &amp; Insights</h3><ul><li>Data cleaning and preparation</li><li>Exploratory analysis and reports</li><li>Interactive dashboards</li><li>Excel / SQL / Python analysis</li></ul></article>
-        <article class="service-card"><small>FULL STACK</small><h3>Web Development</h3><ul><li>Business and portfolio websites</li><li>Responsive, fast frontends</li><li>Backend APIs and databases</li><li>Web apps and admin panels</li></ul></article>
-        <article class="service-card"><small>SOFTWARE</small><h3>Software Development</h3><ul><li>Custom software and tools</li><li>Scripts and process automation</li><li>Bug fixing and improvements</li><li>Version control and deployment</li></ul></article>
-      </div>
-    </section>
+<section class="section shell" id="world">
+  <div class="head"><h2>One planet. <span class="rainbow">Infinite data.</span></h2><p>A real-time 3D Earth. Drag to rotate, scroll to zoom.</p></div>
+  <div class="world-layout">
+    <div class="glass globe-frame"><canvas id="globeCanvas" aria-label="Interactive 3D Earth globe"></canvas><div class="coords">LAT <b id="latValue">00.000</b> / LON <b id="lonValue">00.000</b></div></div>
+    <aside class="world-data">
+      <div class="glass panel"><small>Planet status</small><strong><i class="dot"></i> Operational</strong></div>
+      <div class="glass panel"><small>Orbital view</small><strong>360°</strong></div>
+      <div class="glass panel"><small>Network nodes</small><strong>07 <em>active</em></strong></div>
+      <div class="controls"><button id="rotateToggle" class="btn ghost">Pause rotation</button><button id="resetGlobe" class="btn ghost">Reset view</button></div>
+    </aside>
+  </div>
+</section>
 
-    <section class="section section-shell" id="tools">
-      <div class="section-kicker">04 / AI &amp; TOOLS</div><div class="section-heading-row"><h2>AI &amp; TECH<br><span>STACK.</span></h2><p class="section-intro">The languages, libraries and tools I use to build and analyse.</p></div>
-      <div class="tools-wrap">
-        <div class="tool-group"><h3>AI &amp; MACHINE LEARNING</h3><div class="chips"><span>Python</span><span>scikit-learn</span><span>TensorFlow</span><span>PyTorch</span><span>OpenAI API</span><span>Claude API</span><span>Prompt Engineering</span><span>Hugging Face</span></div></div>
-        <div class="tool-group"><h3>DATA ANALYSIS</h3><div class="chips"><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>SQL</span><span>Excel</span><span>Power BI</span><span>Jupyter Notebook</span></div></div>
-        <div class="tool-group"><h3>WEB &amp; FULL STACK</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>REST APIs</span><span>MongoDB</span><span>MySQL</span></div></div>
-        <div class="tool-group"><h3>DEV TOOLS</h3><div class="chips"><span>Git &amp; GitHub</span><span>VS Code</span><span>Linux</span><span>Docker</span><span>Postman</span><span>Vercel / Netlify</span></div></div>
-      </div>
-      <p class="disclaimer">Edit these lists to keep only the tools you actually use.</p>
-    </section>
+<section class="section shell" id="map">
+  <div class="head"><h2>Global <span class="rainbow">network map.</span></h2><p>Stylized map with animated connection paths. Illustrative only.</p></div>
+  <div class="glass map-card">
+    <svg viewBox="0 0 1000 470" role="img" aria-label="Stylized world map">
+      <defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#5ef0ff" opacity=".5"/></pattern></defs>
+      <path class="continent" d="M92 105l35-28 55 7 22 25 40 5 15 28-21 25-9 36-31 16-16 46-26 5-16-33-26-16-10-44-26-20-9-31z M274 250l34 12 22 43-9 46-24 52-21-13-15-57-18-38z M438 93l39-24 48 8 26 22 44-7 28 23 50-7 29 25 48-8 33 28 55-3 37 32-15 27-43-3-26 22-39-7-22 31-35-5-23 30-36-13-28 19-22-27-30 3-15-27-37 4-13-32-27-11-16-42-33-11-17-37z M485 246l38-11 34 25 14 48-22 56-30 31-26-25-18-58z M720 324l43-18 55 15 30 29-25 24-67-2-36-20z"/>
+      <g class="routes"><path d="M190 170 Q390 20 540 190"/><path d="M540 190 Q700 80 835 210"/><path d="M540 190 Q430 310 300 300"/><path d="M540 190 Q680 320 790 350"/><path d="M190 170 Q490 390 790 350"/></g>
+      <g class="nodes"><circle cx="190" cy="170" r="5"/><circle cx="540" cy="190" r="6"/><circle cx="835" cy="210" r="5"/><circle cx="300" cy="300" r="4"/><circle cx="790" cy="350" r="5"/></g>
+    </svg>
+  </div>
+</section>
 
-    <section class="world-section" id="world">
-      <div class="world-backdrop"></div>
-      <div class="section-shell world-inner">
-        <div class="section-kicker">05 / GLOBAL NETWORK</div>
-        <div class="section-heading-row"><h2>ONE PLANET.<br><span>INFINITE DATA.</span></h2><p class="section-intro">Explore a real-time rendered 3D Earth model with atmospheric glow, orbit paths and interactive rotation.</p></div>
-        <div class="world-layout">
-          <div class="globe-frame glass-card">
-            <div class="frame-top"><span>EARTH OBSERVATION / LIVE RENDER</span><span class="live-label"><i></i> ACTIVE</span></div>
-            <canvas id="globeCanvas" aria-label="Interactive 3D Earth globe"></canvas>
-            <div class="globe-crosshair"></div>
-            <div class="globe-caption"><span>PLANETARY MODEL</span><span>DRAG TO ROTATE · SCROLL TO ZOOM</span></div>
-            <div class="globe-coords">LAT <b id="latValue">00.000</b> / LON <b id="lonValue">00.000</b></div>
-          </div>
-          <aside class="world-data">
-            <div class="data-panel glass-card"><small>PLANET STATUS</small><strong><i class="live-dot"></i> OPERATIONAL</strong><p>3D EARTH SIMULATION</p></div>
-            <div class="data-panel glass-card"><small>ORBITAL VIEW</small><strong>360°</strong><p>INTERACTIVE ROTATION</p></div>
-            <div class="data-panel glass-card"><small>NETWORK NODES</small><strong>07 <em>ACTIVE</em></strong><p>ILLUSTRATIVE DATA</p></div>
-            <div class="world-controls"><button id="rotateToggle" class="control-button">Ⅱ PAUSE ROTATION</button><button id="resetGlobe" class="control-button">↺ RESET VIEW</button></div>
-          </aside>
-        </div>
-      </div>
-    </section>
+<section class="section shell" id="radar">
+  <div class="head"><h2>Radar <span class="rainbow">scanner.</span></h2><p>Animated radar with optional synthesized sound. Audio starts only when you press the button.</p></div>
+  <div class="radar-layout">
+    <div class="glass radar-card"><div class="radar"><div class="sweep"></div><i class="blip b1"></i><i class="blip b2"></i><i class="blip b3"></i><span class="rc">MG</span></div></div>
+    <div class="glass console">
+      <small>Signal strength</small>
+      <div class="signal" id="signalValue">98.7<span>%</span></div>
+      <div class="bar"><i id="signalMeter" style="--w:98.7%"></i></div>
+      <button id="soundToggle" class="btn primary">Enable signal sound</button>
+      <p class="note" id="soundNote">Audio off · you control it</p>
+    </div>
+  </div>
+  <p class="note">Radar contacts, signal values and coordinates are visual demo data. No real tracking or scanning is performed.</p>
+</section>
 
-    <section class="section section-shell map-section" id="map">
-      <div class="section-kicker">06 / WORLD INTELLIGENCE</div><div class="section-heading-row"><h2>GLOBAL<br><span>NETWORK MAP.</span></h2><p class="section-intro">A stylized world map with animated connection paths and illustrative network nodes.</p></div>
-      <div class="map-card glass-card">
-        <div class="map-top"><span>GLOBAL CONNECTIVITY / SIMULATION</span><span><i class="live-dot"></i> NETWORK ACTIVE</span></div>
-        <svg class="world-map" viewBox="0 0 1000 470" role="img" aria-label="Stylized world map with animated connection lines">
-          <defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#55dfff" opacity=".45"/></pattern></defs>
-          <path class="continent" d="M92 105l35-28 55 7 22 25 40 5 15 28-21 25-9 36-31 16-16 46-26 5-16-33-26-16-10-44-26-20-9-31z M274 250l34 12 22 43-9 46-24 52-21-13-15-57-18-38z M438 93l39-24 48 8 26 22 44-7 28 23 50-7 29 25 48-8 33 28 55-3 37 32-15 27-43-3-26 22-39-7-22 31-35-5-23 30-36-13-28 19-22-27-30 3-15-27-37 4-13-32-27-11-16-42-33-11-17-37z M485 246l38-11 34 25 14 48-22 56-30 31-26-25-18-58z M720 324l43-18 55 15 30 29-25 24-67-2-36-20z" />
-          <g class="map-routes"><path d="M190 170 Q390 20 540 190"/><path d="M540 190 Q700 80 835 210"/><path d="M540 190 Q430 310 300 300"/><path d="M540 190 Q680 320 790 350"/><path d="M190 170 Q490 390 790 350"/></g>
-          <g class="map-points"><circle cx="190" cy="170" r="5"/><circle cx="540" cy="190" r="6"/><circle cx="835" cy="210" r="5"/><circle cx="300" cy="300" r="4"/><circle cx="790" cy="350" r="5"/></g>
-        </svg>
-        <div class="map-legend"><span><i></i> CONNECTION NODE</span><span><b></b> DATA ROUTE</span><span>SIMULATED NETWORK — NOT LIVE INTERNET TRAFFIC</span></div>
-      </div>
-    </section>
+<section class="section shell" id="projects">
+  <div class="head"><h2>Work in <span class="rainbow">progress.</span></h2><p>Where AI, data and web development come together.</p></div>
+  <div class="grid three">
+    <article class="card glass"><div class="pv v1"><b>AI</b></div><h3>AI Assistant</h3><p>A smart chatbot / automation tool built with modern AI APIs.</p><a href="#contact">Discuss this project</a></article>
+    <article class="card glass"><div class="pv v2"><b>DATA</b></div><h3>Analytics Dashboard</h3><p>Raw data turned into clear charts and business insights.</p><a href="#contact">Discuss this project</a></article>
+    <article class="card glass"><div class="pv v3"><b>WEB</b></div><h3>Web Application</h3><p>A responsive full stack app with API, database and clean UI.</p><a href="#contact">Discuss this project</a></article>
+  </div>
+</section>
 
-    <section class="section section-shell radar-section" id="radar">
-      <div class="section-kicker">07 / SIGNAL INTELLIGENCE</div><div class="section-heading-row"><h2>RADAR<br><span>SCANNER.</span></h2><p class="section-intro">An animated radar interface with optional synthesized signal sound. Sound starts only after you press the button.</p></div>
-      <div class="radar-layout">
-        <div class="radar-card glass-card">
-          <div class="radar-head"><span>SECTOR SCAN / 360°</span><span id="radarStatus"><i class="live-dot"></i> SCANNING</span></div>
-          <div class="radar-screen"><div class="radar-grid"></div><div class="radar-sweep"></div><i class="blip blip-one"></i><i class="blip blip-two"></i><i class="blip blip-three"></i><div class="radar-center">MG</div></div>
-          <div class="radar-foot"><span>RANGE: 5.0 KM</span><span>SWEEP: <b id="sweepValue">ACTIVE</b></span><span>CONTACTS: 03</span></div>
-        </div>
-        <div class="signal-console glass-card">
-          <div class="console-label">SIGNAL CONTROL</div><div class="signal-number" id="signalValue">98.7<span>%</span></div><div class="signal-meter"><i id="signalMeter"></i></div>
-          <p>DEMO SIGNAL STRENGTH</p>
-          <button id="soundToggle" class="btn btn-primary sound-button">▶ ENABLE SIGNAL SOUND</button>
-          <div class="sound-note" id="soundNote">AUDIO OFF · USER CONTROLLED</div>
-          <div class="console-separator"></div><div class="console-row"><span>FREQUENCY</span><b>04.20 GHz</b></div><div class="console-row"><span>SCAN MODE</span><b>CONTINUOUS</b></div><div class="console-row"><span>ENCRYPTION</span><b class="green-text">ENABLED</b></div>
-        </div>
-      </div>
-      <p class="disclaimer">Radar contacts, signal strength, coordinates and network values are visual demo data only. No real tracking, GPS or radio scanning is performed.</p>
-    </section>
+<section class="section shell" id="contact">
+  <div class="head"><h2>Let's build <span class="rainbow">something extraordinary.</span></h2><p>Have an AI, data or development project? Send a message.</p></div>
+  <form class="glass form" id="contactForm">
+    <div class="row"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Enter your name" required maxlength="80"></div>
+    <div class="row"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="name@example.com" required maxlength="120"></div>
+    <div class="row"><label for="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="What is this about?" required maxlength="120"></div>
+    <div class="row"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Write your message here..." required maxlength="2000"></textarea></div>
+    <button type="submit" class="btn primary">Preview message</button>
+    <p class="note" id="formStatus" aria-live="polite">This demo validates locally. It does not send or store your message. Add your real contact details before publishing.</p>
+  </form>
+</section>
+</main>
 
-    <section class="section section-shell operations-section" id="operations">
-      <div class="section-kicker">08 / SELECTED PROJECTS</div><div class="section-heading-row"><h2>WORK IN<br><span>PROGRESS.</span></h2><p class="section-intro">Project areas where AI, data and web development come together.</p></div>
-      <div class="project-grid">
-        <article class="project-card"><div class="project-visual visual-one"><span>01</span><b>AI</b></div><div class="project-info"><small>AI ENGINEERING</small><h3>AI Assistant</h3><p>A smart chatbot / automation tool built with modern AI APIs.</p><a href="#contact">DISCUSS PROJECT ↗</a></div></article>
-        <article class="project-card"><div class="project-visual visual-two"><span>02</span><b>DATA</b></div><div class="project-info"><small>DATA ANALYSIS</small><h3>Analytics Dashboard</h3><p>Raw data turned into clear charts and business insights.</p><a href="#contact">DISCUSS PROJECT ↗</a></div></article>
-        <article class="project-card"><div class="project-visual visual-three"><span>03</span><b>WEB</b></div><div class="project-info"><small>FULL STACK</small><h3>Web Application</h3><p>A responsive full stack app with API, database and clean UI.</p><a href="#contact">DISCUSS PROJECT ↗</a></div></article>
-      </div>
-    </section>
+<footer class="footer shell"><a class="brand" href="#home"><span class="brand-icon">M</span><span>MASUD <em>THE GHOST</em></span></a><span>© <span id="year"></span> Masud the Ghost</span></footer>
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
 
-    <section class="contact-section" id="contact">
-      <div class="contact-glow"></div><div class="section-shell contact-inner">
-        <div class="section-kicker">09 / OPEN CHANNEL</div>
-        <div class="contact-heading"><h2>LET'S BUILD<br><span>SOMETHING</span><br>EXTRAORDINARY.</h2><p>Have an AI, data or development project? Send a message through the contact interface.</p></div>
-        <div class="contact-grid">
-          <div class="contact-info">
-            <div class="contact-status"><i class="live-dot"></i> CHANNEL AVAILABLE</div>
-            <h3>START A<br>CONVERSATION.</h3>
-            <p>Use the form to share a little about what you have in mind. Add your real contact details before publishing this portfolio.</p>
-            <div class="contact-detail"><span>01 / RESPONSE</span><b>When available</b></div>
-            <div class="contact-detail"><span>02 / CHANNEL</span><b>Contact form</b></div>
-            <div class="contact-detail"><span>03 / STATUS</span><b class="green-text">OPEN</b></div>
-            <div class="contact-decoration">MG<span>_</span></div>
-          </div>
-          <form class="contact-form glass-card" id="contactForm">
-            <div class="form-heading"><span>SECURE MESSAGE</span><span>FORM / 007</span></div>
-            <div class="form-row"><label for="name">YOUR NAME</label><input id="name" name="name" type="text" placeholder="Enter your name" required maxlength="80"></div>
-            <div class="form-row"><label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" placeholder="name@example.com" required maxlength="120"></div>
-            <div class="form-row"><label for="subject">SUBJECT</label><input id="subject" name="subject" type="text" placeholder="What is this about?" required maxlength="120"></div>
-            <div class="form-row"><label for="message">MESSAGE</label><textarea id="message" name="message" rows="5" placeholder="Write your message here..." required maxlength="2000"></textarea></div>
-            <button type="submit" class="btn btn-primary submit-button">PREVIEW MESSAGE <span>↗</span></button>
-            <p class="form-status" id="formStatus" aria-live="polite">This demo validates your message locally. It does not send or store it.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer section-shell"><a class="brand" href="#home"><span class="brand-icon">M</span><span>MASUD<span class="brand-dim"> THE GHOST</span></span></a><p>AI · DATA · CODE.</p><span>© <span id="year"></span> MASUD THE GHOST</span></footer>
-  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
-
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="script.js"></script>
 </body>
-</html>
+  </html>
+  
