@@ -1,390 +1,161 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808"><title>AURA | Cinematic Portfolio</title>
 
-    <title>My AI Portfolio</title>
+<link rel="stylesheet" href="style.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-    <!-- Background -->
-    <div class="bg-glow glow-one"></div>
-    <div class="bg-glow glow-two"></div>
-    <div class="mouse-glow"></div>
-
-
-    <!-- NAVBAR -->
-    <header class="navbar">
-
-        <a href="#home" class="logo">AI<span>.</span></a>
-
-        <nav class="nav-links">
-
-            <a href="#home" data-i18n="navHome">Home</a>
-            <a href="#about" data-i18n="navAbout">About</a>
-            <a href="#skills" data-i18n="navSkills">Skills</a>
-            <a href="#projects" data-i18n="navProjects">Projects</a>
-            <a href="#contact" data-i18n="navContact">Contact</a>
-
-        </nav>
-
-        <div class="nav-right">
-
-            <button class="language-btn" id="languageBtn">
-                EN / বাংলা
-            </button>
-
-            <a href="#contact" class="nav-contact" data-i18n="talk">
-                Let's Talk ↗
-            </a>
-
+</head><body><!-- CINEMATIC PRELOADER -->
+<div class="preloader">
+    <div class="loader-content">
+        <p class="loader-label">WELCOME TO MY WORLD</p>
+        <h1>AURA<span>.</span></h1>
+        <div class="loader-line">
+            <div class="loader-progress"></div>
         </div>
+        <p class="loader-number">00%</p>
+    </div>
+</div>
 
-    </header>
+<!-- MAIN WEBSITE -->
+<main class="website">
 
+    <!-- HERO SECTION -->
+    <section class="hero">
 
-    <!-- HERO -->
-    <section class="hero section" id="home">
+        <div class="hero-overlay"></div>
+
+        <nav class="navbar">
+            <a href="#" class="logo">AURA<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="#about">ABOUT</a>
+                <a href="#expertise">EXPERTISE</a>
+                <a href="#projects">PROJECTS</a>
+                <a href="#contact">CONTACT</a>
+            </div>
+
+            <a href="#contact" class="availability">
+                AVAILABLE FOR WORK
+            </a>
+        </nav>
 
         <div class="hero-content">
 
-            <div class="availability">
-                <span></span>
-                <p data-i18n="available">Available for Opportunities</p>
-            </div>
-
-            <p class="intro" data-i18n="intro">HELLO, I'M</p>
+            <p class="hero-subtitle">
+                CREATIVE TECHNOLOGIST & DIGITAL INNOVATOR
+            </p>
 
             <h1>
-                YOUR NAME
-                <br>
-                <span>AI Developer.</span>
+                meherab hosen 
+                <span>CREATING DIGITAL EXPERIENCES.</span>
             </h1>
 
-            <p class="hero-description" data-i18n="heroDescription">
-                I build intelligent digital experiences,
-                AI-powered applications and modern web solutions.
+            <p class="hero-description">
+                Exploring technology, engineering and creativity
+                to build meaningful digital experiences.
             </p>
 
-            <div class="hero-buttons">
-
-                <a href="#projects" class="btn-primary" data-i18n="explore">
-                    Explore Projects ↗
-                </a>
-
-                <a href="#about" class="btn-outline" data-i18n="aboutMe">
-                    About Me
-                </a>
-
-            </div>
-
-            <div class="social-links">
-
-                <a href="https://github.com/" target="_blank">GitHub ↗</a>
-                <a href="https://linkedin.com/" target="_blank">LinkedIn ↗</a>
-                <a href="https://instagram.com/" target="_blank">Instagram ↗</a>
-
-            </div>
-
-        </div>
-
-
-        <!-- AI VISUAL -->
-        <div class="hero-visual">
-
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-
-            <div class="ai-card">
-
-                <div class="ai-card-top">
-                    <span>✦ AI CORE</span>
-                    <span class="online">● ONLINE</span>
-                </div>
-
-                <div class="ai-orb">
-                    <div class="orb-inner">✦</div>
-                </div>
-
-                <h2>Artificial Intelligence</h2>
-
-                <p>Building the Future with AI</p>
-
-                <div class="ai-card-bottom">
-                    <span>Neural Network</span>
-                    <span>Active</span>
-                </div>
-
-            </div>
-
-            <div class="floating-tag tag-one">
-                ✦ Machine Learning
-            </div>
-
-            <div class="floating-tag tag-two">
-                ⚡ Full Stack Development
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ABOUT -->
-    <section class="section content-section" id="about">
-
-        <div class="section-heading">
-            <span>01 / INTRODUCTION</span>
-            <h2 data-i18n="aboutTitle">About <b>Me</b></h2>
-        </div>
-
-        <div class="about-card glass">
-
-            <div class="about-icon">✦</div>
-
-            <div>
-                <h3>YOUR NAME</h3>
-
-                <p id="aboutText">
-                    Write your personal introduction in the JavaScript profile section.
-                </p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- SKILLS -->
-    <section class="section content-section" id="skills">
-
-        <div class="section-heading">
-            <span>02 / EXPERTISE</span>
-            <h2 data-i18n="skillsTitle">My <b>Skills</b></h2>
-        </div>
-
-        <div class="skill-grid">
-
-            <div class="skill-card">
-                <span>01</span>
-                <h3>HTML & CSS</h3>
-                <p>Frontend Development</p>
-            </div>
-
-            <div class="skill-card">
-                <span>02</span>
-                <h3>JavaScript</h3>
-                <p>Web Programming</p>
-            </div>
-
-            <div class="skill-card">
-                <span>03</span>
-                <h3>Python</h3>
-                <p>Programming</p>
-            </div>
-
-            <div class="skill-card">
-                <span>04</span>
-                <h3>Artificial Intelligence</h3>
-                <p>AI Development</p>
-            </div>
-
-            <div class="skill-card">
-                <span>05</span>
-                <h3>Machine Learning</h3>
-                <p>Intelligent Systems</p>
-            </div>
-
-            <div class="skill-card">
-                <span>06</span>
-                <h3>Data Analysis</h3>
-                <p>Data & Insights</p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- PROJECTS -->
-    <section class="section content-section" id="projects">
-
-        <div class="section-heading">
-            <span>03 / SELECTED WORK</span>
-            <h2 data-i18n="projectsTitle">Featured <b>Projects</b></h2>
-        </div>
-
-        <div class="project-grid">
-
-            <div class="project-card glass">
-                <div class="project-number">01</div>
-                <div class="project-icon">🤖</div>
-                <h3>AI Assistant</h3>
-                <p>An intelligent AI-powered assistant.</p>
-                <a href="#" class="project-link">View Project ↗</a>
-            </div>
-
-            <div class="project-card glass">
-                <div class="project-number">02</div>
-                <div class="project-icon">📊</div>
-                <h3>Data Analytics</h3>
-                <p>A modern data visualization project.</p>
-                <a href="#" class="project-link">View Project ↗</a>
-            </div>
-
-            <div class="project-card glass">
-                <div class="project-number">03</div>
-                <div class="project-icon">🌐</div>
-                <h3>Web Application</h3>
-                <p>A responsive full-stack web application.</p>
-                <a href="#" class="project-link">View Project ↗</a>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- EDUCATION -->
-    <section class="section content-section" id="education">
-
-        <div class="section-heading">
-            <span>04 / BACKGROUND</span>
-            <h2 data-i18n="educationTitle">Education & <b>Experience</b></h2>
-        </div>
-
-        <div class="timeline glass">
-
-            <div class="timeline-item">
-                <span>EDUCATION</span>
-                <h3>Your Education</h3>
-                <p>Add your academic information here.</p>
-            </div>
-
-            <div class="timeline-item">
-                <span>EXPERIENCE</span>
-                <h3>Your Experience</h3>
-                <p>Add your professional experience here.</p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CONTACT -->
-    <section class="section content-section" id="contact">
-
-        <div class="section-heading">
-            <span>05 / CONTACT</span>
-            <h2 data-i18n="contactTitle">Let's Work <b>Together</b></h2>
-        </div>
-
-        <div class="contact-card glass">
-
-            <h3 data-i18n="contactHeading">
-                Have an idea? Let's discuss.
-            </h3>
-
-            <p data-i18n="contactDescription">
-                Feel free to contact me for projects and collaborations.
-            </p>
-
-            <a href="mailto:your@email.com" class="btn-primary">
-                Contact Me ↗
+            <a href="#about" class="discover-btn">
+                DISCOVER MY WORLD <span>↗</span>
             </a>
 
         </div>
 
+        <div class="hero-bottom">
+            <span>BASED IN BANGLADESH</span>
+            <span>SCROLL TO EXPLORE ↓</span>
+            <span>© 2026</span>
+        </div>
+
     </section>
 
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+        <p class="section-label">01 / ABOUT ME</p>
 
-    <!-- FOOTER -->
+        <h2>
+            Building ideas into
+            <span>digital reality.</span>
+        </h2>
+
+        <p class="about-text">
+            I am a technology enthusiast passionate about
+            Web Development, Software Engineering,
+            Data Analytics and Artificial Intelligence.
+            I love exploring new technologies and creating
+            meaningful digital experiences.
+        </p>
+    </section>
+
+    <!-- EXPERTISE -->
+    <section class="expertise section" id="expertise">
+        <p class="section-label">02 / EXPERTISE</p>
+
+        <h2>Areas of <span>Expertise.</span></h2>
+
+        <div class="expertise-grid">
+
+            <div class="expertise-card">
+                <span>01</span>
+                <h3>Web Development</h3>
+                <p>Building modern digital experiences.</p>
+            </div>
+
+            <div class="expertise-card">
+                <span>02</span>
+                <h3>Software Engineering</h3>
+                <p>Developing intelligent software systems.</p>
+            </div>
+
+            <div class="expertise-card">
+                <span>03</span>
+                <h3>Data Analytics</h3>
+                <p>Transforming data into insights.</p>
+            </div>
+
+            <div class="expertise-card">
+                <span>04</span>
+                <h3>AI Engineering</h3>
+                <p>Exploring artificial intelligence.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects section" id="projects">
+        <p class="section-label">03 / SELECTED WORK</p>
+        <h2>Featured <span>Projects.</span></h2>
+
+        <div class="project-placeholder">
+            PROJECT SHOWCASE COMING SOON
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+        <p class="section-label">04 / CONTACT</p>
+        <h2>Let's create something <span>remarkable.</span></h2>
+        <a href="mailto:your@email.com" class="contact-btn">
+            GET IN TOUCH ↗
+        </a>
+    </section>
+
     <footer>
-        <p>© 2026 YOUR NAME. All Rights Reserved.</p>
-        <p>Designed with ✦ AI Inspiration</p>
+        <p>© 2026 AURA. ALL RIGHTS RESERVED.</p>
+        <p>DESIGNED WITH CREATIVITY.</p>
     </footer>
 
+</main>
 
-    <!-- AI CHATBOT -->
-    <button class="chat-toggle" id="chatToggle">
-        ✦
-        <span>AI</span>
-    </button>
-
-
-    <div class="chat-window" id="chatWindow">
-
-        <div class="chat-header">
-
-            <div class="chat-avatar">✦</div>
-
-            <div class="chat-info">
-                <h3>Portfolio AI</h3>
-                <p><span></span> Online Assistant</p>
-            </div>
-
-            <button id="closeChat">×</button>
-
-        </div>
-
-
-        <div class="chat-messages" id="chatMessages">
-
-            <div class="bot-message">
-                Hello! 👋 I'm the AI assistant.
-                Ask me about this person's skills,
-                projects, education or experience.
-            </div>
-
-        </div>
-
-
-        <div class="chat-suggestions">
-
-            <button data-question="Tell me about this person">
-                About
-            </button>
-
-            <button data-question="What are the skills?">
-                Skills
-            </button>
-
-            <button data-question="Tell me about the projects">
-                Projects
-            </button>
-
-        </div>
-
-
-        <form id="chatForm" class="chat-input-area">
-
-            <input
-                type="text"
-                id="chatInput"
-                placeholder="Ask me anything..."
-                autocomplete="off"
-                required
-            >
-
-            <button type="submit">➤</button>
-
-        </form>
-
-    </div>
-
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
-    </html>
+</html>
