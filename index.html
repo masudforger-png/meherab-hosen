@@ -1,158 +1,216 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[Md Meherab Hosen ] | [YOUR PROFESSIONAL TITLE]</title>
-  <meta name="description" content="[WRITE A SHORT SEO DESCRIPTION HERE]">
-  <meta name="theme-color" content="#0a0a1a">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My AI Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
-  <a href="#home" class="skip">Skip to content</a>
-  <div class="bg-gradient" aria-hidden="true"></div>
-  <canvas id="particles" aria-hidden="true"></canvas>
 
-  <!-- ===== NAVBAR ===== -->
-  <header class="nav glass">
-    <a href="#home" class="logo">[YOUR NAME / LOGO]</a>
-    <nav id="menu" aria-label="Main">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#ailab">AI Lab</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">☀️</button>
-      <a href="[YOUR CV LINK]" class="btn btn-sm" download>Download CV</a>
-      <button id="menuBtn" class="icon-btn" aria-label="Open menu" aria-expanded="false">☰</button>
-    </div>
-  </header>
+    <!-- Background Effects -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
 
-  <main>
-    <!-- ===== HERO ===== -->
-    <section id="home" class="hero container">
-      <div class="hero-text">
-        <p class="eyebrow">Welcome</p>
-        <h1>Hi, I'm <span class="grad" id="nameType">[YOUR NAME]</span><span class="caret" aria-hidden="true">|</span></h1>
-        <h2>[YOUR PROFESSIONAL TITLE]</h2>
-        <p class="lead">[WRITE YOUR PROFESSIONAL INTRODUCTION HERE]</p>
-        <div class="btn-row">
-          <a href="#projects" class="btn">Explore My Work</a>
-          <a href="[YOUR CV LINK]" class="btn btn-ghost" download>Download CV</a>
-          <a href="#contact" class="btn btn-ghost">Contact Me</a>
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="logo">
+            AI<span>.</span>
         </div>
-      </div>
 
-      <div class="hero-visual">
-        <div class="orb" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="profile-card glass">
-          <div class="scan-box">
-            <span class="ph">[ADD YOUR PROFILE IMAGE HERE]</span>
-            <img src="profile.jpg" alt="[YOUR NAME]" onerror="this.style.display='none'">
-            <span class="scanline"></span>
-            <b class="c tl"></b><b class="c tr"></b><b class="c bl"></b><b class="c br"></b>
-          </div>
-          <small class="scan-status" id="scanStatus">SCANNING…</small>
-          <strong>[YOUR NAME]</strong>
-          <span>[YOUR PROFESSIONAL TITLE]</span>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#contact" class="nav-btn">Let's Talk ↗</a>
+
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="availability">
+                <span class="status-dot"></span>
+                Available for Opportunities
+            </div>
+
+            <p class="intro">HELLO, I'M</p>
+
+            <h1>
+                Your Name
+                <br>
+                <span>AI Developer.</span>
+            </h1>
+
+            <p class="description">
+                I build intelligent digital experiences,
+                AI-powered applications and modern web solutions.
+                Turning creative ideas into reality.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#projects" class="primary-btn">
+                    Explore Projects ↗
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    About Me
+                </a>
+
+            </div>
+
+            <div class="social-links">
+                <a href="#">GitHub ↗</a>
+                <a href="#">LinkedIn ↗</a>
+                <a href="#">Instagram ↗</a>
+            </div>
+
         </div>
-      </div>
+
+
+        <!-- AI Visual -->
+        <div class="hero-visual">
+
+            <div class="glass-card">
+
+                <div class="card-top">
+                    <span>✦ AI CORE</span>
+                    <span class="online">● ONLINE</span>
+                </div>
+
+                <div class="ai-orb">
+                    <div class="orb-inner">
+                        ✦
+                    </div>
+                </div>
+
+                <h2>Artificial Intelligence</h2>
+
+                <p>Building the Future with AI</p>
+
+                <div class="card-footer">
+                    <span>Neural Network</span>
+                    <span>● Active</span>
+                </div>
+
+            </div>
+
+            <div class="floating-tag tag-one">
+                ✦ Machine Learning
+            </div>
+
+            <div class="floating-tag tag-two">
+                ⚡ Full Stack Development
+            </div>
+
+        </div>
+
     </section>
 
-    <!-- ===== ABOUT ===== -->
-    <section id="about" class="section container">
-      <div class="sec-head reveal"><p class="eyebrow">Who am I</p><h2>About <span class="grad">Me</span></h2></div>
-      <div class="about-grid">
-        <div class="chat glass reveal">
-          <div class="chat-top"><i></i><i></i><i></i><span>chat with [YOUR NAME]</span></div>
-          <!-- Edit the messages below. They type one after another. -->
-          <div class="chat-body" id="chatBody">
-            <p class="msg">Hi 👋 I'm [YOUR NAME].</p>
-            <p class="msg">I'm a Software Engineer, Web Developer, Data Analyst and AI Engineer.</p>
-            <p class="msg">I have 1–2 years of experience building real-world projects.</p>
-            <p class="msg">[WRITE YOUR PROFESSIONAL JOURNEY]</p>
-            <p class="msg">[YOUR CAREER GOALS]</p>
-            <p class="msg">[YOUR INTERESTS]</p>
-          </div>
-          <div class="typing-dots" id="dots"><i></i><i></i><i></i></div>
-        </div>
-        <div class="roles">
-          <div class="role glass reveal"><span>💻</span><h3>Software Engineer</h3></div>
-          <div class="role glass reveal"><span>🌐</span><h3>Web Developer</h3></div>
-          <div class="role glass reveal"><span>📊</span><h3>Data Analyst</h3></div>
-          <div class="role glass reveal"><span>🤖</span><h3>AI Engineer</h3></div>
-          <div class="role glass reveal wide"><span>⏳</span><h3>1–2 Years Experience</h3></div>
-        </div>
-      </div>
+
+    <!-- About Section -->
+    <section class="content-section" id="about">
+
+        <p class="section-label">01 / INTRODUCTION</p>
+
+        <h2>About <span>Me</span></h2>
+
+        <p>
+            Write something about yourself here.
+            Introduce your background, interests,
+            experience and professional goals.
+        </p>
+
     </section>
 
-    <!-- ===== SKILLS ===== -->
-    <section id="skills" class="section container">
-      <div class="sec-head reveal"><p class="eyebrow">What I use</p><h2>Skills &amp; <span class="grad">Technologies</span></h2></div>
-      <!-- Remove any chip you don't know: just delete its <li> line. Add new ones the same way. -->
-      <div class="skill-grid">
-        <article class="skill-card glass reveal">
-          <h3>🌐 Web Development</h3>
-          <ul class="chips">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Node.js</li><li>Express</li><li>Tailwind CSS</li><li>REST APIs</li><li>MongoDB</li><li>Git &amp; GitHub</li>
-          </ul>
-        </article>
-        <article class="skill-card glass reveal">
-          <h3>💻 Software Development</h3>
-          <ul class="chips">
-            <li>Python</li><li>Java</li><li>C++</li><li>C#</li><li>SQL</li><li>OOP</li><li>Data Structures &amp; Algorithms</li><li>Docker</li><li>Linux</li><li>Git &amp; GitHub</li>
-          </ul>
-        </article>
-        <article class="skill-card glass reveal">
-          <h3>📊 Data Analyst</h3>
-          <ul class="chips">
-            <li>Python</li><li>SQL</li><li>R</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>Excel</li><li>Power BI</li><li>Tableau</li><li>Jupyter Notebook</li>
-          </ul>
-        </article>
-        <article class="skill-card glass reveal">
-          <h3>🤖 AI Engineer</h3>
-          <ul class="chips">
-            <li>Python</li><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>Hugging Face</li><li>LangChain</li><li>LLM APIs</li><li>RAG</li><li>Vector Databases</li><li>Prompt Engineering</li><li>NLP</li>
-          </ul>
-        </article>
-        <article class="skill-card glass reveal wide">
-          <h3>✨ AI Tools Knowledge</h3>
-          <ul class="chips">
-            <li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>GitHub Copilot</li><li>Cursor</li><li>Perplexity</li><li>NotebookLM</li><li>Midjourney</li><li>Hugging Face Spaces</li><li>Google Colab</li>
-          </ul>
-        </article>
-      </div>
+
+    <!-- Skills Section -->
+    <section class="content-section" id="skills">
+
+        <p class="section-label">02 / EXPERTISE</p>
+
+        <h2>My <span>Skills</span></h2>
+
+        <div class="skill-grid">
+            <div class="skill-card">HTML & CSS</div>
+            <div class="skill-card">JavaScript</div>
+            <div class="skill-card">Python</div>
+            <div class="skill-card">Artificial Intelligence</div>
+            <div class="skill-card">Machine Learning</div>
+            <div class="skill-card">Web Development</div>
+        </div>
+
     </section>
 
-    <!-- Next sections will be added here step by step -->
-  </main>
 
-    <!-- ===== AI ROBOT (right side) ===== -->
-  <aside class="robot" id="robot" aria-label="AI assistant">
-    <div class="bubble glass" id="bubble" role="status" aria-live="polite">
-      <p id="bubbleText"></p>
-      <div class="bubble-actions">
-        <button id="voiceBtn" class="icon-btn sm" aria-label="Voice on/off">🔇</button>
-        <button id="replayBtn" class="icon-btn sm" aria-label="Replay">↻</button>
-        <button id="closeBtn" class="icon-btn sm" aria-label="Hide message">✕</button>
-      </div>
-    </div>
-    <div class="bot" id="bot" tabindex="0" role="button" aria-label="AI assistant, press to replay">
-      <div class="head"><i class="antenna"></i><span class="eye"></span><span class="eye"></span><span class="mouth"></span></div>
-      <div class="torso"><i class="core"></i></div>
-      <i class="arm l"></i><i class="arm r"></i>
-    </div>
-  </aside>
+    <!-- Projects Section -->
+    <section class="content-section" id="projects">
 
-  <script src="script.js"></script>
+        <p class="section-label">03 / MY WORK</p>
+
+        <h2>Featured <span>Projects</span></h2>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <span>01</span>
+                <h3>AI Assistant</h3>
+                <p>An intelligent AI-powered assistant.</p>
+            </div>
+
+            <div class="project-card">
+                <span>02</span>
+                <h3>Data Analytics</h3>
+                <p>A modern data visualization project.</p>
+            </div>
+
+            <div class="project-card">
+                <span>03</span>
+                <h3>Web Application</h3>
+                <p>A responsive full-stack web application.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section class="content-section" id="contact">
+
+        <p class="section-label">04 / GET IN TOUCH</p>
+
+        <h2>Let's Work <span>Together</span></h2>
+
+        <p>Have a project or an idea? Let's connect.</p>
+
+        <a href="mailto:your@email.com" class="primary-btn">
+            Contact Me ↗
+        </a>
+
+    </section>
+
+
+    <footer>
+        © 2026 Your Name. All Rights Reserved.
+    </footer>
+
+
+    <script src="script.js"></script>
+
 </body>
-          </html>
-  
+</html>
