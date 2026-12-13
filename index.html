@@ -2,34 +2,54 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <meta name="theme-color" content="#030712">
 
+    <meta name="description"
+          content="GHOST PROTOCOL - Futuristic 3D Developer Portfolio">
+
     <title>GHOST PROTOCOL | Digital Portfolio</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- MAIN CSS -->
 
     <link rel="stylesheet" href="style.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
-
 </head>
+
 
 <body>
 
-    <!-- BACKGROUND EFFECT -->
+    <!-- BACKGROUND EFFECTS -->
 
     <div class="background-grid"></div>
+
     <div class="background-glow"></div>
+
 
     <!-- HEADER -->
 
     <header>
 
         <div class="logo">
+
             GHOST<span>.</span>
+
         </div>
+
 
         <nav id="navigation">
 
@@ -39,11 +59,14 @@
 
             <a href="#skills">SKILLS</a>
 
+            <a href="#hologram">3D WORLD</a>
+
             <a href="#projects">MISSIONS</a>
 
             <a href="#contact">CONTACT</a>
 
         </nav>
+
 
         <div class="system-status">
 
@@ -53,8 +76,12 @@
 
         </div>
 
-        <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation" aria-expanded="false">
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
 
             ☰
 
@@ -63,20 +90,24 @@
     </header>
 
 
-    <!-- MAIN HERO SECTION -->
+
+    <!-- MAIN CONTENT -->
 
     <main>
 
+
+        <!-- HERO SECTION -->
+
         <section class="hero" id="home">
 
-            <!-- SCANNING LINE -->
 
             <div class="scan-line"></div>
 
 
-            <!-- LEFT CONTENT -->
+            <!-- HERO CONTENT -->
 
             <div class="hero-content">
+
 
                 <div class="top-label">
 
@@ -90,17 +121,28 @@
                 <h1>
 
                     <span class="glitch"
-                    data-text="GHOST">GHOST</span>
+                          data-text="GHOST">
+
+                        GHOST
+
+                    </span>
+
 
                     <span class="glitch second"
-                    data-text="PROTOCOL">PROTOCOL</span>
+                          data-text="PROTOCOL">
+
+                        PROTOCOL
+
+                    </span>
 
                 </h1>
 
 
+                <!-- TYPING ANIMATION -->
+
                 <div class="subtitle">
 
-                    <span class="typing-text" id="typingText"></span>
+                    <span id="typingText"></span>
 
                     <span class="cursor">_</span>
 
@@ -110,6 +152,7 @@
                 <p class="description">
 
                     Welcome to my digital intelligence interface.
+
                     I create modern digital experiences through
                     technology, creativity and innovation.
 
@@ -119,6 +162,7 @@
                 <!-- BUTTONS -->
 
                 <div class="buttons">
+
 
                     <a href="#projects" class="primary-btn">
 
@@ -135,12 +179,15 @@
 
                     </a>
 
+
                 </div>
 
 
-                <!-- INFORMATION -->
+
+                <!-- HERO INFORMATION -->
 
                 <div class="hero-info">
+
 
                     <div>
 
@@ -168,14 +215,18 @@
 
                     </div>
 
+
                 </div>
+
 
             </div>
 
 
-            <!-- RIGHT RADAR SECTION -->
+
+            <!-- RADAR SYSTEM -->
 
             <div class="radar-container">
+
 
                 <div class="radar-heading">
 
@@ -186,7 +237,9 @@
                 </div>
 
 
+
                 <div class="radar">
+
 
                     <div class="radar-circle circle-one"></div>
 
@@ -212,7 +265,9 @@
 
                     <div class="radar-target target-three"></div>
 
+
                 </div>
+
 
 
                 <div class="radar-footer">
@@ -223,164 +278,470 @@
 
                 </div>
 
+
             </div>
+
 
         </section>
 
 
-        <!-- SYSTEM PANEL -->
+
+        <!-- SYSTEM STATUS PANEL -->
 
         <section class="system-panel">
 
+
             <div class="panel-item">
 
-                <span class="panel-label">SYSTEM STATUS</span>
+                <span class="panel-label">
 
-                <span class="panel-value green">OPERATIONAL</span>
+                    SYSTEM STATUS
+
+                </span>
+
+                <span class="panel-value green">
+
+                    OPERATIONAL
+
+                </span>
 
             </div>
 
 
+
             <div class="panel-item">
 
-                <span class="panel-label">SECURITY</span>
+                <span class="panel-label">
 
-                <span class="panel-value">PROTECTED</span>
+                    SECURITY
+
+                </span>
+
+                <span class="panel-value">
+
+                    PROTECTED
+
+                </span>
 
             </div>
 
 
+
             <div class="panel-item">
 
-                <span class="panel-label">INTERFACE</span>
+                <span class="panel-label">
 
-                <span class="panel-value">ACTIVE</span>
+                    INTERFACE
+
+                </span>
+
+                <span class="panel-value">
+
+                    ACTIVE
+
+                </span>
 
             </div>
 
 
+
             <div class="panel-item">
 
-                <span class="panel-label">LOCAL TIME</span>
+                <span class="panel-label">
 
-                <span class="panel-value" id="clock">00:00:00</span>
+                    LOCAL TIME
+
+                </span>
+
+                <span class="panel-value" id="clock">
+
+                    00:00:00
+
+                </span>
 
             </div>
+
 
         </section>
+
+
+
+        <!-- 3D HOLOGRAPHIC ENVIRONMENT -->
+
+        <section class="holo-section" id="hologram">
+
+
+            <div class="holo-header">
+
+                <span>
+
+                    // ADVANCED INTELLIGENCE VISUALIZATION
+
+                </span>
+
+
+                <span class="holo-live">
+
+                    ● 3D SYSTEM ACTIVE
+
+                </span>
+
+            </div>
+
+
+
+            <div class="holo-content">
+
+
+                <!-- LEFT INFORMATION -->
+
+                <div class="holo-info">
+
+
+                    <span class="holo-tag">
+
+                        HOLOGRAPHIC DISPLAY
+
+                    </span>
+
+
+                    <h2>
+
+                        DIGITAL<br>
+
+                        <span>PLANET</span>
+
+                    </h2>
+
+
+                    <p>
+
+                        Interactive three-dimensional intelligence
+                        visualization system.
+
+                    </p>
+
+
+
+                    <div class="holo-data">
+
+
+                        <div>
+
+                            <span>OBJECT</span>
+
+                            <strong>GLOBE-001</strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>ROTATION</span>
+
+                            <strong>ACTIVE</strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>RENDER</span>
+
+                            <strong>3D ENGINE</strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- THREE.JS CANVAS -->
+
+                <div class="globe-wrapper">
+
+
+                    <canvas id="globeCanvas"></canvas>
+
+
+                    <div class="globe-label">
+
+                        SYSTEM VISUALIZATION
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="holo-footer">
+
+                <span>
+
+                    GHOST INTELLIGENCE SYSTEM
+
+                </span>
+
+
+                <span>
+
+                    INTERACTIVE 3D ENVIRONMENT
+
+                </span>
+
+            </div>
+
+
+        </section>
+
 
 
         <!-- ABOUT SECTION -->
 
         <section class="content-section" id="about">
 
-            <div class="section-label">// CLASSIFIED INFORMATION</div>
 
-            <h2>AGENT <span>PROFILE</span></h2>
+            <div class="section-label">
+
+                // CLASSIFIED INFORMATION
+
+            </div>
+
+
+            <h2>
+
+                AGENT <span>PROFILE</span>
+
+            </h2>
+
 
             <p>
+
                 Welcome to my personal digital space.
+
                 I am passionate about technology, development
                 and creating innovative digital solutions.
+
             </p>
 
+
         </section>
+
 
 
         <!-- SKILLS SECTION -->
 
         <section class="content-section" id="skills">
 
-            <div class="section-label">// TECHNICAL DATABASE</div>
 
-            <h2>SKILL <span>MATRIX</span></h2>
+            <div class="section-label">
+
+                // TECHNICAL DATABASE
+
+            </div>
+
+
+            <h2>
+
+                SKILL <span>MATRIX</span>
+
+            </h2>
+
+
 
             <div class="card-container">
 
+
                 <div class="info-card">
+
                     <h3>01 / FRONTEND</h3>
-                    <p>HTML, CSS, JavaScript, React</p>
+
+                    <p>
+
+                        HTML, CSS, JavaScript, React
+
+                    </p>
+
                 </div>
 
+
+
                 <div class="info-card">
+
                     <h3>02 / BACKEND</h3>
-                    <p>Python, Node.js, APIs</p>
+
+                    <p>
+
+                        Python, Node.js, APIs
+
+                    </p>
+
                 </div>
 
+
+
                 <div class="info-card">
+
                     <h3>03 / DESIGN</h3>
-                    <p>UI Design, Animation, 3D</p>
+
+                    <p>
+
+                        UI Design, Animation, 3D
+
+                    </p>
+
                 </div>
+
 
             </div>
+
 
         </section>
 
 
-        <!-- PROJECTS SECTION -->
+
+        <!-- PROJECT SECTION -->
 
         <section class="content-section" id="projects">
 
-            <div class="section-label">// MISSION DATABASE</div>
 
-            <h2>PROJECT <span>ARCHIVE</span></h2>
+            <div class="section-label">
 
-            <div class="card-container">
-
-                <div class="info-card">
-
-                    <span class="mission-status">AVAILABLE</span>
-
-                    <h3>MISSION 001</h3>
-
-                    <p>Web Development Project</p>
-
-                </div>
-
-
-                <div class="info-card">
-
-                    <span class="mission-status">AVAILABLE</span>
-
-                    <h3>MISSION 002</h3>
-
-                    <p>AI Development Project</p>
-
-                </div>
-
-
-                <div class="info-card">
-
-                    <span class="mission-status">AVAILABLE</span>
-
-                    <h3>MISSION 003</h3>
-
-                    <p>Creative Digital Project</p>
-
-                </div>
+                // MISSION DATABASE
 
             </div>
 
+
+            <h2>
+
+                PROJECT <span>ARCHIVE</span>
+
+            </h2>
+
+
+
+            <div class="card-container">
+
+
+                <div class="info-card">
+
+
+                    <span class="mission-status">
+
+                        AVAILABLE
+
+                    </span>
+
+
+                    <h3>MISSION 001</h3>
+
+
+                    <p>
+
+                        Web Development Project
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="info-card">
+
+
+                    <span class="mission-status">
+
+                        AVAILABLE
+
+                    </span>
+
+
+                    <h3>MISSION 002</h3>
+
+
+                    <p>
+
+                        AI Development Project
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="info-card">
+
+
+                    <span class="mission-status">
+
+                        AVAILABLE
+
+                    </span>
+
+
+                    <h3>MISSION 003</h3>
+
+
+                    <p>
+
+                        Creative Digital Project
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
         </section>
+
 
 
         <!-- CONTACT SECTION -->
 
         <section class="content-section" id="contact">
 
-            <div class="section-label">// SECURE COMMUNICATION</div>
 
-            <h2>ESTABLISH <span>CONTACT</span></h2>
+            <div class="section-label">
+
+                // SECURE COMMUNICATION
+
+            </div>
+
+
+            <h2>
+
+                ESTABLISH <span>CONTACT</span>
+
+            </h2>
+
 
             <p>
+
                 Ready to collaborate on something innovative?
+
             </p>
 
-            <a href="mailto:your@email.com" class="primary-btn">
+
+            <a href="mailto:your@email.com"
+               class="primary-btn">
 
                 SEND MESSAGE →
 
             </a>
+
 
         </section>
 
@@ -388,21 +749,48 @@
     </main>
 
 
+
     <!-- FOOTER -->
 
     <footer>
 
-        <div class="logo">GHOST<span>.</span></div>
 
-        <p>PROJECT GHOST PROTOCOL © 2026</p>
+        <div class="logo">
 
-        <span class="footer-status">ALL SYSTEMS NORMAL</span>
+            GHOST<span>.</span>
+
+        </div>
+
+
+        <p>
+
+            PROJECT GHOST PROTOCOL © 2026
+
+        </p>
+
+
+        <span class="footer-status">
+
+            ALL SYSTEMS NORMAL
+
+        </span>
+
 
     </footer>
 
 
+
+    <!-- THREE.JS LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+
+
+    <!-- MAIN JAVASCRIPT -->
+
     <script src="script.js"></script>
+
 
 </body>
 
-</html>
+                </html>
