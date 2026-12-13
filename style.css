@@ -1790,3 +1790,125 @@ footer p,
     }
 
 }
+
+/* =================================
+   ADVANCED HOLOGRAPHIC HUD
+================================= */
+
+.globe-wrapper {
+    position: relative;
+}
+
+/* HUD PANELS */
+
+.hud-panel {
+    position: absolute;
+    z-index: 5;
+    width: 125px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    background: rgba(3, 7, 18, .8);
+    border: 1px solid rgba(0,245,255,.4);
+
+    backdrop-filter: blur(8px);
+
+    box-shadow: 0 0 15px rgba(0,245,255,.08);
+
+    animation: hudFloat 4s ease-in-out infinite;
+}
+
+.hud-label {
+    color: #94a3b8;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.hud-panel strong {
+    color: #00f5ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+}
+
+.hud-panel small {
+    color: #94a3b8;
+    font-size: 8px;
+}
+
+.hud-top-left {
+    top: 12%;
+    left: 0;
+}
+
+.hud-top-right {
+    top: 12%;
+    right: 0;
+}
+
+.hud-bottom-left {
+    bottom: 12%;
+    left: 0;
+}
+
+.hud-bottom-right {
+    bottom: 12%;
+    right: 0;
+}
+
+.signal-online,
+.target-active {
+    color: #00ff9d !important;
+}
+
+@keyframes hudFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* HUD RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .hud-panel {
+        width: 105px;
+        padding: 7px;
+        gap: 4px;
+    }
+
+    .hud-panel strong {
+        font-size: 9px;
+    }
+
+    .hud-panel small,
+    .hud-label {
+        font-size: 7px;
+    }
+
+    .hud-top-left {
+        top: 5%;
+        left: 0;
+    }
+
+    .hud-top-right {
+        top: 5%;
+        right: 0;
+    }
+
+    .hud-bottom-left {
+        bottom: 5%;
+        left: 0;
+    }
+
+    .hud-bottom-right {
+        bottom: 5%;
+        right: 0;
+    }
+
+       }
