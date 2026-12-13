@@ -1,199 +1,434 @@
-/* =====================================
-   PROJECT GHOST PROTOCOL
-   JAVASCRIPT INTERACTION ENGINE
-===================================== */
+/* =========================================
+   GHOST PROTOCOL — ULTRA EDITION
+   COMPLETE JAVASCRIPT SYSTEM
+========================================= */
+
+"use strict";
 
 
-// SYSTEM INITIALIZATION
+/* =========================================
+   01. INITIALIZATION
+========================================= */
 
-console.log(
-    "%c GHOST PROTOCOL ",
-    "background:#030712;color:#00f5ff;font-size:25px;font-weight:bold;"
-);
+document.addEventListener("DOMContentLoaded", () => {
 
-console.log("SYSTEM STATUS: ONLINE");
+    initializePreloader();
 
-console.log("GLITCH ENGINE: ACTIVE");
+    initializeNavigation();
 
-console.log("RADAR SYSTEM: ACTIVE");
+    initializeTypingAnimation();
+
+    initializeDigitalClock();
+
+    initializeStatistics();
+
+    initializeRadar();
+
+    initializeHolographicHUD();
+
+    initializeThreeJS();
+
+    initializeGSAP();
+
+    initializeContactForm();
+
+    initializeScrollProgress();
+
+    initializeBackToTop();
+
+});
 
 
-// DIGITAL CLOCK
+/* =========================================
+   02. PRELOADER SYSTEM
+========================================= */
 
-function updateClock() {
+function initializePreloader() {
 
-    const clock = document.getElementById("clock");
+    const preloader = document.getElementById("preloader");
 
-    const now = new Date();
+    if (!preloader) return;
 
-    const time = now.toLocaleTimeString("en-US", {
-        hour12: false
+    window.addEventListener("load", () => {
+
+        setTimeout(() => {
+
+            preloader.classList.add("hide");
+
+        }, 1200);
+
     });
-
-    clock.textContent = time;
 
 }
 
-updateClock();
 
-setInterval(updateClock, 1000);
+/* =========================================
+   03. MOBILE NAVIGATION
+========================================= */
+
+function initializeNavigation() {
+
+    const menuToggle = document.getElementById("menuToggle");
+
+    const navigation = document.getElementById("navigation");
+
+    if (!menuToggle || !navigation) return;
+
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen = navigation.classList.toggle("active");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    });
 
 
-// TYPING ANIMATION
+    navigation.querySelectorAll("a").forEach(link => {
 
-const typingText = document.getElementById("typingText");
+        link.addEventListener("click", () => {
 
-const messages = [
+            navigation.classList.remove("active");
 
-    "DIGITAL INTELLIGENCE SYSTEM",
+            menuToggle.setAttribute("aria-expanded", "false");
 
-    "CREATIVE DEVELOPER",
+            menuToggle.textContent = "☰";
 
-    "BUILDING THE FUTURE",
+        });
 
-    "WELCOME TO GHOST PROTOCOL"
-
-];
-
-let messageIndex = 0;
-
-let characterIndex = 0;
-
-let deleting = false;
+    });
 
 
-function typingAnimation() {
+    window.addEventListener("resize", () => {
 
-    const currentMessage = messages[messageIndex];
+        if (window.innerWidth > 768) {
 
-    if (!deleting) {
+            navigation.classList.remove("active");
 
-        typingText.textContent =
-            currentMessage.substring(0, characterIndex + 1);
+            menuToggle.setAttribute("aria-expanded", "false");
 
-        characterIndex++;
+            menuToggle.textContent = "☰";
 
-        if (characterIndex === currentMessage.length) {
+        }
 
-            deleting = true;
+    });
 
-            setTimeout(typingAnimation, 1500);
+}
 
-            return;
+
+/* =========================================
+   04. TYPING ANIMATION
+========================================= */
+
+function initializeTypingAnimation() {
+
+    const typingElement = document.getElementById("typingText");
+
+    if (!typingElement) return;
+
+    const messages = [
+
+        "FULL STACK DEVELOPER",
+
+        "CREATIVE TECHNOLOGIST",
+
+        "DIGITAL INNOVATOR",
+
+        "PROBLEM SOLVER",
+
+        "FUTURE BUILDER"
+
+    ];
+
+    let messageIndex = 0;
+
+    let characterIndex = 0;
+
+    let deleting = false;
+
+
+    function typeEffect() {
+
+        const currentMessage = messages[messageIndex];
+
+        if (!deleting) {
+
+            typingElement.textContent =
+                currentMessage.substring(0, characterIndex + 1);
+
+            characterIndex++;
+
+            if (characterIndex === currentMessage.length) {
+
+                deleting = true;
+
+                setTimeout(typeEffect, 1600);
+
+                return;
+
+            }
+
+        } else {
+
+            typingElement.textContent =
+                currentMessage.substring(0, characterIndex - 1);
+
+            characterIndex--;
+
+            if (characterIndex === 0) {
+
+                deleting = false;
+
+                messageIndex = (messageIndex + 1) % messages.length;
+
+            }
 
         }
 
-    } else {
-
-        typingText.textContent =
-            currentMessage.substring(0, characterIndex - 1);
-
-        characterIndex--;
-
-        if (characterIndex === 0) {
-
-            deleting = false;
-
-            messageIndex =
-                (messageIndex + 1) % messages.length;
-
-        }
+        setTimeout(typeEffect, deleting ? 45 : 85);
 
     }
 
-    setTimeout(typingAnimation, deleting ? 40 : 90);
+    typeEffect();
 
 }
 
-typingAnimation();
+
+/* =========================================
+   05. DIGITAL CLOCK
+========================================= */
+
+function initializeDigitalClock() {
+
+    const clock = document.getElementById("clock");
+
+    if (!clock) return;
 
 
-// RADAR STATUS
+    function updateClock() {
 
-const scanStatus = document.getElementById("scanStatus");
+        const now = new Date();
 
-const radarMessages = [
+        clock.textContent = now.toLocaleTimeString(
+            "en-GB",
+            {
+                hour12: false,
+                timeZone: "Asia/Dhaka"
+            }
+        );
 
-    "SCANNING...",
+    }
 
-    "ANALYZING...",
+    updateClock();
 
-    "SIGNAL ACTIVE...",
+    setInterval(updateClock, 1000);
 
-    "SYSTEM READY..."
-
-];
-
-let radarIndex = 0;
-
-
-setInterval(() => {
-
-    radarIndex = (radarIndex + 1) % radarMessages.length;
-
-    scanStatus.textContent = radarMessages[radarIndex];
-
-}, 2500);
+}
 
 
-// MOBILE NAVIGATION
+/* =========================================
+   06. ANIMATED STATISTICS
+========================================= */
 
-const menuToggle = document.getElementById("menuToggle");
+function initializeStatistics() {
 
-const navigation = document.getElementById("navigation");
+    const counters = document.querySelectorAll(".counter");
 
-
-menuToggle.addEventListener("click", () => {
-
-    const isOpen = navigation.classList.toggle("active");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-
-});
+    if (!counters.length) return;
 
 
-// CLOSE MOBILE MENU AFTER CLICK
+    const observer = new IntersectionObserver((entries, obs) => {
 
-const navLinks = document.querySelectorAll("nav a");
+        entries.forEach(entry => {
+
+            if (!entry.isIntersecting) return;
+
+            const counter = entry.target;
+
+            const target = Number(counter.dataset.target);
+
+            if (!Number.isFinite(target)) {
+
+                obs.unobserve(counter);
+
+                return;
+
+            }
+
+            let current = 0;
+
+            const duration = 1800;
+
+            const stepTime = 20;
+
+            const increment = target / (duration / stepTime);
 
 
-navLinks.forEach(link => {
+            const timer = setInterval(() => {
 
-    link.addEventListener("click", () => {
+                current += increment;
 
-        navigation.classList.remove("active");
+                if (current >= target) {
 
-        menuToggle.setAttribute("aria-expanded", "false");
+                    current = target;
 
-        menuToggle.textContent = "☰";
+                    clearInterval(timer);
+
+                }
+
+                counter.textContent = Math.floor(current);
+
+            }, stepTime);
+
+
+            obs.unobserve(counter);
+
+        });
+
+    }, {
+        threshold: 0.5
+    });
+
+
+    counters.forEach(counter => observer.observe(counter));
+
+}
+
+
+/* =========================================
+   07. RADAR SYSTEM
+========================================= */
+
+function initializeRadar() {
+
+    const scanStatus = document.getElementById("scanStatus");
+
+    if (!scanStatus) return;
+
+    const statuses = [
+
+        "SCANNING...",
+
+        "TARGET FOUND",
+
+        "ANALYZING...",
+
+        "AREA SECURE"
+
+    ];
+
+    let index = 0;
+
+
+    setInterval(() => {
+
+        index = (index + 1) % statuses.length;
+
+        scanStatus.textContent = statuses[index];
+
+    }, 2500);
+
+}
+
+
+/* =========================================
+   08. HOLOGRAPHIC HUD
+========================================= */
+
+function initializeHolographicHUD() {
+
+    const signalValue = document.getElementById("signalValue");
+
+    const coordinates = document.getElementById("coordinates");
+
+
+    if (signalValue) {
+
+        setInterval(() => {
+
+            const signal = (97 + Math.random() * 2.9).toFixed(1);
+
+            signalValue.textContent = signal + "%";
+
+        }, 2000);
+
+    }
+
+
+    if (coordinates) {
+
+        let latitude = 0;
+
+        let longitude = 0;
+
+
+        setInterval(() => {
+
+            latitude += (Math.random() - 0.5) * 0.02;
+
+            longitude += (Math.random() - 0.5) * 0.02;
+
+            const lat = latitude.toFixed(3);
+
+            const lon = longitude.toFixed(3);
+
+            coordinates.textContent = `${lat} / ${lon}`;
+
+        }, 1500);
+
+    }
+
+
+    document.querySelectorAll(".hud-panel").forEach(panel => {
+
+        panel.addEventListener("mouseenter", () => {
+
+            panel.style.borderColor = "#00f5ff";
+
+            panel.style.boxShadow =
+                "0 0 25px rgba(0,245,255,0.5)";
+
+        });
+
+
+        panel.addEventListener("mouseleave", () => {
+
+            panel.style.borderColor = "rgba(0,245,255,0.20)";
+
+            panel.style.boxShadow =
+                "0 0 10px rgba(0,245,255,0.2)";
+
+        });
 
     });
 
-});
+}
 
 
-// SYSTEM ONLINE MESSAGE
+/* =========================================
+   09. THREE.JS HOLOGRAPHIC GLOBE
+========================================= */
 
-window.addEventListener("load", () => {
+function initializeThreeJS() {
 
-    console.log("GHOST PROTOCOL INITIALIZED");
+    const canvas = document.getElementById("globeCanvas");
 
-    console.log("ALL INTERFACES READY");
+    if (!canvas) return;
 
-});
+    if (typeof THREE === "undefined") {
 
-/* ==================================
-   GHOST PROTOCOL
-   THREE.JS 3D ENGINE
-================================== */
+        console.error("Three.js library not loaded.");
 
-const canvas = document.getElementById("globeCanvas");
+        return;
 
-if (canvas && window.THREE) {
+    }
 
-    // SCENE
+
+    const wrapper = canvas.parentElement;
 
     const scene = new THREE.Scene();
 
@@ -201,10 +436,15 @@ if (canvas && window.THREE) {
     // CAMERA
 
     const camera = new THREE.PerspectiveCamera(
+
         45,
+
         1,
+
         0.1,
+
         1000
+
     );
 
     camera.position.z = 5;
@@ -212,156 +452,219 @@ if (canvas && window.THREE) {
 
     // RENDERER
 
-    const renderer = new THREE.WebGLRenderer({
-        canvas: canvas,
-        alpha: true,
-        antialias: true
-    });
+    let renderer;
+
+    try {
+
+        renderer = new THREE.WebGLRenderer({
+
+            canvas: canvas,
+
+            alpha: true,
+
+            antialias: true
+
+        });
+
+    } catch (error) {
+
+        console.error("WebGL initialization failed:", error);
+
+        return;
+
+    }
+
 
     renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, 2)
+
+        Math.min(window.devicePixelRatio || 1, 2)
+
     );
-
-
-    // GLOBE GROUP
-
-    const globeGroup = new THREE.Group();
-
-    scene.add(globeGroup);
 
 
     // MAIN GLOBE
 
     const globeGeometry = new THREE.SphereGeometry(
-        1.25,
+
+        1.35,
+
         40,
+
         40
+
     );
+
 
     const globeMaterial = new THREE.MeshBasicMaterial({
-        color: 0x00f5ff,
+
+        color: 0x00eaff,
+
         wireframe: true,
+
         transparent: true,
-        opacity: 0.65
+
+        opacity: 0.75
+
     });
 
+
     const globe = new THREE.Mesh(
+
         globeGeometry,
+
         globeMaterial
+
     );
 
-    globeGroup.add(globe);
+
+    scene.add(globe);
 
 
     // INNER GLOBE
 
     const innerGeometry = new THREE.SphereGeometry(
-        1.15,
+
+        1.29,
+
         32,
+
         32
+
     );
+
 
     const innerMaterial = new THREE.MeshBasicMaterial({
-        color: 0x00aaff,
+
+        color: 0x0077ff,
+
         transparent: true,
-        opacity: 0.04
+
+        opacity: 0.055
+
     });
 
+
     const innerGlobe = new THREE.Mesh(
+
         innerGeometry,
+
         innerMaterial
+
     );
 
-    globeGroup.add(innerGlobe);
+
+    scene.add(innerGlobe);
 
 
     // ORBITAL RINGS
 
-    const ringMaterial = new THREE.MeshBasicMaterial({
-        color: 0x00f5ff,
-        transparent: true,
-        opacity: 0.6
-    });
+    const orbitalRings = [];
 
 
-    function createRing(radius, rotation) {
+    for (let i = 0; i < 3; i++) {
 
-        const geometry = new THREE.TorusGeometry(
-            radius,
+        const ringGeometry = new THREE.TorusGeometry(
+
+            1.75 + i * 0.15,
+
             0.008,
+
             8,
-            120
+
+            100
+
         );
+
+
+        const ringMaterial = new THREE.MeshBasicMaterial({
+
+            color: i % 2 === 0 ? 0x00f5ff : 0x0077ff,
+
+            transparent: true,
+
+            opacity: 0.6
+
+        });
+
 
         const ring = new THREE.Mesh(
-            geometry,
-            ringMaterial.clone()
+
+            ringGeometry,
+
+            ringMaterial
+
         );
 
-        ring.rotation.x = rotation;
 
-        globeGroup.add(ring);
+        ring.rotation.x = Math.PI / 2 + i * 0.4;
 
-        return ring;
+        ring.rotation.y = i * 0.5;
+
+
+        scene.add(ring);
+
+        orbitalRings.push(ring);
 
     }
 
 
-    const ringOne = createRing(1.55, 1.2);
-
-    const ringTwo = createRing(1.7, 0.5);
-
-    const ringThree = createRing(1.85, 2.0);
-
-
-    // PARTICLES
+    // FLOATING PARTICLES
 
     const particleCount = 900;
 
-    const positions = new Float32Array(
+    const particlePositions = new Float32Array(
+
         particleCount * 3
+
     );
 
 
     for (let i = 0; i < particleCount; i++) {
 
-        positions[i * 3] =
-            (Math.random() - 0.5) * 9;
+        const index = i * 3;
 
-        positions[i * 3 + 1] =
-            (Math.random() - 0.5) * 9;
+        particlePositions[index] = (Math.random() - 0.5) * 8;
 
-        positions[i * 3 + 2] =
-            (Math.random() - 0.5) * 9;
+        particlePositions[index + 1] = (Math.random() - 0.5) * 8;
+
+        particlePositions[index + 2] = (Math.random() - 0.5) * 8;
 
     }
 
 
     const particleGeometry = new THREE.BufferGeometry();
 
+
     particleGeometry.setAttribute(
+
         "position",
-        new THREE.BufferAttribute(positions, 3)
+
+        new THREE.BufferAttribute(particlePositions, 3)
+
     );
 
 
     const particleMaterial = new THREE.PointsMaterial({
 
-        color: 0x00f5ff,
+        color: 0x00eaff,
 
         size: 0.018,
 
         transparent: true,
 
-        opacity: 0.7
+        opacity: 0.75
 
     });
 
 
     const particles = new THREE.Points(
+
         particleGeometry,
+
         particleMaterial
+
     );
+
 
     scene.add(particles);
 
@@ -372,173 +675,496 @@ if (canvas && window.THREE) {
 
     let mouseY = 0;
 
-    canvas.addEventListener("pointermove", (event) => {
+    let targetRotationX = 0;
 
-        const rect = canvas.getBoundingClientRect();
+    let targetRotationY = 0;
 
-        mouseX =
-            ((event.clientX - rect.left) / rect.width - 0.5) * 2;
 
-        mouseY =
-            ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    wrapper.addEventListener("pointermove", event => {
+
+        const rect = wrapper.getBoundingClientRect();
+
+        mouseX = (
+
+            (event.clientX - rect.left) / rect.width
+
+        ) * 2 - 1;
+
+
+        mouseY = -(
+
+            (event.clientY - rect.top) / rect.height
+
+        ) * 2 + 1;
+
+
+        targetRotationY = mouseX * 0.5;
+
+        targetRotationX = mouseY * 0.3;
 
     });
 
 
-    canvas.addEventListener("pointerleave", () => {
+    wrapper.addEventListener("pointerleave", () => {
 
-        mouseX = 0;
+        targetRotationX = 0;
 
-        mouseY = 0;
+        targetRotationY = 0;
 
     });
 
 
-    // RESIZE SYSTEM
+    // RESPONSIVE RENDERER
 
-    function resizeGlobe() {
+    function resizeRenderer() {
 
-        const width = canvas.clientWidth;
+        const width = wrapper.clientWidth;
 
-        const height = canvas.clientHeight;
+        const height = wrapper.clientHeight;
 
         if (!width || !height) return;
+
+        renderer.setSize(width, height, false);
 
         camera.aspect = width / height;
 
         camera.updateProjectionMatrix();
 
-        renderer.setSize(width, height, false);
-
     }
 
 
-    window.addEventListener("resize", resizeGlobe);
+    resizeRenderer();
 
-    resizeGlobe();
+    const resizeObserver = new ResizeObserver(resizeRenderer);
 
-
-    // ANIMATION ENGINE
-
-    function animateGlobe() {
-
-        requestAnimationFrame(animateGlobe);
-
-        // Globe Rotation
-
-        globe.rotation.y += 0.002;
-
-        innerGlobe.rotation.y -= 0.001;
+    resizeObserver.observe(wrapper);
 
 
-        // Orbital Rotation
+    // ANIMATION LOOP
 
-        ringOne.rotation.z += 0.002;
-
-        ringTwo.rotation.y += 0.003;
-
-        ringThree.rotation.x += 0.001;
+    let animationFrame;
 
 
-        // Particle Rotation
+    function animate() {
+
+        animationFrame = requestAnimationFrame(animate);
+
+
+        globe.rotation.y += 0.0025;
+
+        globe.rotation.x += 0.0005;
+
+
+        innerGlobe.rotation.y -= 0.0015;
+
+
+        globe.rotation.y +=
+
+            (targetRotationY - globe.rotation.y) * 0.015;
+
+
+        globe.rotation.x +=
+
+            (targetRotationX - globe.rotation.x) * 0.015;
+
+
+        orbitalRings.forEach((ring, index) => {
+
+            ring.rotation.z += 0.001 + index * 0.0005;
+
+        });
+
 
         particles.rotation.y += 0.0003;
 
+        particles.rotation.x += 0.0001;
 
-        // Mouse Interaction
-
-        globeGroup.rotation.x +=
-            (mouseY * 0.2 - globeGroup.rotation.x) * 0.02;
-
-        globeGroup.rotation.y +=
-            (mouseX * 0.2 - globeGroup.rotation.y) * 0.02;
-
-
-        // Render
 
         renderer.render(scene, camera);
 
     }
 
 
-    animateGlobe();
+    animate();
 
 
-    console.log("3D HOLOGRAPHIC ENGINE: ONLINE");
+    // CLEANUP
 
-       }
+    window.addEventListener("pagehide", () => {
 
-/* =================================
-   GHOST PROTOCOL
-   HUD INTERACTION ENGINE
-================================= */
+        cancelAnimationFrame(animationFrame);
 
-// SIGNAL DISPLAY
+        resizeObserver.disconnect();
 
-const signalValue = document.getElementById("signalValue");
+        globeGeometry.dispose();
 
-function updateSignal() {
+        globeMaterial.dispose();
 
-    const signal = (97 + Math.random() * 2.9).toFixed(1);
+        innerGeometry.dispose();
 
-    signalValue.textContent = signal + "%";
+        innerMaterial.dispose();
 
-}
+        particleGeometry.dispose();
 
-setInterval(updateSignal, 2000);
+        particleMaterial.dispose();
 
+        orbitalRings.forEach(ring => {
 
-// DIGITAL COORDINATES
+            ring.geometry.dispose();
 
-const coordinates = document.getElementById("coordinates");
+            ring.material.dispose();
 
-let coordinateX = 0;
+        });
 
-let coordinateY = 0;
+        renderer.dispose();
 
-function updateCoordinates() {
-
-    coordinateX += Math.random() * 0.02;
-
-    coordinateY += Math.random() * 0.02;
-
-    coordinates.textContent =
-        coordinateX.toFixed(3) +
-        " / " +
-        coordinateY.toFixed(3);
+    }, { once: true });
 
 }
 
-setInterval(updateCoordinates, 1500);
+
+/* =========================================
+   10. GSAP SCROLL ANIMATIONS
+========================================= */
+
+function initializeGSAP() {
+
+    if (
+
+        typeof gsap === "undefined" ||
+
+        typeof ScrollTrigger === "undefined"
+
+    ) {
+
+        console.warn("GSAP or ScrollTrigger not loaded.");
+
+        return;
+
+    }
 
 
-// HUD PANEL INTERACTION
+    gsap.registerPlugin(ScrollTrigger);
 
-const hudPanels = document.querySelectorAll(".hud-panel");
 
-hudPanels.forEach(panel => {
+    // SECTION REVEAL
 
-    panel.addEventListener("mouseenter", () => {
+    gsap.utils.toArray(".section-heading").forEach(heading => {
 
-        panel.style.borderColor = "#00f5ff";
+        gsap.from(heading, {
 
-        panel.style.boxShadow =
-            "0 0 25px rgba(0,245,255,.25)";
+            opacity: 0,
+
+            y: 45,
+
+            duration: 0.9,
+
+            ease: "power3.out",
+
+            scrollTrigger: {
+
+                trigger: heading,
+
+                start: "top 88%",
+
+                once: true
+
+            }
+
+        });
 
     });
 
-    panel.addEventListener("mouseleave", () => {
 
-        panel.style.borderColor =
-            "rgba(0,245,255,.4)";
+    // CARD ANIMATION
 
-        panel.style.boxShadow =
-            "0 0 15px rgba(0,245,255,.08)";
+    const animatedCards = document.querySelectorAll(
+
+        ".skill-card, .project-card, .service-card, " +
+        ".stat-card, .technology-card, .certificate-card"
+
+    );
+
+
+    animatedCards.forEach(card => {
+
+        gsap.from(card, {
+
+            opacity: 0,
+
+            y: 35,
+
+            duration: 0.65,
+
+            ease: "power2.out",
+
+            scrollTrigger: {
+
+                trigger: card,
+
+                start: "top 92%",
+
+                once: true
+
+            }
+
+        });
 
     });
 
-});
 
-console.log("HOLOGRAPHIC HUD: ONLINE");
-console.log("TARGET TRACKING: SIMULATED");
-console.log("INTELLIGENCE PANELS: ACTIVE");
+    // HERO ENTRANCE
+
+    gsap.from(".hero-content", {
+
+        opacity: 0,
+
+        x: -60,
+
+        duration: 1.2,
+
+        ease: "power3.out",
+
+        delay: 0.2
+
+    });
+
+
+    // FINAL CTA
+
+    gsap.from(".final-cta h2", {
+
+        opacity: 0,
+
+        y: 30,
+
+        duration: 1,
+
+        scrollTrigger: {
+
+            trigger: ".final-cta",
+
+            start: "top 85%",
+
+            once: true
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   11. CONTACT FORM VALIDATION
+========================================= */
+
+function initializeContactForm() {
+
+    const form = document.getElementById("contactForm");
+
+    if (!form) return;
+
+
+    let statusMessage = document.getElementById("formStatus");
+
+
+    if (!statusMessage) {
+
+        statusMessage = document.createElement("p");
+
+        statusMessage.id = "formStatus";
+
+        statusMessage.setAttribute("role", "status");
+
+        statusMessage.style.marginTop = "15px";
+
+        statusMessage.style.fontSize = "12px";
+
+        statusMessage.style.color = "#00ff9d";
+
+        form.appendChild(statusMessage);
+
+    }
+
+
+    form.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+
+        if (!form.reportValidity()) return;
+
+
+        const name = document.getElementById("name").value.trim();
+
+        const email = document.getElementById("email").value.trim();
+
+        const subject = document.getElementById("subject").value.trim();
+
+        const message = document.getElementById("message").value.trim();
+
+
+        if (!name || !email || !subject || !message) {
+
+            statusMessage.textContent =
+                "ERROR: COMPLETE ALL REQUIRED FIELDS.";
+
+            statusMessage.style.color = "#ff7070";
+
+            return;
+
+        }
+
+
+        statusMessage.textContent =
+            "FORM VALIDATED. CONNECT A BACKEND OR EMAIL SERVICE TO SEND MESSAGES.";
+
+        statusMessage.style.color = "#00ff9d";
+
+
+        console.log("Contact form data:", {
+
+            name,
+
+            email,
+
+            subject,
+
+            message
+
+        });
+
+
+        form.reset();
+
+    });
+
+}
+
+
+/* =========================================
+   12. SCROLL PROGRESS BAR
+========================================= */
+
+function initializeScrollProgress() {
+
+    const progressBar = document.createElement("div");
+
+    progressBar.id = "scrollProgress";
+
+
+    Object.assign(progressBar.style, {
+
+        position: "fixed",
+
+        top: "0",
+
+        left: "0",
+
+        width: "0%",
+
+        height: "3px",
+
+        background: "#00f5ff",
+
+        boxShadow: "0 0 12px #00f5ff",
+
+        zIndex: "2000",
+
+        transition: "width 0.1s linear"
+
+    });
+
+
+    document.body.appendChild(progressBar);
+
+
+    function updateProgress() {
+
+        const scrollTop = window.scrollY;
+
+        const scrollHeight =
+
+            document.documentElement.scrollHeight -
+
+            window.innerHeight;
+
+
+        const progress = scrollHeight > 0
+
+            ? (scrollTop / scrollHeight) * 100
+
+            : 0;
+
+
+        progressBar.style.width = progress + "%";
+
+    }
+
+
+    window.addEventListener("scroll", updateProgress, {
+
+        passive: true
+
+    });
+
+
+    updateProgress();
+
+}
+
+
+/* =========================================
+   13. BACK TO TOP
+========================================= */
+
+function initializeBackToTop() {
+
+    const backTop = document.querySelector(".back-top");
+
+    if (!backTop) return;
+
+
+    backTop.addEventListener("click", event => {
+
+        event.preventDefault();
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: "smooth"
+
+        });
+
+    });
+
+}
+
+
+/* =========================================
+   14. CONSOLE SYSTEM
+========================================= */
+
+console.log(
+
+    "%c GHOST PROTOCOL ",
+
+    "background:#00f5ff;color:#000;font-size:20px;font-weight:bold;padding:10px;"
+
+);
+
+
+console.log(
+
+    "%c ULTRA SYSTEM INITIALIZED ",
+
+    "color:#00ff9d;font-size:13px;font-weight:bold;"
+
+);
+
+
+/* =========================================
+   END OF GHOST PROTOCOL
+========================================= */
