@@ -1,186 +1,157 @@
 (() => {
   "use strict";
-  const $ = (s, root=document) => root.querySelector(s);
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // Preloader always exits, even if an external library or image fails.
-  const preloader = $("#preloader");
-  const hideLoader = () => { if (preloader) { preloader.classList.add("done"); setTimeout(() => preloader.remove(), 800); } };
-  window.addEventListener("load", hideLoader, { once:true });
-  setTimeout(hideLoader, 2600);
+  // Preloader
+  const pre = $("#preloader");
+  const hide = () => { if (pre) { pre.classList.add("done"); setTimeout(() => pre.remove(), 800); } };
+  addEventListener("load", hide, { once: true }); setTimeout(hide, 2400);
 
-  // Navigation
-  const menuToggle = $("#menuToggle"), navigation = $("#navigation");
-  if (menuToggle && navigation) {
-    menuToggle.addEventListener("click", () => navigation.classList.toggle("open"));
-    navigation.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navigation.classList.remove("open")));
+  // Nav
+  const toggle = $("#menuToggle"), nav = $("#nav");
+  if (toggle) toggle.addEventListener("click", () => nav.classList.toggle("open"));
+  $$("#nav a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+
+  // Scroll: one rAF-throttled passive listener, transform-only progress bar (60fps)
+  const prog = $("#progress"), back = $("#backTop");
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (prog) prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    if (back) back.classList.toggle("show", scrollY > 600);
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+  if (back) back.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+  const yr = $("#year"); if (yr) yr.textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const reveals = $$(".card, .glass.group, .glass.panel, .map-card, .radar-card, .console, .globe-frame, .form, .head");
+  reveals.forEach(el => el.classList.add("reveal"));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(el => el.classList.add("in"));
+
+  // Scan percentage readout synced to the 4.2s beam
+  const pct = $("#scanPct"), t0 = performance.now();
+  if (pct) {
+    const tick = now => {
+      const p = ((now - t0) % 4200) / 4200;
+      pct.textContent = String(Math.round(p * 100)).padStart(2, "0") + "%";
+      requestAnimationFrame(tick);
+    };
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(tick);
   }
 
-  // Scroll progress and back-to-top
-  const progress = $("#scrollProgress"), backTop = $("#backTop");
-  const updateScroll = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    if (progress) progress.style.width = `${max > 0 ? scrollY / max * 100 : 0}%`;
-    if (backTop) backTop.classList.toggle("show", scrollY > 500);
-  };
-  addEventListener("scroll", updateScroll, { passive:true }); updateScroll();
-  if (backTop) backTop.addEventListener("click", () => scrollTo({top:0, behavior:"smooth"}));
-  const year = $("#year"); if (year) year.textContent = new Date().getFullYear();
-
-  // Signal display is intentionally illustrative.
-  const signal = $("#signalValue"), meter = $("#signalMeter");
+  // Demo signal value
+  const sig = $("#signalValue"), meter = $("#signalMeter");
   setInterval(() => {
-    const value = (97 + Math.random() * 2.9).toFixed(1);
-    if (signal) signal.innerHTML = `${value}<span>%</span>`;
-    if (meter) meter.style.width = `${value}%`;
+    if (document.hidden) return;
+    const v = (97 + Math.random() * 2.9).toFixed(1);
+    if (sig) sig.innerHTML = `${v}<span>%</span>`;
+    if (meter) meter.style.setProperty("--w", v + "%");
   }, 1800);
 
-  // Radar audio: browser audio is created only after a direct user gesture.
-  let audioContext = null, soundOn = false, soundTimer = null;
-  const soundButton = $("#soundToggle"), soundNote = $("#soundNote");
-  function playPing() {
-    if (!audioContext || audioContext.state !== "running") return;
-    const osc = audioContext.createOscillator(), gain = audioContext.createGain();
-    osc.type = "sine"; osc.frequency.setValueAtTime(880, audioContext.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(520, audioContext.currentTime + .16);
-    gain.gain.setValueAtTime(.0001, audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.07, audioContext.currentTime + .015);
-    gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + .22);
-    osc.connect(gain); gain.connect(audioContext.destination);
-    osc.start(); osc.stop(audioContext.currentTime + .23);
-  }
-  if (soundButton) soundButton.addEventListener("click", async () => {
+  // Radar sound (only after user click)
+  let ctx = null, on = false, timer = null;
+  const sBtn = $("#soundToggle"), sNote = $("#soundNote");
+  const ping = () => {
+    if (!ctx || ctx.state !== "running") return;
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.type = "sine"; o.frequency.setValueAtTime(880, t); o.frequency.exponentialRampToValueAtTime(520, t + .16);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.07, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .22);
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(t + .23);
+  };
+  if (sBtn) sBtn.addEventListener("click", async () => {
     try {
-      if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioContext.state === "suspended") await audioContext.resume();
-      soundOn = !soundOn;
-      if (soundOn) {
-        playPing(); soundTimer = setInterval(playPing, 1450);
-        soundButton.textContent = "Ⅱ DISABLE SIGNAL SOUND";
-        if (soundNote) soundNote.textContent = "AUDIO ON · CLICK TO DISABLE";
-      } else {
-        clearInterval(soundTimer); soundButton.textContent = "▶ ENABLE SIGNAL SOUND";
-        if (soundNote) soundNote.textContent = "AUDIO OFF · USER CONTROLLED";
-      }
-    } catch (e) {
-      if (soundNote) soundNote.textContent = "AUDIO NOT AVAILABLE IN THIS BROWSER";
-    }
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") await ctx.resume();
+      on = !on;
+      if (on) { ping(); timer = setInterval(ping, 1450); sBtn.textContent = "Disable signal sound"; sNote.textContent = "Audio on · click to disable"; }
+      else { clearInterval(timer); sBtn.textContent = "Enable signal sound"; sNote.textContent = "Audio off · you control it"; }
+    } catch { sNote.textContent = "Audio is not available in this browser"; }
   });
 
-  // Three.js Earth. If CDN or texture is unavailable, show a CSS fallback rather than blocking the page.
+  // 3D Earth — renders only while visible, capped pixel ratio
   const canvas = $("#globeCanvas");
+  const fallback = () => { if (canvas) canvas.style.background = "radial-gradient(circle,#2a4fa8,#07101e 65%)"; };
   if (canvas && window.THREE) {
-    let renderer, scene, camera, earthGroup, earth, animationId;
-    let isDragging = false, previous = {x:0,y:0}, targetX = 0, targetY = 0;
-    let autoRotate = true, zoom = 5.3;
-    const lat = $("#latValue"), lon = $("#lonValue");
     try {
-      renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
-      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.8));
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
-      camera.position.z = zoom;
-      earthGroup = new THREE.Group(); scene.add(earthGroup);
+      const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
+      let zoom = 5.3; camera.position.z = zoom;
+      const group = new THREE.Group(); scene.add(group);
+      scene.add(new THREE.AmbientLight(0x9acfff, 1.2));
+      const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 2, 5); scene.add(key);
+      const red = new THREE.PointLight(0xff2d55, 2.4, 14); red.position.set(-4, -1, -3); scene.add(red);
+      const blue = new THREE.PointLight(0x2f7bff, 2.4, 14); blue.position.set(4, 2, -3); scene.add(blue);
 
-      scene.add(new THREE.AmbientLight(0x9acfff, 1.25));
-      const keyLight = new THREE.DirectionalLight(0xffffff, 2.2); keyLight.position.set(4,2,5); scene.add(keyLight);
-      const blueLight = new THREE.PointLight(0x168cff, 2.2, 12); blueLight.position.set(-4,-1,-3); scene.add(blueLight);
-
-      const textureLoader = new THREE.TextureLoader();
-      const earthTexture = textureLoader.load("https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg");
-      earthTexture.colorSpace = THREE.SRGBColorSpace;
-      const earthGeo = new THREE.SphereGeometry(1.48, 96, 96);
-      const earthMat = new THREE.MeshPhongMaterial({map:earthTexture, shininess:12, specular:new THREE.Color(0x315b80)});
-      earth = new THREE.Mesh(earthGeo, earthMat); earthGroup.add(earth);
-
-      const cloudTexture = textureLoader.load("https://threejs.org/examples/textures/planets/earth_clouds_1024.png");
-      const cloudMat = new THREE.MeshPhongMaterial({map:cloudTexture, transparent:true, opacity:.22, depthWrite:false});
-      const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.505, 72, 72), cloudMat); earthGroup.add(clouds);
-
-      const atmosphere = new THREE.Mesh(new THREE.SphereGeometry(1.57, 64, 64),
-        new THREE.MeshBasicMaterial({color:0x258fff, transparent:true, opacity:.13, side:THREE.BackSide}));
-      earthGroup.add(atmosphere);
-
-      // Orbit rings
-      for (let i=0;i<3;i++) {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.95 + i*.16, .0035, 8, 180),
-          new THREE.MeshBasicMaterial({color:i===1?0x55eaff:0x287bce, transparent:true, opacity:.52-i*.1}));
-        ring.rotation.x = Math.PI/(2.1+i*.7); ring.rotation.y = i*.8; earthGroup.add(ring);
-      }
-      // Small orbit markers
-      const markerGeo = new THREE.SphereGeometry(.035, 12, 12);
-      for (let i=0;i<7;i++) {
-        const marker = new THREE.Mesh(markerGeo, new THREE.MeshBasicMaterial({color:0x73efff}));
-        const a = i/7*Math.PI*2;
-        marker.position.set(Math.cos(a)*2.02, Math.sin(a*.7)*.35, Math.sin(a)*2.02);
-        earthGroup.add(marker);
+      const tl = new THREE.TextureLoader();
+      const tex = tl.load("https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg"); tex.colorSpace = THREE.SRGBColorSpace;
+      group.add(new THREE.Mesh(new THREE.SphereGeometry(1.48, 72, 72), new THREE.MeshPhongMaterial({ map: tex, shininess: 14, specular: new THREE.Color(0x315b80) })));
+      const cl = tl.load("https://threejs.org/examples/textures/planets/earth_clouds_1024.png");
+      group.add(new THREE.Mesh(new THREE.SphereGeometry(1.505, 48, 48), new THREE.MeshPhongMaterial({ map: cl, transparent: true, opacity: .22, depthWrite: false })));
+      group.add(new THREE.Mesh(new THREE.SphereGeometry(1.58, 48, 48), new THREE.MeshBasicMaterial({ color: 0x4f8bff, transparent: true, opacity: .14, side: THREE.BackSide })));
+      const ringCols = [0xff2d55, 0x5ef0ff, 0x8b5cff];
+      ringCols.forEach((c, i) => {
+        const r = new THREE.Mesh(new THREE.TorusGeometry(1.95 + i * .16, .004, 8, 160), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .6 - i * .1 }));
+        r.rotation.x = Math.PI / (2.1 + i * .7); r.rotation.y = i * .8; group.add(r);
+      });
+      const mg = new THREE.SphereGeometry(.035, 10, 10);
+      for (let i = 0; i < 7; i++) {
+        const m = new THREE.Mesh(mg, new THREE.MeshBasicMaterial({ color: i % 2 ? 0xff5c7c : 0x73efff })), a = i / 7 * Math.PI * 2;
+        m.position.set(Math.cos(a) * 2.02, Math.sin(a * .7) * .35, Math.sin(a) * 2.02); group.add(m);
       }
 
       const resize = () => {
-        const rect = canvas.getBoundingClientRect();
-        const w = Math.max(1, rect.width), h = Math.max(1, rect.height);
-        renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
+        const r = canvas.getBoundingClientRect(), w = Math.max(1, r.width), h = Math.max(1, r.height);
+        renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
       };
-      const observer = new ResizeObserver(resize); observer.observe(canvas); resize();
+      new ResizeObserver(resize).observe(canvas); resize();
 
-      const pointerDown = e => { isDragging=true; previous={x:e.clientX,y:e.clientY}; canvas.setPointerCapture?.(e.pointerId); };
-      const pointerMove = e => {
-        if (!isDragging) return;
-        targetY += (e.clientX-previous.x)*.006;
-        targetX += (e.clientY-previous.y)*.004;
-        targetX = Math.max(-.65, Math.min(.65, targetX));
-        previous={x:e.clientX,y:e.clientY};
-        if (lat) lat.textContent = (targetX*45).toFixed(3);
-        if (lon) lon.textContent = ((targetY*57.3)%180).toFixed(3);
-      };
-      const pointerUp = () => { isDragging=false; };
-      canvas.addEventListener("pointerdown", pointerDown);
-      canvas.addEventListener("pointermove", pointerMove);
-      canvas.addEventListener("pointerup", pointerUp);
-      canvas.addEventListener("pointercancel", pointerUp);
-      canvas.addEventListener("wheel", e => { e.preventDefault(); zoom=Math.max(4.2,Math.min(7.5,zoom+e.deltaY*.003)); }, {passive:false});
-
-      const animate = () => {
-        animationId = requestAnimationFrame(animate);
-        if (autoRotate && !isDragging) targetY += .0012;
-        earthGroup.rotation.y += (targetY-earthGroup.rotation.y)*.035;
-        earthGroup.rotation.x += (targetX-earthGroup.rotation.x)*.035;
-        camera.position.z += (zoom-camera.position.z)*.08;
-        renderer.render(scene,camera);
-      };
-      animate();
-
-      const rotateBtn = $("#rotateToggle"), resetBtn = $("#resetGlobe");
-      if (rotateBtn) rotateBtn.addEventListener("click", () => {
-        autoRotate=!autoRotate; rotateBtn.textContent=autoRotate?"Ⅱ PAUSE ROTATION":"▶ RESUME ROTATION";
+      let drag = false, prev = { x: 0, y: 0 }, tx = 0, ty = 0, auto = true, visible = false, raf = 0;
+      const lat = $("#latValue"), lon = $("#lonValue");
+      canvas.addEventListener("pointerdown", e => { drag = true; prev = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture?.(e.pointerId); });
+      canvas.addEventListener("pointermove", e => {
+        if (!drag) return;
+        ty += (e.clientX - prev.x) * .006; tx = Math.max(-.65, Math.min(.65, tx + (e.clientY - prev.y) * .004));
+        prev = { x: e.clientX, y: e.clientY };
+        if (lat) lat.textContent = (tx * 45).toFixed(3); if (lon) lon.textContent = ((ty * 57.3) % 180).toFixed(3);
       });
-      if (resetBtn) resetBtn.addEventListener("click", () => {
-        targetX=0; targetY=0; zoom=5.3; autoRotate=true;
-        if (rotateBtn) rotateBtn.textContent="Ⅱ PAUSE ROTATION";
-      });
-      addEventListener("pagehide", () => { cancelAnimationFrame(animationId); observer.disconnect(); renderer.dispose(); }, {once:true});
-    } catch (err) {
-      console.warn("3D Earth could not initialize:", err);
-      canvas.style.background = "radial-gradient(circle, #174f78, #06111e 65%)";
-    }
-  } else if (canvas) {
-    canvas.style.background = "radial-gradient(circle, #174f78, #06111e 65%)";
-    const ctx = canvas.getContext("2d");
-    if (ctx) { ctx.fillStyle="#62e6ff"; ctx.font="16px sans-serif"; ctx.textAlign="center"; ctx.fillText("3D Earth requires WebGL / Three.js",canvas.width/2,canvas.height/2); }
-  }
+      const up = () => { drag = false; };
+      canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
+      canvas.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.max(4.2, Math.min(7.5, zoom + e.deltaY * .003)); }, { passive: false });
 
-  // Contact form: local preview only; no backend or message transmission.
-  const form = $("#contactForm"), formStatus = $("#formStatus");
+      const loop = () => {
+        raf = requestAnimationFrame(loop);
+        if (auto && !drag) ty += .0014;
+        group.rotation.y += (ty - group.rotation.y) * .06;
+        group.rotation.x += (tx - group.rotation.x) * .06;
+        camera.position.z += (zoom - camera.position.z) * .1;
+        renderer.render(scene, camera);
+      };
+      const setVisible = v => { if (v && !raf) loop(); else if (!v && raf) { cancelAnimationFrame(raf); raf = 0; } };
+      new IntersectionObserver(es => setVisible(es[0].isIntersecting && !document.hidden)).observe(canvas);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) setVisible(false); });
+
+      const rb = $("#rotateToggle"), xb = $("#resetGlobe");
+      if (rb) rb.addEventListener("click", () => { auto = !auto; rb.textContent = auto ? "Pause rotation" : "Resume rotation"; });
+      if (xb) xb.addEventListener("click", () => { tx = ty = 0; zoom = 5.3; auto = true; if (rb) rb.textContent = "Pause rotation"; });
+    } catch (e) { console.warn("3D Earth failed:", e); fallback(); }
+  } else fallback();
+
+  // Contact form (local preview only)
+  const form = $("#contactForm"), status = $("#formStatus");
   if (form) form.addEventListener("submit", e => {
     e.preventDefault();
     if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const subject = String(data.get("subject") || "").trim();
-    const message = String(data.get("message") || "").trim();
-    if (formStatus) formStatus.textContent = `Message preview ready for ${name} (${email}). Subject: ${subject}. Connect a secure backend or form service to actually send messages.`;
-    // Do not store or transmit form contents from this front-end demo.
-    console.info("Contact form validated locally. No message was sent.");
+    const d = new FormData(form);
+    status.textContent = `Preview ready for ${String(d.get("name")).trim()} (${String(d.get("email")).trim()}). Connect a form service or backend to actually send messages.`;
   });
 })();
+          
