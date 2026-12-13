@@ -467,3 +467,78 @@ if (canvas && window.THREE) {
     console.log("3D HOLOGRAPHIC ENGINE: ONLINE");
 
        }
+
+/* =================================
+   GHOST PROTOCOL
+   HUD INTERACTION ENGINE
+================================= */
+
+// SIGNAL DISPLAY
+
+const signalValue = document.getElementById("signalValue");
+
+function updateSignal() {
+
+    const signal = (97 + Math.random() * 2.9).toFixed(1);
+
+    signalValue.textContent = signal + "%";
+
+}
+
+setInterval(updateSignal, 2000);
+
+
+// DIGITAL COORDINATES
+
+const coordinates = document.getElementById("coordinates");
+
+let coordinateX = 0;
+
+let coordinateY = 0;
+
+function updateCoordinates() {
+
+    coordinateX += Math.random() * 0.02;
+
+    coordinateY += Math.random() * 0.02;
+
+    coordinates.textContent =
+        coordinateX.toFixed(3) +
+        " / " +
+        coordinateY.toFixed(3);
+
+}
+
+setInterval(updateCoordinates, 1500);
+
+
+// HUD PANEL INTERACTION
+
+const hudPanels = document.querySelectorAll(".hud-panel");
+
+hudPanels.forEach(panel => {
+
+    panel.addEventListener("mouseenter", () => {
+
+        panel.style.borderColor = "#00f5ff";
+
+        panel.style.boxShadow =
+            "0 0 25px rgba(0,245,255,.25)";
+
+    });
+
+    panel.addEventListener("mouseleave", () => {
+
+        panel.style.borderColor =
+            "rgba(0,245,255,.4)";
+
+        panel.style.boxShadow =
+            "0 0 15px rgba(0,245,255,.08)";
+
+    });
+
+});
+
+console.log("HOLOGRAPHIC HUD: ONLINE");
+console.log("TARGET TRACKING: SIMULATED");
+console.log("INTELLIGENCE PANELS: ACTIVE");
