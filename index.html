@@ -57,7 +57,7 @@
 @keyframes caret{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.wm-sweep,.wm-route,.wm-blip,.bd-pulse,.bd-link{animation:none}}
 
-/* ===== Secret skills + Education ===== */
+/* ===== Education timeline ===== */
 .edu-line{position:relative;display:grid;gap:18px;padding-left:26px}
 .edu-line::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(#5ef0ff,#8affc1);opacity:.5}
 .edu-item{position:relative;padding:22px;border-radius:18px}
@@ -66,6 +66,20 @@
 .edu-tag{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:99px;background:rgba(138,255,193,.12);color:#8affc1;margin-bottom:8px}
 .edu-item h3{margin:0 0 6px}
 .edu-item p{opacity:.85;margin:0 0 12px}
+
+/* ===== Featured projects with images ===== */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:28px}
+.feat{padding:14px;border-radius:18px;display:flex;flex-direction:column;gap:12px}
+.feat-img{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,rgba(94,240,255,.25),rgba(138,255,193,.12))}
+.feat-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s}
+.feat:hover .feat-img img{transform:scale(1.04)}
+.feat-img b{position:absolute;inset:0;display:grid;place-items:center;font:800 1.6rem Orbitron,sans-serif;color:#5ef0ff;z-index:0}
+.feat-img img{position:relative;z-index:1}
+.feat h3{margin:4px 4px 0}
+.feat p{margin:0 4px;opacity:.85;font-size:.92rem}
+.feat .chips{margin:0 4px}
+.feat .btn{align-self:flex-start;margin:4px}
+.sub-head{font:700 1rem Orbitron,sans-serif;color:#5ef0ff;margin:0 0 14px;letter-spacing:.05em}
 </style>
 </head>
 <body>
@@ -188,7 +202,6 @@
   </div>
 </section>
 
-<!-- Work map with radar system -->
 <section class="section shell" id="map">
   <div class="head"><h2>Global work <span class="rainbow">radar map.</span></h2><p>Live radar sweeping the world. Each node lights up when the beam passes over it.</p></div>
   <div class="wm-layout">
@@ -221,7 +234,6 @@
   </div>
 </section>
 
-<!-- Bangladesh map -->
 <section class="section shell" id="bangladesh">
   <div class="head"><h2>Made in <span class="rainbow">Bangladesh.</span></h2><p>Stylized map of Bangladesh with major division cities linked to the capital.</p></div>
   <div class="glass bd-card">
@@ -237,7 +249,6 @@
   </div>
 </section>
 
-<!-- Coding typing animation -->
 <section class="section shell" id="code">
   <div class="head"><h2>Code in <span class="rainbow">motion.</span></h2><p>A few lines of how I think when I build.</p></div>
   <div class="glass code-card">
@@ -246,8 +257,33 @@
   </div>
 </section>
 
+<!-- PROJECTS: 2 featured with images + 3 in progress -->
 <section class="section shell" id="projects">
-  <div class="head"><h2>Work in <span class="rainbow">progress.</span></h2><p>Where AI, data and web development come together.</p></div>
+  <div class="head"><h2>Featured <span class="rainbow">projects.</span></h2><p>Real work that is live right now.</p></div>
+  <div class="feat-grid">
+    <article class="glass feat">
+      <div class="feat-img">
+        <b>WEB</b>
+        <img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fartisticwallery.com%2F?w=1000&amp;h=625" alt="Artistic Wallery eCommerce website screenshot" loading="lazy" onerror="this.remove()">
+      </div>
+      <h3>Artistic Wallery — eCommerce Website</h3>
+      <p>A complete online store with product catalog, cart and a clean shopping experience.</p>
+      <div class="chips"><span>eCommerce</span><span>Full Stack</span><span>Responsive</span></div>
+      <a class="btn primary" href="https://artisticwallery.com/" target="_blank" rel="noopener">Visit website ↗</a>
+    </article>
+    <article class="glass feat">
+      <div class="feat-img">
+        <b>DATA</b>
+        <img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fmasudforger-png.github.io%2Fecommerce-sales-analysis%2F?w=1000&amp;h=625" alt="eCommerce sales analysis project screenshot" loading="lazy" onerror="this.remove()">
+      </div>
+      <h3>eCommerce Sales Analysis</h3>
+      <p>Data analyst project that turns raw sales data into charts, trends and business insights.</p>
+      <div class="chips"><span>Data Analysis</span><span>Python</span><span>Dashboard</span></div>
+      <a class="btn primary" href="https://masudforger-png.github.io/ecommerce-sales-analysis/" target="_blank" rel="noopener">View project ↗</a>
+    </article>
+  </div>
+
+  <h3 class="sub-head">WORK IN PROGRESS</h3>
   <div class="grid three">
     <article class="card glass"><div class="pv v1"><b>AI</b></div><h3>AI Assistant</h3><p>A smart chatbot / automation tool built with modern AI APIs.</p><a href="#contact">Discuss this project</a></article>
     <article class="card glass"><div class="pv v2"><b>DATA</b></div><h3>Analytics Dashboard</h3><p>Raw data turned into clear charts and business insights.</p><a href="#contact">Discuss this project</a></article>
