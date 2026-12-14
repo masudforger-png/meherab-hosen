@@ -56,6 +56,16 @@
 .caret{display:inline-block;width:8px;height:1.1em;background:#5ef0ff;vertical-align:text-bottom;margin-left:2px;animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.wm-sweep,.wm-route,.wm-blip,.bd-pulse,.bd-link{animation:none}}
+
+/* ===== Secret skills + Education ===== */
+.edu-line{position:relative;display:grid;gap:18px;padding-left:26px}
+.edu-line::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(#5ef0ff,#8affc1);opacity:.5}
+.edu-item{position:relative;padding:22px;border-radius:18px}
+.edu-item::before{content:"";position:absolute;left:-26px;top:28px;width:16px;height:16px;border-radius:50%;background:#5ef0ff;box-shadow:0 0 14px #5ef0ff}
+.edu-item.now::before{background:#ffd166;box-shadow:0 0 14px #ffd166}
+.edu-tag{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:99px;background:rgba(138,255,193,.12);color:#8affc1;margin-bottom:8px}
+.edu-item h3{margin:0 0 6px}
+.edu-item p{opacity:.85;margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -69,7 +79,7 @@
   <a class="brand" href="#home"><span class="brand-icon">M</span><span>Masud <em>THE GHOST</em></span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
   <nav id="nav">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#tools">Stack</a><a href="#world">Globe</a><a href="#map">Radar Map</a><a href="#bangladesh">Bangladesh</a><a href="#code">Code</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#secret">Secret</a><a href="#education">Education</a><a href="#services">Services</a><a href="#tools">Stack</a><a href="#world">Globe</a><a href="#map">Radar Map</a><a href="#bangladesh">Bangladesh</a><a href="#code">Code</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -117,6 +127,34 @@
   </div>
 </section>
 
+<!-- NEW: Secret skills -->
+<section class="section shell" id="secret">
+  <div class="head"><h2>Secret <span class="rainbow">skills.</span></h2><p>The hidden powers behind the code.</p></div>
+  <div class="grid three">
+    <article class="card glass"><div class="icon">AI★</div><h3>AI Tools Expert</h3><p>Deep knowledge of all major AI tools — chat, image, video, voice and coding assistants</p><div class="bar"><i style="--w:90%"></i></div></article>
+    <article class="card glass"><div class="icon">♫</div><h3>Singing</h3><p>Vocals, melody and a creative musical side</p><div class="bar"><i style="--w:80%"></i></div></article>
+    <article class="card glass"><div class="icon">✂</div><h3>Editing</h3><p>Video, photo and content editing</p><div class="bar"><i style="--w:85%"></i></div></article>
+  </div>
+</section>
+
+<!-- NEW: Education -->
+<section class="section shell" id="education">
+  <div class="head"><h2>My <span class="rainbow">education.</span></h2><p>The path that shaped how I build.</p></div>
+  <div class="edu-line">
+    <article class="glass edu-item">
+      <span class="edu-tag">Completed</span>
+      <h3>HSC — Higher Secondary Certificate</h3>
+      <p>High school education completed.</p>
+    </article>
+    <article class="glass edu-item now">
+      <span class="edu-tag">Currently studying</span>
+      <h3>Computer Engineering</h3>
+      <p>Studying engineering with a focus on data, code and everything connected to computers.</p>
+      <div class="chips"><span>Data Analysis</span><span>Coding</span><span>Algorithms</span><span>Databases</span><span>Operating Systems</span><span>Networking</span><span>AI &amp; Machine Learning</span><span>Electronics &amp; Hardware</span></div>
+    </article>
+  </div>
+</section>
+
 <section class="section shell" id="services">
   <div class="head"><h2>What I can <span class="rainbow">build.</span></h2><p>Services for businesses, startups and individuals.</p></div>
   <div class="grid four">
@@ -150,7 +188,7 @@
   </div>
 </section>
 
-<!-- NEW: Work map with radar system (replaces old world map + old radar section) -->
+<!-- Work map with radar system -->
 <section class="section shell" id="map">
   <div class="head"><h2>Global work <span class="rainbow">radar map.</span></h2><p>Live radar sweeping the world. Each node lights up when the beam passes over it.</p></div>
   <div class="wm-layout">
@@ -183,7 +221,7 @@
   </div>
 </section>
 
-<!-- NEW: Bangladesh map -->
+<!-- Bangladesh map -->
 <section class="section shell" id="bangladesh">
   <div class="head"><h2>Made in <span class="rainbow">Bangladesh.</span></h2><p>Stylized map of Bangladesh with major division cities linked to the capital.</p></div>
   <div class="glass bd-card">
@@ -199,7 +237,7 @@
   </div>
 </section>
 
-<!-- NEW: Coding typing animation -->
+<!-- Coding typing animation -->
 <section class="section shell" id="code">
   <div class="head"><h2>Code in <span class="rainbow">motion.</span></h2><p>A few lines of how I think when I build.</p></div>
   <div class="glass code-card">
@@ -225,7 +263,7 @@
     <div class="row"><label for="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="What is this about?" required maxlength="120"></div>
     <div class="row"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Write your message here..." required maxlength="2000"></textarea></div>
     <button type="submit" class="btn primary">Preview message</button>
-    <p class="note" id="formStatus" aria-live="polite">
+    <p class="note" id="formStatus" aria-live="polite"></p>
   </form>
 </section>
 </main>
