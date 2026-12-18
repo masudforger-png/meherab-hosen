@@ -11,9 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-/* ===== New sections: radar world map, Bangladesh map, code typing ===== */
+/* ===== New sections: radar world map, Bangladesh radar image, code typing ===== */
 .wm-card,.bd-card,.code-card{padding:18px;border-radius:18px;overflow:hidden}
-.wm-card svg,.bd-card svg{width:100%;height:auto;display:block}
+.wm-card svg{width:100%;height:auto;display:block}
 .wm-card .continent{fill:url(#wmDots);stroke:#5ef0ff;stroke-opacity:.45;stroke-width:1.2}
 .wm-ring{fill:none;stroke:#5ef0ff;stroke-opacity:.22;stroke-width:1}
 .wm-axis{stroke:#5ef0ff;stroke-opacity:.15}
@@ -34,18 +34,22 @@
 .wm-stats b{display:block;font:700 1.15rem Orbitron,sans-serif;color:#5ef0ff}
 @media(max-width:860px){.wm-layout{grid-template-columns:1fr}}
 
-.bd-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
-.bd-land{fill:rgba(94,240,255,.10);stroke:#5ef0ff;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(94,240,255,.45))}
-.bd-grid{stroke:#5ef0ff;stroke-opacity:.12}
-.bd-link{fill:none;stroke:#8affc1;stroke-opacity:.6;stroke-dasharray:5 7;animation:wmDash 2s linear infinite}
-.bd-dot{fill:#fff}
-.bd-pulse{fill:none;stroke:#ffd166;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:bdPulse 2.4s ease-out infinite}
-@keyframes bdPulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(5)}}
-.bd-text{fill:#dff8ff;font:600 11px Inter,sans-serif}
-.bd-info{display:grid;gap:10px}
+/* ----- Bangladesh radar image with rotating sweep ----- */
+.bd-card{display:grid;gap:18px}
+.bd-radar{position:relative;max-width:760px;width:100%;margin:0 auto;border-radius:16px;overflow:hidden;background:#020a05;box-shadow:0 0 40px rgba(60,255,100,.25)}
+.bd-radar img{display:block;width:100%;height:auto}
+/* sweep centred on the radar circle of the image (centre ≈ 50% / 46.7%, radius ≈ 43% of width) */
+.bd-sweep{position:absolute;left:50%;top:46.7%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen}
+.bd-sweep::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(80,255,120,0) 0deg,rgba(80,255,120,0) 285deg,rgba(80,255,120,.15) 325deg,rgba(120,255,150,.65) 359deg,rgba(220,255,230,.95) 360deg);
+  animation:bdSpin 5s linear infinite}
+@keyframes bdSpin{to{transform:rotate(360deg)}}
+.bd-ring{position:absolute;left:50%;top:46.7%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(90,255,130,.55);box-shadow:0 0 22px rgba(90,255,130,.5),inset 0 0 22px rgba(90,255,130,.25);pointer-events:none;animation:bdGlow 2.4s ease-in-out infinite}
+@keyframes bdGlow{50%{box-shadow:0 0 36px rgba(90,255,130,.85),inset 0 0 34px rgba(90,255,130,.4)}}
+.bd-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .bd-info div{padding:12px 14px;border-radius:12px;background:rgba(94,240,255,.07);font-size:.9rem}
 .bd-info b{color:#5ef0ff}
-@media(max-width:760px){.bd-wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.wm-sweep,.wm-route,.wm-blip,.bd-sweep::before,.bd-ring{animation:none}}
 
 .code-bar{display:flex;gap:7px;align-items:center;padding-bottom:12px;font-size:.78rem;opacity:.85}
 .code-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f56}
@@ -55,7 +59,6 @@
 #codeOut .k{color:#ff79c6}#codeOut .s{color:#8affc1}#codeOut .c{color:#6b7a99}#codeOut .f{color:#5ef0ff}
 .caret{display:inline-block;width:8px;height:1.1em;background:#5ef0ff;vertical-align:text-bottom;margin-left:2px;animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.wm-sweep,.wm-route,.wm-blip,.bd-pulse,.bd-link{animation:none}}
 
 /* ===== Education timeline ===== */
 .edu-line{position:relative;display:grid;gap:18px;padding-left:26px}
@@ -66,6 +69,18 @@
 .edu-tag{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:99px;background:rgba(138,255,193,.12);color:#8affc1;margin-bottom:8px}
 .edu-item h3{margin:0 0 6px}
 .edu-item p{opacity:.85;margin:0 0 12px}
+
+/* ===== Work experience ===== */
+.exp-card{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:24px;border-radius:18px;align-items:center}
+.exp-logo{width:110px;height:110px;border-radius:18px;background:#fff;display:grid;place-items:center;padding:12px;box-shadow:0 0 24px rgba(94,240,255,.3);flex-shrink:0}
+.exp-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.exp-logo b{font:800 1.3rem Orbitron,sans-serif;color:#04050d}
+.exp-body h3{margin:6px 0 4px;font-size:1.25rem}
+.exp-company{color:#5ef0ff;font-weight:600;text-decoration:none}
+.exp-company:hover{text-decoration:underline}
+.exp-body p{opacity:.85;margin:10px 0 12px}
+.exp-body .btn{margin-top:12px;display:inline-block}
+@media(max-width:620px){.exp-card{grid-template-columns:1fr;text-align:left}.exp-logo{width:92px;height:92px}}
 
 /* ===== Featured projects with images ===== */
 .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:28px}
@@ -93,7 +108,7 @@
   <a class="brand" href="#home"><span class="brand-icon">M</span><span>Masud <em>THE GHOST</em></span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
   <nav id="nav">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#secret">Secret</a><a href="#education">Education</a><a href="#services">Services</a><a href="#tools">Stack</a><a href="#world">Globe</a><a href="#map">Radar Map</a><a href="#bangladesh">Bangladesh</a><a href="#code">Code</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#secret">Secret</a><a href="#education">Education</a><a href="#services">Services</a><a href="#tools">Stack</a><a href="#world">Globe</a><a href="#map">Radar Map</a><a href="#bangladesh">Bangladesh</a><a href="#code">Code</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -141,7 +156,7 @@
   </div>
 </section>
 
-<!-- NEW: Secret skills -->
+<!-- Secret skills -->
 <section class="section shell" id="secret">
   <div class="head"><h2>Secret <span class="rainbow">skills.</span></h2><p>The hidden powers behind the code.</p></div>
   <div class="grid three">
@@ -151,7 +166,7 @@
   </div>
 </section>
 
-<!-- NEW: Education -->
+<!-- Education -->
 <section class="section shell" id="education">
   <div class="head"><h2>My <span class="rainbow">education.</span></h2><p>The path that shaped how I build.</p></div>
   <div class="edu-line">
@@ -234,17 +249,19 @@
   </div>
 </section>
 
+<!-- BANGLADESH RADAR (image + rotating sweep) -->
 <section class="section shell" id="bangladesh">
-  <div class="head"><h2>Made in <span class="rainbow">Bangladesh.</span></h2><p>Stylized map of Bangladesh with major division cities linked to the capital.</p></div>
+  <div class="head"><h2>Made in <span class="rainbow">Bangladesh.</span></h2><p>Bangladesh radar system — the beam keeps sweeping around the country, with Dhaka as the target.</p></div>
   <div class="glass bd-card">
-    <div class="bd-wrap">
-      <svg id="bdSvg" viewBox="0 0 400 500" role="img" aria-label="Stylized map of Bangladesh"></svg>
-      <div class="bd-info">
-        <div><b>Country:</b> People's Republic of Bangladesh</div>
-        <div><b>Capital:</b> Dhaka (marked in gold)</div>
-        <div><b>Divisions:</b> Dhaka, Chattogram, Khulna, Rajshahi, Rangpur, Sylhet, Barishal, Mymensingh</div>
-        
-      </div>
+    <div class="bd-radar">
+      <img src="bd-radar.png" alt="Bangladesh radar system map with Dhaka as the target">
+      <div class="bd-ring" aria-hidden="true"></div>
+      <div class="bd-sweep" aria-hidden="true"></div>
+    </div>
+    <div class="bd-info">
+      <div><b>Country:</b> People's Republic of Bangladesh</div>
+      <div><b>Capital:</b> Dhaka (target)</div>
+      <div><b>Divisions:</b> Dhaka, Chattogram, Khulna, Rajshahi, Rangpur, Sylhet, Barishal, Mymensingh</div>
     </div>
   </div>
 </section>
@@ -255,6 +272,24 @@
     <div class="code-bar"><i></i><i></i><i></i><span>masud_the_ghost.py</span></div>
     <pre id="codeOut" aria-label="Animated code typing"></pre>
   </div>
+</section>
+
+<!-- WORK EXPERIENCE -->
+<section class="section shell" id="experience">
+  <div class="head"><h2>Work <span class="rainbow">experience.</span></h2><p>Where I build real products every day.</p></div>
+  <article class="glass exp-card">
+    <div class="exp-logo">
+      <img src="https://itcareersolution.com/uploads/0ed7e8af3b3e5463.png" alt="IT Career Solution logo" loading="lazy" onerror="this.parentNode.innerHTML='<b>ICS</b>'">
+    </div>
+    <div class="exp-body">
+      <span class="edu-tag">Currently working</span>
+      <h3>Web Developer &amp; Software Engineer</h3>
+      <a class="exp-company" href="https://itcareersolution.com/" target="_blank" rel="noopener">IT Career Solution — Chattogram, Bangladesh ↗</a>
+      <p>Working as a web developer and software engineer at IT Career Solution, a professional IT training institute — building and maintaining the website, features and software behind the platform.</p>
+      <div class="chips"><span>Web Development</span><span>Software Engineering</span><span>Full Stack</span><span>Maintenance</span></div>
+      <a class="btn primary" href="https://itcareersolution.com/" target="_blank" rel="noopener">Visit company website ↗</a>
+    </div>
+  </article>
 </section>
 
 <!-- PROJECTS: 2 featured with images + 3 in progress -->
@@ -332,28 +367,7 @@
     });
   }catch(e){}
 
-  /* --- 2. Bangladesh map --- */
-  try{
-    var svg=document.getElementById("bdSvg");
-    var X=function(lon){return (lon-87.9)*78;},Y=function(lat){return (26.7-lat)*78;};
-    var outline=[[88.1,26.4],[88.7,26.45],[89.1,26.3],[89.6,26.2],[89.8,25.8],[90.2,25.2],[90.7,25.15],[91.2,25.15],[91.9,25.15],[92.3,24.9],[92.1,24.4],[91.9,24.1],[91.6,23.6],[91.7,23.1],[91.8,22.8],[92.1,22.0],[92.3,21.4],[92.35,20.7],[92.0,21.2],[91.8,22.2],[91.4,22.8],[90.8,22.5],[90.5,22.1],[90.0,22.0],[89.6,21.8],[89.1,21.8],[89.0,22.3],[88.8,22.5],[88.7,23.2],[88.4,23.8],[88.2,24.4],[88.0,24.7],[88.4,25.2],[88.5,25.5],[88.1,26.0]];
-    for(var lo=88;lo<=92;lo++)el("line",{"class":"bd-grid",x1:X(lo),y1:0,x2:X(lo),y2:500},svg);
-    for(var la=21;la<=26;la++)el("line",{"class":"bd-grid",x1:0,y1:Y(la),x2:400,y2:Y(la)},svg);
-    el("path",{"class":"bd-land",d:"M"+outline.map(function(p){return X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1);}).join("L")+"Z"},svg);
-    var cities=[["Dhaka",90.41,23.81],["Chattogram",91.78,22.36],["Khulna",89.55,22.82],["Rajshahi",88.6,24.37],["Rangpur",89.25,25.75],["Sylhet",91.87,24.9],["Barishal",90.37,22.7],["Mymensingh",90.4,24.75]];
-    var d=cities[0];
-    cities.forEach(function(c,i){
-      if(i)el("path",{"class":"bd-link",d:"M"+X(d[1])+" "+Y(d[2])+"L"+X(c[1])+" "+Y(c[2])},svg);
-    });
-    cities.forEach(function(c,i){
-      var x=X(c[1]),y=Y(c[2]);
-      if(!i){el("circle",{"class":"bd-pulse",cx:x,cy:y,r:5},svg);}
-      el("circle",{"class":"bd-dot",cx:x,cy:y,r:i?3.5:5,fill:i?"#fff":"#ffd166"},svg);
-      var t=el("text",{"class":"bd-text",x:x+8,y:y+4},svg);t.textContent=c[0];
-    });
-  }catch(e){}
-
-  /* --- 3. Code typing animation --- */
+  /* --- 2. Code typing animation --- */
   try{
     var out=document.getElementById("codeOut");
     var src=[
